@@ -126,3 +126,20 @@ html{overflow-x:clip}
 .project-card:hover .project-placeholder strong{transform:scale(1.05) rotate(-3deg);transition:transform .5s}
 .empty-projects{color:#aaa;font:11px var(--mono);padding:30px 0}
 @media(max-width:760px){.project-placeholder strong{font-size:clamp(76px,20vw,120px)}}
+
+
+/* Galeria em carrossel dos projetos */
+.project-carousel{width:min(100%,900px);margin:0 auto 30px;padding:0 42px}
+.project-carousel-stage{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:14px}
+.project-carousel-slide{min-width:0;margin:0;background:#111;border:1px solid #ffffff24}
+.project-carousel-image{display:block;width:100%;height:clamp(230px,48vw,520px);object-fit:contain;background:#101010}
+.project-carousel-caption{min-height:58px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#eee;background:#171717;border-top:1px solid #ffffff20}
+.project-carousel-caption strong{font:500 13px var(--sans);letter-spacing:.01em}
+.project-carousel-caption span{font:9px var(--mono);color:#999;white-space:nowrap}
+.carousel-arrow{width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;background:transparent;color:#eee;font:28px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.carousel-arrow:hover:not(:disabled){background:#eee;color:#111;border-color:#eee}
+.carousel-arrow:disabled{opacity:.25;cursor:default}
+.project-carousel-dots{display:flex;justify-content:center;gap:9px;padding-top:17px}
+.carousel-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#666;cursor:pointer;transition:transform .2s,background .2s}
+.carousel-dot.is-active{background:#eee;transform:scale(1.45)}
+@media(max-width:600px){.project-carousel{padding:0 14px;margin-bottom:24px}.project-carousel-stage{grid-template-columns:30px minmax(0,1fr) 30px;gap:7px}.carousel-arrow{width:30px;height:30px;font-size:23px}.project-carousel-image{height:clamp(210px,62vw,370px)}.project-carousel-caption{padding:12px;min-height:52px}.project-carousel-caption strong{font-size:12px}}
