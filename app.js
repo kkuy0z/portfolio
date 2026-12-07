@@ -14,14 +14,14 @@ const initialData = {
     location: "Betim, Minas Gerais, Brasil",
     email: "",
     linkedin: "https://www.linkedin.com/in/eloise-arruda-borges/",
-    intro: "Tenho formação técnica em Desenvolvimento de Sistemas e desenvolvo projetos web com foco em interfaces funcionais, responsivas e bem estruturadas. Trabalho com tecnologias Front-end e Back-end, integração com APIs e bancos de dados relacionais.",
+    intro: "Tenho formação técnica em Desenvolvimento de Sistemas e desenvolvo aplicações web responsivas, com foco em interfaces funcionais, integração com APIs e bancos de dados relacionais. Utilizo tecnologias Front-end e Back-end em projetos práticos.",
     experience: "Ensino Médio completo · Escola Estadual Newton Amaral · 2026. Formação técnica integrada em Desenvolvimento de Sistemas · 2024–2026.",
     skills: "HTML5, CSS3, JavaScript, Node.js, Express, MySQL, APIs REST, JSON, Git e GitHub, Design responsivo, Chart.js, Python básico",
     certifications: "Ética na Era da IA\nLinguagem de Programação Python – Básico\nCrie um Site Simples usando HTML, CSS e JavaScript\nIntrodução ao Scratch\nInteligência Artificial para Estudantes\nFundamentos de TI: Hardware e Software\nComunicação e Mobilização com IA",
     photo: "assets/eloise-arruda-borges.jpg"
   },
   projects: [
-    { id: "goschool", title: "GoSchool", category: "Plataforma Web", year: "2026", image: "", description: "Plataforma de gestão escolar desenvolvida para centralizar rotinas acadêmicas e administrativas. O projeto reúne módulos como gestão de usuários, acompanhamento acadêmico, reservas de recursos, estoque e comunicação escolar, com interface responsiva e integração com banco de dados." },
+    { id: "goschool", title: "GoSchool", category: "Plataforma Web", year: "2026", image: "", description: "Plataforma de gestão escolar que reúne recursos acadêmicos e administrativos, como acompanhamento de notas e frequência, reservas, estoque e comunicação. Desenvolvida com interface responsiva, serviços Node.js/Express e banco de dados MySQL." },
     { id: "copa-2026", title: "Portal Copa do Mundo 2026", category: "Front-end e API", year: "2026", image: "", description: "Aplicação web temática sobre a Copa do Mundo de 2026, com conteúdo organizado em interface responsiva e integração com API para consultar informações e partidas." },
     { id: "pwa-restaurante", title: "PWA para Restaurante", category: "Progressive Web App", year: "2026", image: "", description: "Aplicação web progressiva para apresentar informações e funcionalidades de um restaurante, utilizando HTML, CSS, JavaScript e JSON, com foco em navegação simples e experiência em dispositivos móveis." },
     { id: "gestao-veterinaria", title: "Gestão Veterinária", category: "Sistema Web", year: "2025", image: "", description: "Projeto acadêmico de um sistema fictício para organizar informações e rotinas de uma clínica veterinária, desenvolvido com HTML, CSS, JavaScript e MySQL." }
