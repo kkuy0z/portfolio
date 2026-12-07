@@ -344,6 +344,7 @@ function updateScrollMotion() {
 function openProject(projectId) {
   const project = portfolioData.projects.find((item) => item.id === projectId);
   if (!project) return;
+
   const image = validImage(project.image);
   const gallery = (project.gallery || []).map(validImage).filter(Boolean);
   const captions = ["Painel administrativo", "Reservas de espaços", "Cardápio escolar"];
@@ -375,8 +376,16 @@ function openProject(projectId) {
     const next = carousel.querySelector(".carousel-next");
     const dots = [...carousel.querySelectorAll(".carousel-dot")];
     let activeSlide = 0;
-
     let isAnimating = false;
+
+    const setPosition = (slide, position) => {
+      slide.dataset.offset = String(position);
+      slide.classList.toggle("is-center", position === 0);
+      slide.classList.toggle("is-left", position === -1);
+      slide.classList.toggle("is-right", position === 1);
+      slide.setAttribute("aria-hidden", String(position !== 0));
+    };
+
     const paintSlideContent = () => {
       slides.forEach((slide) => {
         const position = Number(slide.dataset.offset);
@@ -392,41 +401,40 @@ function openProject(projectId) {
         dot.setAttribute("aria-pressed", String(index === activeSlide));
       });
     };
-    const setPosition = (slide, position) => {
-      slide.dataset.offset = String(position);
-      slide.classList.toggle("is-center", position === 0);
-      slide.classList.toggle("is-left", position === -1);
-      slide.classList.toggle("is-right", position === 1);
-      slide.setAttribute("aria-hidden", String(position !== 0));
-    };
+
     const moveOne = (direction, onComplete) => {
       if (isAnimating || gallery.length < 2) return;
       isAnimating = true;
+
       slides.forEach((slide) => {
         let position = Number(slide.dataset.offset) - direction;
         if (position < -1) position = 1;
         if (position > 1) position = -1;
         setPosition(slide, position);
       });
+
       activeSlide = (activeSlide + direction + gallery.length) % gallery.length;
       dots.forEach((dot, index) => {
         dot.classList.toggle("is-active", index === activeSlide);
         dot.setAttribute("aria-pressed", String(index === activeSlide));
       });
+
       window.setTimeout(() => {
         paintSlideContent();
         isAnimating = false;
         onComplete?.();
       }, 760);
     };
+
     const showSlide = (targetIndex) => {
       const target = (targetIndex + gallery.length) % gallery.length;
       if (target === activeSlide || isAnimating) return;
+
       const forward = (target - activeSlide + gallery.length) % gallery.length;
       const backward = (activeSlide - target + gallery.length) % gallery.length;
       const direction = forward <= backward ? 1 : -1;
-      const steps = Math.min(forward, backward);
-      let remaining = steps;
+      let remaining = Math.min(forward, backward);
+
       const advance = () => {
         if (remaining <= 0) return;
         moveOne(direction, () => {
@@ -436,16 +444,9 @@ function openProject(projectId) {
       };
       advance();
     };
-    prev.addEventListener("click", () => showSlide(activeSlide - 1));
-    next.addEventListener("click", () => showSlide(activeSlide + 1));
-    dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.slide))));
-    carousel.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
-      if (event.key === "ArrowRight") showSlide(activeSlide + 1);
-    });
-    paintSlideContent();
+
     slides.forEach((slide) => setPosition(slide, Number(slide.dataset.offset)));
-    };
+    paintSlideContent();
     prev.addEventListener("click", () => showSlide(activeSlide - 1));
     next.addEventListener("click", () => showSlide(activeSlide + 1));
     dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.slide))));
@@ -453,10 +454,11 @@ function openProject(projectId) {
       if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
       if (event.key === "ArrowRight") showSlide(activeSlide + 1);
     });
-    renderSlides();
   }
+
   projectDialog.showModal();
 }
+
 function fillProfileForm() {
   const form = document.querySelector("#profile-form");
   Object.entries(portfolioData.profile).forEach(([key, value]) => { if (form.elements[key] && form.elements[key].type !== "file") form.elements[key].value = value; });
