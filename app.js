@@ -14,7 +14,7 @@ const initialData = {
     location: "Betim, Minas Gerais, Brasil",
     email: "",
     linkedin: "https://www.linkedin.com/in/eloise-arruda-borges/",
-    intro: "Tenho formação técnica em Desenvolvimento de Sistemas e crio aplicações web responsivas. Trabalho com interfaces, integração com APIs e bancos de dados relacionais, utilizando tecnologias Front-end e Back-end em projetos práticos.",
+    intro: "Tenho formação técnica em Desenvolvimento de Sistemas e crio aplicações web responsivas. Trabalho com interfaces, APIs e bancos de dados relacionais, utilizando tecnologias Front-end e Back-end em projetos práticos.",
     experience: "Ensino Médio completo · Escola Estadual Newton Amaral · 2026. Formação técnica integrada em Desenvolvimento de Sistemas · 2024–2026.",
     skills: "HTML5, CSS3, JavaScript, Node.js, Express, MySQL, APIs REST, JSON, Git e GitHub, Design responsivo, Chart.js, Python básico",
     certifications: "Ética na Era da IA\nLinguagem de Programação Python – Básico\nCrie um Site Simples usando HTML, CSS e JavaScript\nIntrodução ao Scratch\nInteligência Artificial para Estudantes\nFundamentos de TI: Hardware e Software\nComunicação e Mobilização com IA",
