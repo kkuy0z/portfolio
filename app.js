@@ -352,11 +352,16 @@ function openProject(projectId) {
   document.querySelector("#project-detail").innerHTML = `
     ${hasGallery ? `<section class="project-carousel" aria-label="Galeria de imagens do projeto">
       <div class="project-carousel-stage">
-        <button class="carousel-arrow carousel-prev" type="button" aria-label="Imagem anterior" disabled>‹</button>
-        <figure class="project-carousel-slide">
-          <img class="project-carousel-image" src="${safeText(gallery[0])}" alt="${safeText(project.title)} — ${safeText(captions[0] || "captura 1")}" fetchpriority="high" decoding="async">
-          <figcaption class="project-carousel-caption"><strong>${safeText(captions[0] || "Captura 1")}</strong><span> ${String(1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}</span></figcaption>
-        </figure>
+        <div class="project-carousel-track">
+          ${[-1, 0, 1].map((offset) => {
+            const index = (offset + gallery.length) % gallery.length;
+            return `<figure class="project-carousel-slide" data-offset="${offset}">
+              <img class="project-carousel-image" src="${safeText(gallery[index])}" alt="${safeText(project.title)} — ${safeText(captions[index] || `captura ${index + 1}`)}" ${offset === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+              <figcaption class="project-carousel-caption"><strong>${safeText(captions[index] || `Captura ${index + 1}`)}</strong><span>${String(index + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}</span></figcaption>
+            </figure>`;
+          }).join("")}
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Imagem anterior" ${gallery.length < 2 ? "disabled" : ""}>‹</button>
         <button class="carousel-arrow carousel-next" type="button" aria-label="Próxima imagem" ${gallery.length < 2 ? "disabled" : ""}>›</button>
       </div>
       <div class="project-carousel-dots" aria-label="Selecionar imagem">${gallery.map((_, index) => `<button type="button" class="carousel-dot${index === 0 ? " is-active" : ""}" data-slide="${index}" aria-label="Mostrar imagem ${index + 1}" aria-pressed="${index === 0}"></button>`).join("")}</div>
@@ -365,23 +370,34 @@ function openProject(projectId) {
 
   if (hasGallery) {
     const carousel = document.querySelector(".project-carousel");
-    const photo = carousel.querySelector(".project-carousel-image");
-    const caption = carousel.querySelector(".project-carousel-caption");
+    const slides = [...carousel.querySelectorAll(".project-carousel-slide")];
     const prev = carousel.querySelector(".carousel-prev");
     const next = carousel.querySelector(".carousel-next");
     const dots = [...carousel.querySelectorAll(".carousel-dot")];
     let activeSlide = 0;
+
+    const renderSlides = () => {
+      slides.forEach((slide) => {
+        const offset = Number(slide.dataset.offset);
+        const index = (activeSlide + offset + gallery.length) % gallery.length;
+        const photo = slide.querySelector("img");
+        const caption = slide.querySelector("figcaption");
+        photo.src = gallery[index];
+        photo.alt = `${project.title} — ${captions[index] || `captura ${index + 1}`}`;
+        caption.innerHTML = `<strong>${safeText(captions[index] || `Captura ${index + 1}`)}</strong><span>${String(index + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}</span>`;
+        slide.classList.toggle("is-center", offset === 0);
+        slide.classList.toggle("is-left", offset === -1);
+        slide.classList.toggle("is-right", offset === 1);
+        slide.setAttribute("aria-hidden", String(offset !== 0));
+      });
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === activeSlide);
+        dot.setAttribute("aria-pressed", String(index === activeSlide));
+      });
+    };
     const showSlide = (index) => {
       activeSlide = (index + gallery.length) % gallery.length;
-      photo.src = gallery[activeSlide];
-      photo.alt = `${project.title} — ${captions[activeSlide] || `captura ${activeSlide + 1}`}`;
-      caption.innerHTML = `<strong>${safeText(captions[activeSlide] || `Captura ${activeSlide + 1}`)}</strong><span>${String(activeSlide + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}</span>`;
-      prev.disabled = gallery.length < 2;
-      next.disabled = gallery.length < 2;
-      dots.forEach((dot, dotIndex) => {
-        dot.classList.toggle("is-active", dotIndex === activeSlide);
-        dot.setAttribute("aria-pressed", String(dotIndex === activeSlide));
-      });
+      renderSlides();
     };
     prev.addEventListener("click", () => showSlide(activeSlide - 1));
     next.addEventListener("click", () => showSlide(activeSlide + 1));
@@ -390,6 +406,7 @@ function openProject(projectId) {
       if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
       if (event.key === "ArrowRight") showSlide(activeSlide + 1);
     });
+    renderSlides();
   }
   projectDialog.showModal();
 }
