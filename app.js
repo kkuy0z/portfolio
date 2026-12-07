@@ -10,17 +10,22 @@ const initialData = {
   profile: {
     name: "Eloise Arruda Borges",
     pronouns: "Ela/Dela",
-    role: "Desenvolvedora Front-end & Designer UI/UX",
+    role: "Desenvolvedora Web | Formação Técnica em Desenvolvimento de Sistemas",
     location: "Betim, Minas Gerais, Brasil",
     email: "",
     linkedin: "https://www.linkedin.com/in/eloise-arruda-borges/",
-    intro: "Desenvolvedora front-end e estudante de Desenvolvimento de Sistemas com foco em interfaces criativas, experiência do usuário e desenvolvimento web moderno. Tenho experiência com HTML, CSS, JavaScript e MySQL, além de interesse em UI/UX e design digital.",
-    experience: "Aluna em tempo integral na E.E. Newton Amaral · fev. 2024 — atual · Betim, MG · Desenvolvimento de front-end",
-    skills: "HTML, CSS, JavaScript, MySQL, Python (básico), Desenvolvimento front-end, UI/UX, Ética em Inteligência Artificial, Tecnologia e Sociedade",
-    certifications: "Ética na Era da IA — Fundação Bradesco (ago. 2026)\nLinguagem de Programação Python - Básico — Fundação Bradesco (ago. 2026)",
+    intro: "Tenho formação técnica em Desenvolvimento de Sistemas e desenvolvo projetos web com foco em interfaces funcionais, responsivas e bem estruturadas. Trabalho com tecnologias Front-end e Back-end, integração com APIs e bancos de dados relacionais.",
+    experience: "Ensino Médio completo · Escola Estadual Newton Amaral · 2026. Formação técnica integrada em Desenvolvimento de Sistemas · 2024–2026.",
+    skills: "HTML5, CSS3, JavaScript, Node.js, Express, MySQL, APIs REST, JSON, Git e GitHub, Design responsivo, Chart.js, Python básico",
+    certifications: "Ética na Era da IA\nLinguagem de Programação Python – Básico\nCrie um Site Simples usando HTML, CSS e JavaScript\nIntrodução ao Scratch\nInteligência Artificial para Estudantes\nFundamentos de TI: Hardware e Software\nComunicação e Mobilização com IA",
     photo: "assets/eloise-arruda-borges.jpg"
   },
-  projects: []
+  projects: [
+    { id: "goschool", title: "GoSchool", category: "Plataforma Web", year: "2026", image: "", description: "Plataforma de gestão escolar desenvolvida para centralizar rotinas acadêmicas e administrativas. O projeto reúne módulos como gestão de usuários, acompanhamento acadêmico, reservas de recursos, estoque e comunicação escolar, com interface responsiva e integração com banco de dados." },
+    { id: "copa-2026", title: "Portal Copa do Mundo 2026", category: "Front-end e API", year: "2026", image: "", description: "Aplicação web temática sobre a Copa do Mundo de 2026, com conteúdo organizado em interface responsiva e integração com API para consultar informações e partidas." },
+    { id: "pwa-restaurante", title: "PWA para Restaurante", category: "Progressive Web App", year: "2026", image: "", description: "Aplicação web progressiva para apresentar informações e funcionalidades de um restaurante, utilizando HTML, CSS, JavaScript e JSON, com foco em navegação simples e experiência em dispositivos móveis." },
+    { id: "gestao-veterinaria", title: "Gestão Veterinária", category: "Sistema Web", year: "2025", image: "", description: "Projeto acadêmico de um sistema fictício para organizar informações e rotinas de uma clínica veterinária, desenvolvido com HTML, CSS, JavaScript e MySQL." }
+  ]
 };
 
 let portfolioData = loadData();
@@ -46,7 +51,8 @@ function loadData() {
     if (saved?.profile && Array.isArray(saved.projects)) {
       const profile = { ...initialData.profile, ...saved.profile };
       if (!profile.photo) profile.photo = initialData.profile.photo;
-      return { profile, projects: saved.projects };
+      const needsPortfolioSeed = saved.projects.length === 0 && saved.profile.role === "Desenvolvedora Front-end & Designer UI/UX";
+      return { profile, projects: needsPortfolioSeed ? structuredClone(initialData.projects) : saved.projects };
     }
   } catch (error) {
     console.warn("Não foi possível carregar os dados salvos.", error);
@@ -84,9 +90,11 @@ async function loadRemoteData() {
     .maybeSingle();
   if (error) throw error;
   if (!data?.content?.profile || !Array.isArray(data.content.projects)) return false;
+  const remoteProfile = { ...initialData.profile, ...data.content.profile };
+  const needsPortfolioSeed = data.content.projects.length === 0 && data.content.profile.role === "Desenvolvedora Front-end & Designer UI/UX";
   portfolioData = {
-    profile: { ...initialData.profile, ...data.content.profile },
-    projects: data.content.projects
+    profile: remoteProfile,
+    projects: needsPortfolioSeed ? structuredClone(initialData.projects) : data.content.projects
   };
   persistedData = structuredClone(portfolioData);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
@@ -189,8 +197,9 @@ function renderProjects() {
   projectGrid.innerHTML = visibleProjects.length ? visibleProjects.map((project) => {
     const index = portfolioData.projects.indexOf(project) + 1;
     const image = validImage(project.image);
+    const mark = safeText(project.title.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase());
     return `<article class="project-card" tabindex="0" role="button" data-project="${safeText(project.id)}" aria-label="Ver projeto ${safeText(project.title)}">
-      <div class="project-visual tilt-card">${image ? `<img src="${safeText(image)}" alt="Imagem do projeto ${safeText(project.title)}" loading="lazy">` : ""}<span class="project-number">${String(index).padStart(2, "0")} / ${String(portfolioData.projects.length).padStart(2, "0")}</span><span class="project-open" aria-hidden="true"><span class="chrome-arrow arrow-up-right"></span></span></div>
+      <div class="project-visual tilt-card">${image ? `<img src="${safeText(image)}" alt="Imagem do projeto ${safeText(project.title)}" loading="lazy">` : `<div class="project-placeholder" aria-hidden="true"><span class="placeholder-index">EAB / ${String(index).padStart(2, "0")}</span><strong>${mark}</strong><small>${safeText(project.category)}</small></div>`}<span class="project-number">${String(index).padStart(2, "0")} / ${String(portfolioData.projects.length).padStart(2, "0")}</span><span class="project-open" aria-hidden="true"><span class="chrome-arrow arrow-up-right"></span></span></div>
       <div class="project-meta"><div><h3>${safeText(project.title)}</h3><p>${safeText(project.category)}</p></div><span class="project-year">${safeText(project.year)}</span></div>
     </article>`;
   }).join("") : `<p class="empty-projects">Os projetos autorais aparecerão aqui.</p>`;
