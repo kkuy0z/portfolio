@@ -318,3 +318,13 @@ html{overflow-x:clip}
   .project-carousel:before,.project-carousel-slide,.project-carousel-slide:before{animation:none}
   .project-carousel-slide{transform:none}
 }
+
+
+/* Otimização de renderização: textura estática e sem parallax por scroll */
+.grain{
+  opacity:.035;
+  background-image:radial-gradient(#ffffff 0.45px,transparent 0.65px);
+  background-size:5px 5px;
+  animation:none;
+  will-change:auto;
+}
