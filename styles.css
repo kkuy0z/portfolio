@@ -114,3 +114,15 @@ html{overflow-x:clip}
 @media(max-width:760px){.technology-list{gap:5px}.technology-tag{padding:5px 7px;font-size:8px}}
 .portrait-wrap{filter:none}
 .portrait-wrap img:not([hidden]){filter:grayscale(1) contrast(1.12);mix-blend-mode:normal;image-rendering:auto}
+
+/* Capas cromadas para projetos sem imagem */
+.project-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#30302f 0%,#171717 48%,#090909 100%);color:#e8e8e4}
+.project-placeholder:before,.project-placeholder:after{content:"";position:absolute;pointer-events:none}
+.project-placeholder:before{width:72%;aspect-ratio:1;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 22px #ffffff08,0 0 0 54px #ffffff05}
+.project-placeholder:after{inset:12%;border:1px solid #ffffff12;transform:rotate(-18deg)}
+.project-placeholder strong{position:relative;z-index:1;font:600 clamp(76px,12vw,150px)/.8 var(--serif);letter-spacing:-.09em;background:var(--chrome);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 12px 28px #000}
+.project-placeholder small,.placeholder-index{position:relative;z-index:1;font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#aaa}
+.placeholder-index{position:absolute;top:17px;left:18px;color:#777}
+.project-card:hover .project-placeholder strong{transform:scale(1.05) rotate(-3deg);transition:transform .5s}
+.empty-projects{color:#aaa;font:11px var(--mono);padding:30px 0}
+@media(max-width:760px){.project-placeholder strong{font-size:clamp(76px,20vw,120px)}}
