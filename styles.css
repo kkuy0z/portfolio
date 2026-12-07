@@ -328,3 +328,114 @@ html{overflow-x:clip}
   animation:none;
   will-change:auto;
 }
+
+
+/* Carrossel sem moldura: três imagens flutuantes em profundidade */
+.project-carousel{
+  width:min(100%,1100px);
+  padding:26px 0 20px;
+  margin:0 auto 34px;
+  overflow:visible;
+}
+.project-carousel:before{width:58%;height:52%;left:21%;top:18%;filter:blur(34px);opacity:.65}
+.project-carousel-stage{
+  position:relative;
+  display:block;
+  height:clamp(330px,47vw,570px);
+  overflow:hidden;
+  perspective:1400px;
+}
+.project-carousel-track{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.project-carousel-slide{
+  position:absolute;
+  left:50%;
+  top:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:min(68%,760px);
+  margin:0;
+  padding:0;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  animation:carousel-flight 5.8s ease-in-out infinite;
+  transform-origin:center center;
+  transition:transform .72s cubic-bezier(.2,.75,.25,1),opacity .72s ease,filter .72s ease;
+  will-change:transform,opacity;
+}
+.project-carousel-slide:before,.project-carousel-slide:after{display:none}
+.project-carousel-slide.is-center{
+  z-index:3;
+  opacity:1;
+  filter:none;
+  transform:translate(-50%,-50%) scale(1);
+  pointer-events:auto;
+}
+.project-carousel-slide.is-left{
+  z-index:1;
+  opacity:.48;
+  filter:grayscale(.45) brightness(.72);
+  transform:translate(-145%,-50%) scale(.68) rotateY(13deg);
+  pointer-events:none;
+}
+.project-carousel-slide.is-right{
+  z-index:1;
+  opacity:.48;
+  filter:grayscale(.45) brightness(.72);
+  transform:translate(45%,-50%) scale(.68) rotateY(-13deg);
+  pointer-events:none;
+}
+.project-carousel-image{
+  width:100%;
+  height:clamp(245px,39vw,475px);
+  object-fit:contain;
+  background:transparent;
+  filter:drop-shadow(0 24px 28px #000b);
+  transform:none;
+}
+.project-carousel-caption{
+  width:100%;
+  min-height:48px;
+  padding:12px 4px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  text-shadow:0 3px 12px #000;
+}
+.project-carousel-caption strong{font:500 13px var(--sans);color:#f4f4f1}
+.project-carousel-caption span{font:9px var(--mono);color:#aaa}
+.project-carousel-slide.is-left .project-carousel-caption,
+.project-carousel-slide.is-right .project-carousel-caption{opacity:.7}
+.project-carousel-stage>.carousel-arrow{
+  position:absolute;
+  top:50%;
+  z-index:5;
+  transform:translateY(-50%);
+  backdrop-filter:blur(8px);
+}
+.project-carousel-stage>.carousel-prev{left:8px}
+.project-carousel-stage>.carousel-next{right:8px}
+.project-carousel-dots{padding-top:10px}
+@media(max-width:600px){
+  .project-carousel{padding:12px 0 16px}
+  .project-carousel-stage{height:clamp(280px,78vw,390px)}
+  .project-carousel-slide{width:82%}
+  .project-carousel-image{height:clamp(200px,57vw,300px)}
+  .project-carousel-slide.is-left{transform:translate(-135%,-50%) scale(.62) rotateY(12deg)}
+  .project-carousel-slide.is-right{transform:translate(35%,-50%) scale(.62) rotateY(-12deg)}
+  .project-carousel-stage>.carousel-prev{left:2px}
+  .project-carousel-stage>.carousel-next{right:2px}
+  .project-carousel-caption{min-height:42px;padding-top:9px}
+  .project-carousel-caption strong{font-size:10px}
+  .project-carousel-caption span{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-carousel-slide{animation:none;transition:none}
+}
