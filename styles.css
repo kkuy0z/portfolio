@@ -439,3 +439,9 @@ html{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .project-carousel-slide{animation:none;transition:none}
 }
+
+
+/* A flutuação usa a propriedade translate para não sobrescrever as posições do carrossel */
+.project-carousel-slide{animation:carousel-hover 5.8s ease-in-out infinite;transition:transform .72s cubic-bezier(.2,.75,.25,1),opacity .72s ease,filter .72s ease,translate .72s ease}
+@keyframes carousel-hover{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@media(prefers-reduced-motion:reduce){.project-carousel-slide{animation:none}}
