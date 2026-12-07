@@ -375,11 +375,53 @@ function openProject(projectId) {
   if (!project) return;
   const image = validImage(project.image);
   const gallery = (project.gallery || []).map(validImage).filter(Boolean);
-  document.querySelector("#project-detail").innerHTML = `${image ? `<img class="project-detail-image" src="${safeText(image)}" alt="Imagem principal do projeto ${safeText(project.title)}" decoding="async" fetchpriority="high">` : ""}
-    ${gallery.length ? `<div class="project-detail-gallery" aria-label="Capturas de tela do GoSchool">${gallery.map((src, index) => `<figure><img src="${safeText(src)}" alt="GoSchool — captura ${index + 1}" loading="lazy"><figcaption>${["Painel administrativo", "Reservas de espaços", "Cardápio escolar"][index] || `Tela ${index + 1}`}</figcaption></figure>`).join("")}</div>` : ""}<div class="project-detail-content"><span class="project-detail-kicker">${safeText(project.category)} / ${safeText(project.year)}</span><h2 id="dialog-title">${safeText(project.title)}</h2><p>${safeText(project.description)}</p>${validImage(project.link) ? `<a class="detail-link" href="${safeText(validImage(project.link))}" target="_blank" rel="noreferrer">Visitar projeto <span class="chrome-arrow arrow-up-right" aria-hidden="true"></span></a>` : ""}</div>`;
+  const captions = ["Painel administrativo", "Reservas de espaços", "Cardápio escolar"];
+  const hasGallery = gallery.length > 0;
+
+  document.querySelector("#project-detail").innerHTML = `
+    ${hasGallery ? `<section class="project-carousel" aria-label="Galeria de imagens do projeto">
+      <div class="project-carousel-stage">
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Imagem anterior" disabled>‹</button>
+        <figure class="project-carousel-slide">
+          <img class="project-carousel-image" src="${safeText(gallery[0])}" alt="${safeText(project.title)} — ${safeText(captions[0] || "captura 1")}" fetchpriority="high" decoding="async">
+          <figcaption class="project-carousel-caption"><strong>${safeText(captions[0] || "Captura 1")}</strong><span> ${String(1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}</span></figcaption>
+        </figure>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Próxima imagem" ${gallery.length < 2 ? "disabled" : ""}>›</button>
+      </div>
+      <div class="project-carousel-dots" aria-label="Selecionar imagem">${gallery.map((_, index) => `<button type="button" class="carousel-dot${index === 0 ? " is-active" : ""}" data-slide="${index}" aria-label="Mostrar imagem ${index + 1}" aria-pressed="${index === 0}"></button>`).join("")}</div>
+    </section>` : image ? `<img class="project-detail-image" src="${safeText(image)}" alt="Imagem principal do projeto ${safeText(project.title)}" decoding="async" fetchpriority="high">` : ""}
+    <div class="project-detail-content"><span class="project-detail-kicker">${safeText(project.category)} / ${safeText(project.year)}</span><h2 id="dialog-title">${safeText(project.title)}</h2><p>${safeText(project.description)}</p>${validImage(project.link) ? `<a class="detail-link" href="${safeText(validImage(project.link))}" target="_blank" rel="noreferrer">Visitar projeto <span class="chrome-arrow arrow-up-right" aria-hidden="true"></span></a>` : ""}</div>`;
+
+  if (hasGallery) {
+    const carousel = document.querySelector(".project-carousel");
+    const photo = carousel.querySelector(".project-carousel-image");
+    const caption = carousel.querySelector(".project-carousel-caption");
+    const prev = carousel.querySelector(".carousel-prev");
+    const next = carousel.querySelector(".carousel-next");
+    const dots = [...carousel.querySelectorAll(".carousel-dot")];
+    let activeSlide = 0;
+    const showSlide = (index) => {
+      activeSlide = (index + gallery.length) % gallery.length;
+      photo.src = gallery[activeSlide];
+      photo.alt = `${project.title} — ${captions[activeSlide] || `captura ${activeSlide + 1}`}`;
+      caption.innerHTML = `<strong>${safeText(captions[activeSlide] || `Captura ${activeSlide + 1}`)}</strong><span>${String(activeSlide + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}</span>`;
+      prev.disabled = gallery.length < 2;
+      next.disabled = gallery.length < 2;
+      dots.forEach((dot, dotIndex) => {
+        dot.classList.toggle("is-active", dotIndex === activeSlide);
+        dot.setAttribute("aria-pressed", String(dotIndex === activeSlide));
+      });
+    };
+    prev.addEventListener("click", () => showSlide(activeSlide - 1));
+    next.addEventListener("click", () => showSlide(activeSlide + 1));
+    dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.slide))));
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
+      if (event.key === "ArrowRight") showSlide(activeSlide + 1);
+    });
+  }
   projectDialog.showModal();
 }
-
 function fillProfileForm() {
   const form = document.querySelector("#profile-form");
   Object.entries(portfolioData.profile).forEach(([key, value]) => { if (form.elements[key] && form.elements[key].type !== "file") form.elements[key].value = value; });
