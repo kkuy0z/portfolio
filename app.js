@@ -376,28 +376,75 @@ function openProject(projectId) {
     const dots = [...carousel.querySelectorAll(".carousel-dot")];
     let activeSlide = 0;
 
-    const renderSlides = () => {
+    let isAnimating = false;
+    const paintSlideContent = () => {
       slides.forEach((slide) => {
-        const offset = Number(slide.dataset.offset);
-        const index = (activeSlide + offset + gallery.length) % gallery.length;
+        const position = Number(slide.dataset.offset);
+        const index = (activeSlide + position + gallery.length) % gallery.length;
         const photo = slide.querySelector("img");
         const caption = slide.querySelector("figcaption");
         photo.src = gallery[index];
         photo.alt = `${project.title} — ${captions[index] || `captura ${index + 1}`}`;
         caption.innerHTML = `<strong>${safeText(captions[index] || `Captura ${index + 1}`)}</strong><span>${String(index + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}</span>`;
-        slide.classList.toggle("is-center", offset === 0);
-        slide.classList.toggle("is-left", offset === -1);
-        slide.classList.toggle("is-right", offset === 1);
-        slide.setAttribute("aria-hidden", String(offset !== 0));
       });
       dots.forEach((dot, index) => {
         dot.classList.toggle("is-active", index === activeSlide);
         dot.setAttribute("aria-pressed", String(index === activeSlide));
       });
     };
-    const showSlide = (index) => {
-      activeSlide = (index + gallery.length) % gallery.length;
-      renderSlides();
+    const setPosition = (slide, position) => {
+      slide.dataset.offset = String(position);
+      slide.classList.toggle("is-center", position === 0);
+      slide.classList.toggle("is-left", position === -1);
+      slide.classList.toggle("is-right", position === 1);
+      slide.setAttribute("aria-hidden", String(position !== 0));
+    };
+    const moveOne = (direction, onComplete) => {
+      if (isAnimating || gallery.length < 2) return;
+      isAnimating = true;
+      slides.forEach((slide) => {
+        let position = Number(slide.dataset.offset) - direction;
+        if (position < -1) position = 1;
+        if (position > 1) position = -1;
+        setPosition(slide, position);
+      });
+      activeSlide = (activeSlide + direction + gallery.length) % gallery.length;
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === activeSlide);
+        dot.setAttribute("aria-pressed", String(index === activeSlide));
+      });
+      window.setTimeout(() => {
+        paintSlideContent();
+        isAnimating = false;
+        onComplete?.();
+      }, 760);
+    };
+    const showSlide = (targetIndex) => {
+      const target = (targetIndex + gallery.length) % gallery.length;
+      if (target === activeSlide || isAnimating) return;
+      const forward = (target - activeSlide + gallery.length) % gallery.length;
+      const backward = (activeSlide - target + gallery.length) % gallery.length;
+      const direction = forward <= backward ? 1 : -1;
+      const steps = Math.min(forward, backward);
+      let remaining = steps;
+      const advance = () => {
+        if (remaining <= 0) return;
+        moveOne(direction, () => {
+          remaining -= 1;
+          advance();
+        });
+      };
+      advance();
+    };
+    prev.addEventListener("click", () => showSlide(activeSlide - 1));
+    next.addEventListener("click", () => showSlide(activeSlide + 1));
+    dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.slide))));
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
+      if (event.key === "ArrowRight") showSlide(activeSlide + 1);
+    });
+    paintSlideContent();
+    slides.forEach((slide) => setPosition(slide, Number(slide.dataset.offset)));
     };
     prev.addEventListener("click", () => showSlide(activeSlide - 1));
     next.addEventListener("click", () => showSlide(activeSlide + 1));
