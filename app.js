@@ -335,40 +335,11 @@ function setupReveals() {
 }
 
 function updateScrollMotion() {
-  scrollFrame = 0;
-  const scenes = document.querySelectorAll(".scroll-scene");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    scenes.forEach((scene) => scene.style.setProperty("--scroll-shift", "0"));
-    return;
-  }
-
-  scenes.forEach((scene) => {
-    const rect = scene.getBoundingClientRect();
-    const distance = (rect.top + rect.height / 2 - innerHeight / 2) / (innerHeight / 2 + rect.height / 2);
-    const progress = Math.max(-1, Math.min(1, distance));
-    scene.style.setProperty("--scroll-shift", progress.toFixed(3));
+  // Mantém a composição estável sem cálculos e atualizações a cada rolagem.
+  document.querySelectorAll(".scroll-scene").forEach((scene) => {
+    scene.style.setProperty("--scroll-shift", "0");
   });
 }
-
-const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-
-window.addEventListener("scroll", () => {
-  if (motionPreference.matches) {
-    document.querySelectorAll(".scroll-scene").forEach((scene) => scene.style.setProperty("--scroll-shift", "0"));
-    return;
-  }
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollMotion);
-}, { passive: true });
-window.addEventListener("resize", () => {
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollMotion);
-}, { passive: true });
-motionPreference.addEventListener("change", (event) => {
-  if (event.matches) {
-    document.querySelectorAll(".scroll-scene").forEach((scene) => scene.style.setProperty("--scroll-shift", "0"));
-  } else {
-    updateScrollMotion();
-  }
-});
 
 function openProject(projectId) {
   const project = portfolioData.projects.find((item) => item.id === projectId);
