@@ -21,7 +21,7 @@ const initialData = {
     photo: "assets/eloise-arruda-borges.jpg"
   },
   projects: [
-    { id: "goschool", title: "GoSchool", category: "Plataforma Web", year: "2026", image: "", description: "Plataforma de gestão escolar com recursos acadêmicos e administrativos, como acompanhamento de notas e frequência, reservas, estoque e comunicação. Possui interface responsiva, serviços Node.js/Express e banco MySQL." },
+    { id: "goschool", title: "GoSchool", category: "Plataforma Web", year: "2026", image: "https://raw.githubusercontent.com/kkuy0z/portfolio/main/Imagem%20do%20ChatGPT%207%20de%20dez.%20de%202026%2C%2015_13_31.png", gallery: ["https://raw.githubusercontent.com/kkuy0z/portfolio/main/Imagem%20do%20ChatGPT%207%20de%20dez.%20de%202026%2C%2015_13_31.png","https://raw.githubusercontent.com/kkuy0z/portfolio/main/Imagem%20do%20ChatGPT%207%20de%20dez.%20de%202026%2C%2015_13_39.png","https://raw.githubusercontent.com/kkuy0z/portfolio/main/Imagem%20do%20ChatGPT%207%20de%20dez.%20de%202026%2C%2015_13_43.png"], description: "Plataforma de gestão escolar com recursos acadêmicos e administrativos, como acompanhamento de notas e frequência, reservas, estoque e comunicação. Possui interface responsiva, serviços Node.js/Express e banco MySQL." },
     { id: "copa-2026", title: "Portal Copa do Mundo 2026", category: "Front-end e API", year: "2026", image: "", description: "Aplicação web temática sobre a Copa do Mundo de 2026, com conteúdo organizado em interface responsiva e integração com API para consultar informações e partidas." },
     { id: "pwa-restaurante", title: "PWA para Restaurante", category: "Progressive Web App", year: "2026", image: "", description: "Aplicação web progressiva para apresentar informações e funcionalidades de um restaurante, utilizando HTML, CSS, JavaScript e JSON, com foco em navegação simples e experiência em dispositivos móveis." },
     { id: "gestao-veterinaria", title: "Gestão Veterinária", category: "Sistema Web", year: "2025", image: "", description: "Projeto acadêmico de um sistema fictício para organizar informações e rotinas de uma clínica veterinária, desenvolvido com HTML, CSS, JavaScript e MySQL." }
@@ -45,6 +45,13 @@ const projectDialog = document.querySelector("#project-dialog");
 const projectForm = document.querySelector("#project-form");
 const toast = document.querySelector("#toast");
 
+function mergeProjectDefaults(projects) {
+  return projects.map((project) => {
+    const defaults = initialData.projects.find((item) => item.id === project.id);
+    return defaults ? { ...defaults, ...project, image: project.image || defaults.image, gallery: project.gallery?.length ? project.gallery : defaults.gallery || [] } : project;
+  });
+}
+
 function loadData() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -52,7 +59,7 @@ function loadData() {
       const profile = { ...initialData.profile, ...saved.profile };
       if (!profile.photo) profile.photo = initialData.profile.photo;
       const needsPortfolioSeed = saved.projects.length === 0;
-      return { profile, projects: needsPortfolioSeed ? structuredClone(initialData.projects) : saved.projects };
+      return { profile, projects: needsPortfolioSeed ? structuredClone(initialData.projects) : mergeProjectDefaults(saved.projects) };
     }
   } catch (error) {
     console.warn("Não foi possível carregar os dados salvos.", error);
@@ -94,7 +101,7 @@ async function loadRemoteData() {
   const needsPortfolioSeed = data.content.projects.length === 0;
   portfolioData = {
     profile: remoteProfile,
-    projects: needsPortfolioSeed ? structuredClone(initialData.projects) : data.content.projects
+    projects: needsPortfolioSeed ? structuredClone(initialData.projects) : mergeProjectDefaults(data.content.projects)
   };
   persistedData = structuredClone(portfolioData);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
@@ -349,8 +356,9 @@ function openProject(projectId) {
   const project = portfolioData.projects.find((item) => item.id === projectId);
   if (!project) return;
   const image = validImage(project.image);
-  document.querySelector("#project-detail").innerHTML = `${image ? `<img class="project-detail-image" src="${safeText(image)}" alt="Imagem do projeto ${safeText(project.title)}">` : ""}
-    <div class="project-detail-content"><span class="project-detail-kicker">${safeText(project.category)} / ${safeText(project.year)}</span><h2 id="dialog-title">${safeText(project.title)}</h2><p>${safeText(project.description)}</p>${validImage(project.link) ? `<a class="detail-link" href="${safeText(validImage(project.link))}" target="_blank" rel="noreferrer">Visitar projeto <span class="chrome-arrow arrow-up-right" aria-hidden="true"></span></a>` : ""}</div>`;
+  const gallery = (project.gallery || []).map(validImage).filter(Boolean);
+  document.querySelector("#project-detail").innerHTML = `${image ? `<img class="project-detail-image" src="${safeText(image)}" alt="Imagem principal do projeto ${safeText(project.title)}">` : ""}
+    ${gallery.length ? `<div class="project-detail-gallery" aria-label="Capturas de tela do GoSchool">${gallery.map((src, index) => `<figure><img src="${safeText(src)}" alt="GoSchool — captura ${index + 1}" loading="lazy"><figcaption>${["Painel administrativo", "Reservas de espaços", "Cardápio escolar"][index] || `Tela ${index + 1}`}</figcaption></figure>`).join("")}</div>` : ""}<div class="project-detail-content"><span class="project-detail-kicker">${safeText(project.category)} / ${safeText(project.year)}</span><h2 id="dialog-title">${safeText(project.title)}</h2><p>${safeText(project.description)}</p>${validImage(project.link) ? `<a class="detail-link" href="${safeText(validImage(project.link))}" target="_blank" rel="noreferrer">Visitar projeto <span class="chrome-arrow arrow-up-right" aria-hidden="true"></span></a>` : ""}</div>`;
   projectDialog.showModal();
 }
 
@@ -484,7 +492,8 @@ document.querySelector("#cancel-project").addEventListener("click", resetProject
 projectForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const values = Object.fromEntries(new FormData(projectForm).entries());
-  const project = { ...values, id: values.id || `p-${crypto.randomUUID()}`, year: values.year || String(new Date().getFullYear()), image: validImage(values.image), link: validImage(values.link) };
+  const existingProject = values.id ? portfolioData.projects.find((item) => item.id === values.id) : null;
+  const project = { ...existingProject, ...values, gallery: existingProject?.gallery || [], id: values.id || `p-${crypto.randomUUID()}`, year: values.year || String(new Date().getFullYear()), image: validImage(values.image), link: validImage(values.link) };
   if (values.id) portfolioData.projects = portfolioData.projects.map((item) => item.id === values.id ? project : item);
   else portfolioData.projects.unshift(project);
   try {
