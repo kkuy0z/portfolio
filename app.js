@@ -51,7 +51,7 @@ function loadData() {
     if (saved?.profile && Array.isArray(saved.projects)) {
       const profile = { ...initialData.profile, ...saved.profile };
       if (!profile.photo) profile.photo = initialData.profile.photo;
-      const needsPortfolioSeed = saved.projects.length === 0 && saved.profile.role === "Desenvolvedora Front-end & Designer UI/UX";
+      const needsPortfolioSeed = saved.projects.length === 0;
       return { profile, projects: needsPortfolioSeed ? structuredClone(initialData.projects) : saved.projects };
     }
   } catch (error) {
@@ -91,7 +91,7 @@ async function loadRemoteData() {
   if (error) throw error;
   if (!data?.content?.profile || !Array.isArray(data.content.projects)) return false;
   const remoteProfile = { ...initialData.profile, ...data.content.profile };
-  const needsPortfolioSeed = data.content.projects.length === 0 && data.content.profile.role === "Desenvolvedora Front-end & Designer UI/UX";
+  const needsPortfolioSeed = data.content.projects.length === 0;
   portfolioData = {
     profile: remoteProfile,
     projects: needsPortfolioSeed ? structuredClone(initialData.projects) : data.content.projects
