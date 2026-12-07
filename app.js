@@ -108,33 +108,51 @@ async function loadRemoteData() {
   return true;
 }
 
-async function initializePortfolio() {
+function initializePortfolio() {
   const storageNote = document.querySelector("#storage-note");
-  if (supabaseConfigured) {
-    if (supabaseClient) {
-      const { data } = await supabaseClient.auth.getSession();
-      currentUser = data.session?.user || null;
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
-        currentUser = session?.user || null;
-        if (!currentUser && editorDialog.open) showEditorLogin();
-      });
-    }
-    storageNote.textContent = "Conectando ao conteúdo publicado...";
-    try {
-      const hasPublishedContent = await loadRemoteData();
-      storageNote.textContent = hasPublishedContent
-        ? "Conteúdo compartilhado carregado. Ao salvar, suas mudanças serão publicadas para todos."
-        : "Supabase conectado. Execute o SQL de inicialização para publicar o conteúdo inicial.";
-    } catch (error) {
-      console.error("Falha ao carregar o conteúdo compartilhado.", error);
-      storageNote.textContent = "Não foi possível sincronizar com a nuvem. Confira a configuração do Supabase.";
-    }
-  } else {
-    storageNote.textContent = "Modo local: configure o Supabase para compartilhar alterações com todos.";
-  }
+
+  // Renderiza o conteúdo disponível imediatamente; a nuvem não bloqueia a página.
   applyProfile();
   renderProjects();
   updateScrollMotion();
+
+  if (!supabaseConfigured) {
+    storageNote.textContent = "Modo local: configure o Supabase para compartilhar alterações com todos.";
+    return;
+  }
+
+  storageNote.textContent = "Sincronizando conteúdo publicado em segundo plano...";
+  if (!supabaseClient) {
+    storageNote.textContent = "Conteúdo local carregado. O serviço remoto não está disponível.";
+    return;
+  }
+
+  supabaseClient.auth.getSession()
+    .then(({ data }) => {
+      currentUser = data.session?.user || null;
+    })
+    .catch((error) => console.warn("Não foi possível verificar a sessão.", error));
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    currentUser = session?.user || null;
+    if (!currentUser && editorDialog.open) showEditorLogin();
+  });
+
+  loadRemoteData()
+    .then((hasPublishedContent) => {
+      if (hasPublishedContent) {
+        applyProfile();
+        renderProjects();
+        updateScrollMotion();
+        storageNote.textContent = "Conteúdo compartilhado carregado. Ao salvar, suas mudanças serão publicadas para todos.";
+      } else {
+        storageNote.textContent = "Supabase conectado. Execute o SQL de inicialização para publicar o conteúdo inicial.";
+      }
+    })
+    .catch((error) => {
+      console.error("Falha ao carregar o conteúdo compartilhado.", error);
+      storageNote.textContent = "Conteúdo local carregado. A sincronização com a nuvem falhou.";
+    });
 }
 
 function safeText(value = "") {
@@ -206,7 +224,7 @@ function renderProjects() {
     const image = validImage(project.image);
     const mark = safeText(project.title.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase());
     return `<article class="project-card" tabindex="0" role="button" data-project="${safeText(project.id)}" aria-label="Ver projeto ${safeText(project.title)}">
-      <div class="project-visual tilt-card">${image ? `<img src="${safeText(image)}" alt="Imagem do projeto ${safeText(project.title)}" loading="lazy">` : `<div class="project-placeholder" aria-hidden="true"><span class="placeholder-index">EAB / ${String(index).padStart(2, "0")}</span><strong>${mark}</strong><small>${safeText(project.category)}</small></div>`}<span class="project-number">${String(index).padStart(2, "0")} / ${String(portfolioData.projects.length).padStart(2, "0")}</span><span class="project-open" aria-hidden="true"><span class="chrome-arrow arrow-up-right"></span></span></div>
+      <div class="project-visual tilt-card">${image ? `<img src="${safeText(image)}" alt="Imagem do projeto ${safeText(project.title)}" loading="lazy" decoding="async">` : `<div class="project-placeholder" aria-hidden="true"><span class="placeholder-index">EAB / ${String(index).padStart(2, "0")}</span><strong>${mark}</strong><small>${safeText(project.category)}</small></div>`}<span class="project-number">${String(index).padStart(2, "0")} / ${String(portfolioData.projects.length).padStart(2, "0")}</span><span class="project-open" aria-hidden="true"><span class="chrome-arrow arrow-up-right"></span></span></div>
       <div class="project-meta"><div><h3>${safeText(project.title)}</h3><p>${safeText(project.category)}</p></div><span class="project-year">${safeText(project.year)}</span></div>
     </article>`;
   }).join("") : `<p class="empty-projects">Os projetos autorais aparecerão aqui.</p>`;
@@ -357,7 +375,7 @@ function openProject(projectId) {
   if (!project) return;
   const image = validImage(project.image);
   const gallery = (project.gallery || []).map(validImage).filter(Boolean);
-  document.querySelector("#project-detail").innerHTML = `${image ? `<img class="project-detail-image" src="${safeText(image)}" alt="Imagem principal do projeto ${safeText(project.title)}">` : ""}
+  document.querySelector("#project-detail").innerHTML = `${image ? `<img class="project-detail-image" src="${safeText(image)}" alt="Imagem principal do projeto ${safeText(project.title)}" decoding="async" fetchpriority="high">` : ""}
     ${gallery.length ? `<div class="project-detail-gallery" aria-label="Capturas de tela do GoSchool">${gallery.map((src, index) => `<figure><img src="${safeText(src)}" alt="GoSchool — captura ${index + 1}" loading="lazy"><figcaption>${["Painel administrativo", "Reservas de espaços", "Cardápio escolar"][index] || `Tela ${index + 1}`}</figcaption></figure>`).join("")}</div>` : ""}<div class="project-detail-content"><span class="project-detail-kicker">${safeText(project.category)} / ${safeText(project.year)}</span><h2 id="dialog-title">${safeText(project.title)}</h2><p>${safeText(project.description)}</p>${validImage(project.link) ? `<a class="detail-link" href="${safeText(validImage(project.link))}" target="_blank" rel="noreferrer">Visitar projeto <span class="chrome-arrow arrow-up-right" aria-hidden="true"></span></a>` : ""}</div>`;
   projectDialog.showModal();
 }
