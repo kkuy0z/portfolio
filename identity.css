@@ -240,3 +240,76 @@ a { color:var(--xp-blue-dark) }
 .section-kicker { font:17px/1.2 "VT323","Courier New",monospace;letter-spacing:.04em }
 .visitor-counter { font:7px/1.5 "Press Start 2P",Tahoma,sans-serif;letter-spacing:-.04em }
 .window-minimized .xp-titlebar { border-radius:6px }
+
+
+/* Windows XP Luna desktop treatment — authentic layout cues, original CSS/SVG recreations. */
+:root { --luna-blue:#245edb; --luna-blue-dark:#0b3d91; --luna-blue-light:#5aa5f5; --luna-green:#3c9a32; --luna-silver:#ece9d8; --luna-border:#0054e3; }
+html { min-height:100%;background:#3b8bdc }
+body { min-height:100vh;padding-bottom:42px;background:#3b8bdc url("https://upload.wikimedia.org/wikipedia/commons/d/da/Vectorized_Bliss.svg") center center / cover fixed no-repeat;color:#172b45;font-family:Tahoma,Verdana,sans-serif;cursor:default }
+body::before { content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#0066c9 0%,transparent 34%,#164d18 100%);pointer-events:none }
+.top-marquee,.site-header { display:none!important }
+.desktop-area { width:min(1100px,calc(100% - 42px));margin:28px auto 60px;padding:12px 0 0 }
+.desktop-shortcuts { position:fixed;left:18px;top:22px;z-index:2;display:grid;gap:18px;width:78px }
+.desktop-shortcut { color:#fff;text-shadow:1px 1px 2px #123b65, -1px -1px 1px #123b65;font:12px Tahoma;gap:5px }
+.desktop-shortcut:hover span:last-child { background:#164e9a99;outline:1px dotted #fff;color:#fff }
+.desktop-icon { display:grid;place-items:center;min-height:36px }
+.desktop-svg-icon { width:40px;height:38px;filter:drop-shadow(1px 2px 2px #173d63) }
+.xp-window { border:1px solid #003c9b;border-radius:8px 8px 4px 4px;background:#ece9d8;box-shadow:2px 3px 8px #001b4b88,inset 0 0 0 1px #fff; }
+.xp-titlebar { min-height:30px;padding:3px 6px 3px 9px;border:0;border-bottom:1px solid #003b9a;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#3c91ff 0%,#1671e8 8%,#0d5bd3 48%,#0750c3 50%,#1b68d8 100%);box-shadow:inset 0 1px #8fc7ff,inset 0 2px 2px #ffffff66;color:#fff;font:bold 13px Tahoma,sans-serif;text-shadow:1px 1px 1px #003b83 }
+.title-app-icon { display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid #d9e9ff;border-radius:3px;background:linear-gradient(#fff,#c7ddf7);color:#0756b5;font-size:12px;text-shadow:none }
+.window-controls { gap:2px }
+.window-controls button { width:21px;height:21px;border:1px solid #fff;border-radius:3px;background:linear-gradient(180deg,#a8d5ff 0%,#4d9df3 35%,#1765d4 55%,#0b4fb7 100%);box-shadow:inset 0 0 0 1px #2d76cb,1px 1px 1px #003d8e;font:bold 14px/18px Tahoma;text-shadow:0 1px #06428e }
+.window-controls button:last-child { width:22px;background:linear-gradient(180deg,#ffb9a4,#f46c4f 45%,#c62918 100%);box-shadow:inset 0 0 0 1px #e76a4b,1px 1px 1px #6f1e17 }
+.window-menu { min-height:25px;padding:4px 9px;gap:17px;background:linear-gradient(#fff,#f1f0e8);color:#202020;border-bottom:1px solid #c7c4b8;font:11px Tahoma }
+.window-status { min-height:22px;padding:3px 8px;background:linear-gradient(#f6f5ef,#e6e4d8);border-top:1px solid #fff;color:#4a4a4a;font:11px Tahoma }
+.hero-content,.section-inner { background:#ece9d8 }
+.taskbar { position:fixed;z-index:80;left:0;right:0;bottom:0;height:38px;padding:3px 7px;gap:7px;border:0;border-top:1px solid #69b6f7;background:linear-gradient(180deg,#3b91e8 0%,#1769cb 12%,#0756b5 49%,#064ba5 51%,#1b68bd 100%);box-shadow:0 -2px 7px #001d4b77;color:#fff }
+.start-button { height:32px;min-width:102px;display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:2px 15px 3px 9px;border:1px solid #236c22;border-radius:0 16px 16px 0;background:linear-gradient(180deg,#9be37e 0%,#54bd3d 38%,#27931f 52%,#3aa52d 100%);box-shadow:inset 0 1px 2px #e7ffd6,2px 0 4px #073c78;color:white;font:bold italic 16px Tahoma;text-shadow:1px 1px 1px #246b1b }
+.windows-logo { width:22px;height:20px;filter:drop-shadow(1px 1px 1px #225b20) }
+.taskbar-divider { height:27px;border-left:1px solid #06428e;border-right:1px solid #65a8e7;background:transparent }
+.quick-launch { display:flex;align-items:center;gap:7px;padding:0 7px }
+.quick-launch a { display:grid;place-items:center;width:22px;height:25px }
+.quick-launch svg { width:21px;height:21px;filter:drop-shadow(1px 1px 1px #003b7d) }
+.taskbar-windows { display:flex;align-items:center;gap:4px;min-width:0;flex:1 }
+.taskbar-app { max-width:230px;min-width:130px;height:28px;padding:5px 10px;display:flex;align-items:center;gap:7px;border:1px solid #06458e;border-radius:3px;background:linear-gradient(180deg,#4d98e5,#2769b6);box-shadow:inset 0 1px #ffffff66;color:#fff;font:11px Tahoma;text-decoration:none }
+.taskbar-app.active { background:linear-gradient(180deg,#1456a8,#0a438d);box-shadow:inset 1px 1px 3px #00336d }
+.taskbar-app-icon { font-size:13px }
+.taskbar-tray { height:31px;margin-left:0;padding:3px 10px;gap:9px;border-left:1px solid #06418e;background:linear-gradient(90deg,#0c56a8,#2678c8);font:11px Tahoma }
+.taskbar-tray time { min-width:42px;font:11px Tahoma }
+.start-menu { position:fixed;z-index:90;left:0;bottom:38px;width:min(390px,calc(100vw - 12px));padding:0;border:1px solid #174f91;border-radius:7px 7px 0 0;background:#fff;box-shadow:3px 4px 9px #001b4b99;overflow:hidden }
+.start-menu-header { height:54px;padding:8px 12px;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#1b70c9,#0c4e9e);color:#fff;font:bold 14px Tahoma;text-shadow:1px 1px #073b7c }
+.start-avatar { width:36px;height:36px;display:grid;place-items:center;border:2px solid #fff;border-radius:4px;background:linear-gradient(135deg,#d7ecff,#6fa8e7);color:#174c8b;font:bold 22px Tahoma;box-shadow:0 1px 3px #002b5d }
+.start-menu-columns { display:grid;grid-template-columns:1fr 1fr;min-height:270px }
+.start-menu-left,.start-menu-right { padding:8px 6px;display:flex;flex-direction:column;gap:2px }
+.start-menu-left { background:#fff }
+.start-menu-right { background:#dce9f8;border-left:1px solid #c4d6ea }
+.start-menu-left a,.start-menu-right a { min-height:43px;padding:5px 7px;display:flex;align-items:center;gap:8px;color:#173c68;text-decoration:none;font:11px Tahoma }
+.start-menu-left a:hover,.start-menu-right a:hover { background:#316ac5;color:#fff }
+.start-menu-left a span:last-child { display:grid;gap:2px }
+.start-menu-left small { font-size:10px;color:#64748a }
+.start-menu-left a:hover small { color:#eaf3ff }
+.start-menu-right a { min-height:32px;border-bottom:1px solid #c9d8e8 }
+.start-menu-icon { width:30px;height:30px;display:grid;place-items:center;border:1px solid #c6d4e4;border-radius:4px;background:linear-gradient(#fff,#e5edf6);font-size:19px }
+.start-menu-footer { min-height:42px;padding:5px 9px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#f6f6f6,#d9e5f3);border-top:1px solid #b7cce2;color:#315477;font:bold 11px Tahoma }
+.start-menu-footer button { padding:6px 10px;border:1px solid #9a6b2c;border-radius:3px;background:linear-gradient(#ffe8b2,#e9a43a);color:#4d3108;font:bold 11px Tahoma }
+.site-footer { position:relative;z-index:1;width:min(1100px,calc(100% - 42px));margin:12px auto 52px;padding:8px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border:1px solid #6d9aca;border-radius:3px;background:#e9f1f9eF;color:#294766;font:10px Tahoma }
+.site-footer a { color:#174e96 }
+.window-minimized .hero-content,.window-minimized .window-menu,.window-minimized .window-status,.window-minimized .section-inner { display:none!important }
+.window-minimized { min-height:0!important }
+.window-maximized { position:fixed!important;inset:8px 8px 46px!important;z-index:70!important;overflow:auto!important;margin:0!important }
+.window-closed { display:none!important }
+@media(max-width:1180px) { .desktop-shortcuts { position:relative;left:auto;top:auto;display:flex;justify-content:center;gap:14px;width:auto;margin:0 0 14px;flex-wrap:wrap }.desktop-shortcut { min-width:62px } }
+@media(max-width:768px) { body { background-attachment:scroll }.desktop-area { width:calc(100% - 24px);margin:18px auto 48px }.desktop-shortcuts { gap:10px }.site-footer { width:calc(100% - 24px) } }
+@media(max-width:520px) {
+  body { padding-bottom:40px }.desktop-area { width:calc(100% - 12px);margin:10px auto 38px }
+  .desktop-shortcuts { gap:6px;margin-bottom:9px }.desktop-shortcut { min-width:55px;font-size:9px }
+  .xp-titlebar { min-height:29px;font-size:11px }.window-menu { gap:9px;font-size:10px;padding-inline:7px }
+  .taskbar { height:38px;padding:3px 4px;gap:3px }.start-button { min-width:82px;padding-inline:6px;font-size:14px }.windows-logo { width:19px }
+  .quick-launch { gap:3px;padding:0 3px }.quick-launch a { width:19px }.quick-launch svg { width:18px;height:18px }
+  .taskbar-app { min-width:92px;max-width:calc(100vw - 205px);padding-inline:6px;font-size:9px }.taskbar-tray { padding-inline:5px;gap:4px }.tray-status,.tray-volume { display:none }
+  .start-menu { width:min(360px,calc(100vw - 8px)) }.start-menu-columns { min-height:235px }.start-menu-left a,.start-menu-right a { font-size:10px }
+  .site-footer { font-size:8px;justify-content:center;text-align:center;margin-bottom:48px }
+}
+
+.start-menu-icon svg { width:27px;height:23px;display:block }
+.system-icon { min-height:40px }

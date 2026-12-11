@@ -764,21 +764,55 @@ function initializeXpAnimations() {
 initializeXpAnimations();
 
 
+// Windows XP-style window controls and taskbar integration.
+const xpTaskbarWindows = document.querySelector("#taskbar-windows");
+document.querySelectorAll("[data-task-window]").forEach((task) => task.addEventListener("click", (event) => {
+  const target = document.getElementById(task.dataset.taskWindow);
+  if (target) target.classList.remove("window-minimized", "window-closed");
+}));
 document.querySelectorAll(".xp-titlebar").forEach((titlebar) => {
   const windowElement = titlebar.closest(".xp-window, .project-dialog, .editor-dialog");
   const controls = titlebar.querySelectorAll(".window-controls button");
   if (!windowElement || !controls.length) return;
   const [minimize, maximize, close] = controls;
-  if (minimize && !minimize.dataset.bound) {
-    minimize.dataset.bound = "true";
-    minimize.addEventListener("click", () => windowElement.classList.toggle("window-minimized"));
+  if (minimize && !minimize.dataset.xpBound) {
+    minimize.dataset.xpBound = "true";
+    minimize.addEventListener("click", () => {
+      windowElement.classList.add("window-minimized");
+      if (windowElement.id && xpTaskbarWindows && !xpTaskbarWindows.querySelector('[data-task-window="' + windowElement.id + '"]')) {
+        const title = titlebar.querySelector(":scope > span")?.textContent?.trim() || "Janela";
+        const task = document.createElement("button");
+        task.type = "button";
+        task.className = "taskbar-app";
+        task.dataset.taskWindow = windowElement.id;
+        task.textContent = title;
+        task.addEventListener("click", () => {
+          windowElement.classList.remove("window-minimized");
+          task.remove();
+        });
+        xpTaskbarWindows.append(task);
+      }
+    });
   }
-  if (maximize && !maximize.dataset.bound) {
-    maximize.dataset.bound = "true";
+  if (maximize && !maximize.dataset.xpBound) {
+    maximize.dataset.xpBound = "true";
     maximize.addEventListener("click", () => windowElement.classList.toggle("window-maximized"));
   }
-  if (close && !close.dataset.bound && !close.hasAttribute("data-close-project") && !close.hasAttribute("data-close-editor")) {
-    close.dataset.bound = "true";
-    close.addEventListener("click", () => windowElement.classList.toggle("window-closed"));
+  if (close && !close.dataset.xpBound && !close.hasAttribute("data-close-project") && !close.hasAttribute("data-close-editor")) {
+    close.dataset.xpBound = "true";
+    close.addEventListener("click", () => {
+      windowElement.classList.add("window-closed");
+      const task = xpTaskbarWindows?.querySelector('[data-task-window="' + windowElement.id + '"]');
+      task?.remove();
+    });
   }
+});
+
+// Reabrir janelas fechadas/minimizadas ao navegar pelos atalhos do desktop ou menu Iniciar.
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const targetId = link.getAttribute("href").slice(1);
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (target?.classList.contains("xp-window")) target.classList.remove("window-minimized", "window-closed");
+  });
 });
