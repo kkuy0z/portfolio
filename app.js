@@ -682,3 +682,15 @@ document.querySelector("#reset-data").addEventListener("click", async () => {
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 initializePortfolio();
+
+// Relógio discreto da interface retrô.
+const systemClock = document.querySelector("#system-clock");
+if (systemClock) {
+  const updateSystemClock = () => {
+    systemClock.textContent = new Intl.DateTimeFormat("pt-BR", {
+      hour: "2-digit", minute: "2-digit"
+    }).format(new Date());
+  };
+  updateSystemClock();
+  window.setInterval(updateSystemClock, 30000);
+}
