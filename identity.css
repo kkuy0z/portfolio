@@ -229,3 +229,9 @@ a { color:var(--xp-blue-dark) }
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important }
 }
+
+
+.window-minimized .hero-content,.window-minimized .window-menu,.window-minimized .window-status,.window-minimized .section-inner { display:none!important }
+.window-minimized { min-height:0!important }
+.window-maximized { position:fixed!important;inset:10px 10px 45px!important;z-index:45!important;overflow:auto!important;margin:0!important }
+.window-closed { display:none!important }
