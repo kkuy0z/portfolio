@@ -807,3 +807,12 @@ document.querySelectorAll(".xp-titlebar").forEach((titlebar) => {
     });
   }
 });
+
+// Reabrir janelas fechadas/minimizadas ao navegar pelos atalhos do desktop ou menu Iniciar.
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const targetId = link.getAttribute("href").slice(1);
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (target?.classList.contains("xp-window")) target.classList.remove("window-minimized", "window-closed");
+  });
+});
