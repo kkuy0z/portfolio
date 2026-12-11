@@ -41,7 +41,7 @@
         <a href="#contato" class="desktop-shortcut"><span class="desktop-icon mail-icon" aria-hidden="true">✉</span><span>Contato</span></a>
       </div>
       <section class="hero xp-window window-hero" aria-labelledby="hero-title">
-        <div class="xp-titlebar"><span><span class="title-app-icon">▣</span> Bem-vinda — Eloise Arruda Borges</span><div class="window-controls"><button type="button" aria-label="Minimizar">_</button><button type="button" aria-label="Maximizar">□</button><button type="button" aria-label="Fechar" onclick="document.querySelector('.window-hero').classList.toggle('window-minimized')">×</button></div></div>
+        <div class="xp-titlebar"><span><span class="title-app-icon">▣</span> Bem-vinda — Eloise Arruda Borges</span><div class="window-controls"><button type="button" aria-label="Minimizar">_</button><button type="button" aria-label="Maximizar">□</button><button type="button" aria-label="Fechar" data-window-minimize>×</button></div></div>
         <div class="window-menu"><span>Arquivo</span><span>Editar</span><span>Exibir</span><span>Favoritos</span><span>Ajuda</span><span class="menu-address">C:\PORTFOLIO\HOME</span></div>
         <div class="hero-content">
           <div class="hero-profile">
@@ -104,7 +104,7 @@
       </section>
     </main>
     <footer class="site-footer"><span>© <span id="year">2026</span> ELOISE ARRUDA BORGES</span><span class="visitor-counter">VISITAS DE DEMONSTRAÇÃO <b id="visitor-count">000128</b></span><span>FEITO COM HTML, CSS E CAFÉ ☕</span></footer>
-    <div class="taskbar" role="navigation" aria-label="Barra de tarefas do Windows"><button class="start-button" id="start-button" type="button"><span class="windows-flag">✦</span> iniciar</button><div class="taskbar-divider"></div><a class="taskbar-app active" href="#inicio"><span>▣</span> Eloise — Portfólio</a><div class="taskbar-tray"><span class="tray-network">◉</span><span class="tray-volume">◖</span><time id="taskbar-clock">00:00</time></div></div>
+    <div class="taskbar" role="navigation" aria-label="Barra de tarefas do Windows"><button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu"><span class="windows-flag">✦</span> iniciar</button><div class="taskbar-divider"></div><a class="taskbar-app active" href="#inicio"><span>▣</span> Eloise — Portfólio</a><div class="taskbar-tray"><span class="tray-network">◉</span><span class="tray-volume">◖</span><time id="taskbar-clock">00:00</time></div></div>
     <div class="start-menu" id="start-menu" hidden><div class="start-user">Eloise <small>Portfólio pessoal</small></div><a href="#sobre">📁 Sobre mim</a><a href="#trabalhos">📂 Meus projetos</a><a href="#habilidades">💾 Habilidades</a><a href="#contato">✉ Contato</a><button type="button" id="start-close">Desligar…</button></div>
     <dialog class="project-dialog xp-window" id="project-dialog" aria-labelledby="dialog-title">
       <div class="xp-titlebar"><span> <span class="pixel-icon">▣</span> Detalhes do projeto</span><div class="window-controls"><button type="button" aria-label="Minimizar">_</button><button type="button" aria-label="Maximizar">□</button><button type="button" class="dialog-close" data-close-project aria-label="Fechar">×</button></div></div>
