@@ -694,3 +694,91 @@ if (systemClock) {
   updateSystemClock();
   window.setInterval(updateSystemClock, 30000);
 }
+
+
+// Windows XP Luna interactions: taskbar, clock, contact form and motion.
+const startButton = document.querySelector("#start-button");
+const startMenu = document.querySelector("#start-menu");
+const startClose = document.querySelector("#start-close");
+const taskbarClock = document.querySelector("#taskbar-clock");
+
+function closeStartMenu() {
+  if (!startMenu || !startButton) return;
+  startMenu.hidden = true;
+  startButton.setAttribute("aria-expanded", "false");
+}
+if (startButton && startMenu) {
+  startButton.addEventListener("click", () => {
+    startMenu.hidden = !startMenu.hidden;
+    startButton.setAttribute("aria-expanded", String(!startMenu.hidden));
+  });
+  startClose?.addEventListener("click", closeStartMenu);
+  startMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeStartMenu));
+  document.addEventListener("click", (event) => {
+    if (!startMenu.hidden && !startMenu.contains(event.target) && !startButton.contains(event.target)) closeStartMenu();
+  });
+}
+document.querySelectorAll("[data-window-minimize]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const windowElement = button.closest(".xp-window");
+    windowElement?.classList.toggle("window-minimized");
+  });
+});
+function updateTaskbarClock() {
+  if (!taskbarClock) return;
+  taskbarClock.textContent = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+}
+updateTaskbarClock();
+window.setInterval(updateTaskbarClock, 30000);
+
+const contactForm = document.querySelector("#contact-form");
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const destination = String(portfolioData.profile.email || "").trim();
+  if (!destination) {
+    document.querySelector("#contact-feedback").textContent = "O e-mail de contato ainda não foi configurado. Use o LinkedIn ou GitHub abaixo.";
+    return;
+  }
+  const values = Object.fromEntries(new FormData(form).entries());
+  const subject = encodeURIComponent(values.subject);
+  const body = encodeURIComponent("Nome: " + values.name + "\nE-mail: " + values.email + "\n\n" + values.message);
+  window.location.href = "mailto:" + encodeURIComponent(destination) + "?subject=" + subject + "&body=" + body;
+  document.querySelector("#contact-feedback").textContent = "Seu aplicativo de e-mail foi aberto com a mensagem preenchida.";
+});
+
+function initializeXpAnimations() {
+  if (!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (document.documentElement.dataset.xpMotionReady === "true") return;
+  document.documentElement.dataset.xpMotionReady = "true";
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.fromTo(".window-hero", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" });
+  gsap.fromTo(".desktop-shortcut", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.08, delay: 0.25, ease: "power1.out" });
+  gsap.utils.toArray("main > .content-window").forEach((section) => {
+    gsap.fromTo(section, { y: 24, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.55, ease: "power2.out",
+      scrollTrigger: { trigger: section, start: "top 86%", once: true }
+    });
+  });
+}
+initializeXpAnimations();
+
+
+document.querySelectorAll(".xp-titlebar").forEach((titlebar) => {
+  const windowElement = titlebar.closest(".xp-window, .project-dialog, .editor-dialog");
+  const controls = titlebar.querySelectorAll(".window-controls button");
+  if (!windowElement || !controls.length) return;
+  const [minimize, maximize, close] = controls;
+  if (minimize && !minimize.dataset.bound) {
+    minimize.dataset.bound = "true";
+    minimize.addEventListener("click", () => windowElement.classList.toggle("window-minimized"));
+  }
+  if (maximize && !maximize.dataset.bound) {
+    maximize.dataset.bound = "true";
+    maximize.addEventListener("click", () => windowElement.classList.toggle("window-maximized"));
+  }
+  if (close && !close.dataset.bound && !close.hasAttribute("data-close-project") && !close.hasAttribute("data-close-editor")) {
+    close.dataset.bound = "true";
+    close.addEventListener("click", () => windowElement.classList.toggle("window-closed"));
+  }
+});
