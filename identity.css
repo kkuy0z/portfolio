@@ -310,3 +310,6 @@ body::before { content:"";position:fixed;inset:0;z-index:-1;background:linear-gr
   .start-menu { width:min(360px,calc(100vw - 8px)) }.start-menu-columns { min-height:235px }.start-menu-left a,.start-menu-right a { font-size:10px }
   .site-footer { font-size:8px;justify-content:center;text-align:center;margin-bottom:48px }
 }
+
+.start-menu-icon svg { width:27px;height:23px;display:block }
+.system-icon { min-height:40px }
