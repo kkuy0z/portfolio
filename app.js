@@ -737,14 +737,14 @@ contactForm?.addEventListener("submit", (event) => {
   const form = event.currentTarget;
   const destination = String(portfolioData.profile.email || "").trim();
   if (!destination) {
-    showToast("O e-mail de contato ainda não foi configurado. Use o LinkedIn ou GitHub abaixo.");
+    document.querySelector("#contact-feedback").textContent = "O e-mail de contato ainda não foi configurado. Use o LinkedIn ou GitHub abaixo.";
     return;
   }
   const values = Object.fromEntries(new FormData(form).entries());
   const subject = encodeURIComponent(values.subject);
   const body = encodeURIComponent("Nome: " + values.name + "\nE-mail: " + values.email + "\n\n" + values.message);
   window.location.href = "mailto:" + encodeURIComponent(destination) + "?subject=" + subject + "&body=" + body;
-  showToast("Seu aplicativo de e-mail foi aberto com a mensagem.");
+  document.querySelector("#contact-feedback").textContent = "Seu aplicativo de e-mail foi aberto com a mensagem preenchida.";
 });
 
 function initializeXpAnimations() {
@@ -762,3 +762,23 @@ function initializeXpAnimations() {
   });
 }
 initializeXpAnimations();
+
+
+document.querySelectorAll(".xp-titlebar").forEach((titlebar) => {
+  const windowElement = titlebar.closest(".xp-window, .project-dialog, .editor-dialog");
+  const controls = titlebar.querySelectorAll(".window-controls button");
+  if (!windowElement || !controls.length) return;
+  const [minimize, maximize, close] = controls;
+  if (minimize && !minimize.dataset.bound) {
+    minimize.dataset.bound = "true";
+    minimize.addEventListener("click", () => windowElement.classList.toggle("window-minimized"));
+  }
+  if (maximize && !maximize.dataset.bound) {
+    maximize.dataset.bound = "true";
+    maximize.addEventListener("click", () => windowElement.classList.toggle("window-maximized"));
+  }
+  if (close && !close.dataset.bound && !close.hasAttribute("data-close-project") && !close.hasAttribute("data-close-editor")) {
+    close.dataset.bound = "true";
+    close.addEventListener("click", () => windowElement.classList.toggle("window-closed"));
+  }
+});
