@@ -766,6 +766,10 @@ initializeXpAnimations();
 
 // Windows XP-style window controls and taskbar integration.
 const xpTaskbarWindows = document.querySelector("#taskbar-windows");
+document.querySelectorAll("[data-task-window]").forEach((task) => task.addEventListener("click", (event) => {
+  const target = document.getElementById(task.dataset.taskWindow);
+  if (target) target.classList.remove("window-minimized", "window-closed");
+}));
 document.querySelectorAll(".xp-titlebar").forEach((titlebar) => {
   const windowElement = titlebar.closest(".xp-window, .project-dialog, .editor-dialog");
   const controls = titlebar.querySelectorAll(".window-controls button");
