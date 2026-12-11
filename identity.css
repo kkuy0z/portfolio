@@ -235,3 +235,8 @@ a { color:var(--xp-blue-dark) }
 .window-minimized { min-height:0!important }
 .window-maximized { position:fixed!important;inset:10px 10px 45px!important;z-index:45!important;overflow:auto!important;margin:0!important }
 .window-closed { display:none!important }
+
+.desktop-svg-icon { display:block;width:36px;height:32px;image-rendering:pixelated;filter:drop-shadow(1px 2px 1px #777) }
+.section-kicker { font:17px/1.2 "VT323","Courier New",monospace;letter-spacing:.04em }
+.visitor-counter { font:7px/1.5 "Press Start 2P",Tahoma,sans-serif;letter-spacing:-.04em }
+.window-minimized .xp-titlebar { border-radius:6px }
