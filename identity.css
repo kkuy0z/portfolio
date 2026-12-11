@@ -313,3 +313,16 @@ body::before { content:"";position:fixed;inset:0;z-index:-1;background:linear-gr
 
 .start-menu-icon svg { width:27px;height:23px;display:block }
 .system-icon { min-height:40px }
+
+
+/* Wallpaper escolhido: imagem enviada pelo usuário. */
+body {
+  background-image: url("https://imgs.search.brave.com/Ayx3W9--SYnpYXKCt8usnWdTNNxVtUw9N8IcZ7rF0MY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/d2FsbHBhcGVyaHVi/LmFwcC9fbmV4dC9p/bWFnZT91cmw9aHR0/cHM6Ly9jZG4ud2Fs/bHBhcGVyaHViLmFw/cC9jbG91ZGNhY2hl/L2UvNi83LzMvMS80/L2U2NzMxNDkzY2Q1/MDEwM2UzNTYxMjg4/YzMzYTZhNTg5Yzli/ZjY3YWIuanBnJnc9/NjQwJnE9NzU") !important;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+@media (max-width: 768px) {
+  body { background-attachment: scroll; }
+}
