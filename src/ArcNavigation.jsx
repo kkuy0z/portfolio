@@ -39,6 +39,7 @@ export default function ArcNavigation() {
 
   return (
     <div className="arc-navigation-shell">
+      <span className="arc-navigation-backdrop" aria-hidden="true" />
       <span className="arc-navigation-edge" aria-hidden="true" />
       <nav className="arc-navigation" aria-label="Navegação por seções">
       <span className="arc-navigation__heading">INDEX / 04</span>
