@@ -40,18 +40,18 @@ const artwork = (eyebrow, word, subheading, variant = 0) => {
 };
 
 const projects = [
-  {src:artwork('SCHOOL MANAGEMENT SYSTEM','GOSCHOOL','FULL STACK · NODE.JS · MYSQL',0),alt:'Arte cromada tipográfica do GoSchool',title:'GoSchool',subtitle:'FULL STACK · NODE.JS · MYSQL'},
-  {src:artwork('RESOURCE SCHEDULER','RESERVE','WEB APP · JAVASCRIPT · MYSQL',1),alt:'Arte cromada tipográfica do Sistema de Reservas',title:'Sistema de Reservas',subtitle:'WEB APP · JAVASCRIPT · MYSQL'},
-  {src:artwork('PROGRESSIVE WEB APP','MINYU','PWA · JAVASCRIPT · JSON',2),alt:'Arte cromada tipográfica do Minyu Restaurante',title:'Minyu Restaurante',subtitle:'PWA · JAVASCRIPT · JSON'},
-  {src:artwork('WORLD CUP 2026','FIFA','REST API · JAVASCRIPT',3),alt:'Arte cromada tipográfica da Copa do Mundo 2026',title:'World Cup 2026',subtitle:'REST API · JAVASCRIPT'},
-  {src:artwork('MANAGEMENT SYSTEM','VETCARE','HTML · CSS · MYSQL',4),alt:'Arte cromada tipográfica da Gestão Veterinária',title:'Gestão Veterinária',subtitle:'HTML · CSS · MYSQL'}
+  {src:artwork('SCHOOL MANAGEMENT SYSTEM','GOSCHOOL','FULL STACK · NODE.JS · MYSQL',0),alt:'Arte cromada tipográfica do GoSchool',title:'GoSchool',subtitle:'Plataforma escolar full stack com módulos acadêmicos, gestão, reservas e comunicação.',link:'https://goschool-7jgf.onrender.com/',linkLabel:'Acessar aplicação'},
+  {src:artwork('RESOURCE SCHEDULER','RESERVE','WEB APP · JAVASCRIPT · MYSQL',1),alt:'Arte cromada tipográfica do Sistema de Reservas',title:'Sistema de Reservas',subtitle:'Aplicação web para organizar reservas de recursos e consultar disponibilidade em horários.',link:'https://github.com/kkuy0z',linkLabel:'Ver projetos no GitHub'},
+  {src:artwork('PROGRESSIVE WEB APP','MINYU','PWA · JAVASCRIPT · JSON',2),alt:'Arte cromada tipográfica do Minyu Restaurante',title:'Minyu Restaurante',subtitle:'PWA para experiência digital de restaurante, com interface responsiva e dados em JSON.',link:'https://github.com/kkuy0z/Minyu-Restaurante',linkLabel:'Ver repositório'},
+  {src:artwork('WORLD CUP 2026','FIFA','REST API · JAVASCRIPT',3),alt:'Arte cromada tipográfica da Copa do Mundo 2026',title:'Copa do Mundo FIFA 2026',subtitle:'Site temático com informações da competição integradas por API e JavaScript.',link:'https://github.com/kkuy0z',linkLabel:'Ver projetos no GitHub'},
+  {src:artwork('MANAGEMENT SYSTEM','VETCARE','HTML · CSS · MYSQL',4),alt:'Arte cromada tipográfica da Gestão Veterinária',title:'Gestão Veterinária',subtitle:'Projeto de prática para gestão de rotinas e informações de uma clínica veterinária.',link:'https://github.com/kkuy0z',linkLabel:'Ver projetos no GitHub'}
 ];
 
 const root = document.getElementById('flex-carousel-root');
 if (root) createRoot(root).render(
   <div className="flex-carousel-frame">
     <FlexCarousel items={projects} preset="liquid" intro="rise" fit="landscape" cardHeight={0.62} gap={18} radius={3} squeeze={0.2} liquid={0.35} dispersion={0.55} focusOnClick autoplay interval={5.2} captions={false} captureWheel
-      onSelect={(index) => { const urls=['https://github.com/kkuy0z/goschool',null,'https://github.com/kkuy0z/Minyu-Restaurante',null,null]; if(urls[index]) window.open(urls[index],'_blank','noopener,noreferrer'); }} />
+      onSelect={(index, item) => { if(item?.link) window.open(item.link,'_blank','noopener,noreferrer'); }} captions />
   </div>
 );
 
