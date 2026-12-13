@@ -16,6 +16,7 @@ const normalizeAngle = angle => {
 export default function ArcNavigation() {
   const [active, setActive] = useState('top');
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
   const navRef = useRef(null);
   const rotorRef = useRef(null);
   const dragRef = useRef(null);
@@ -170,6 +171,7 @@ export default function ArcNavigation() {
     const target = document.getElementById(id);
     if (!target) return;
     setActive(id);
+    setDismissed(true);
     target.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'start'
@@ -186,9 +188,9 @@ export default function ArcNavigation() {
   };
 
   return (
-    <div className="arc-navigation-shell">
+    <div className={`arc-navigation-shell${dismissed ? ' is-dismissed' : ''}`}>
       <span className="arc-navigation-backdrop" aria-hidden="true" />
-      <span className="arc-navigation-edge" tabIndex={0} aria-label="Abrir navegação" />
+      <span className="arc-navigation-edge" tabIndex={0} aria-label="Abrir navegação" onPointerEnter={() => setDismissed(false)} onFocus={() => setDismissed(false)} />
       <nav
         ref={navRef}
         className="arc-navigation"
@@ -200,7 +202,7 @@ export default function ArcNavigation() {
       >
         <div className="arc-navigation__rotor" ref={rotorRef}>
           <span className="arc-navigation__heading">INDEX / 04</span>
-          <div className="arc-navigation__hub" aria-hidden="true">
+          <div className="arc-navigation__hub">
             <span className="arc-navigation__hub-core" />
             <button
               className="arc-navigation__sound"
