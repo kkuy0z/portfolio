@@ -116,12 +116,57 @@
     .progress{position:fixed;z-index:20;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,#fff,#777,#fff)}
     .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
     .reveal.visible{opacity:1;transform:translateY(0)}
+    /* Motion system — animated chrome, floating desktop objects and responsive interactions */
+    .hero-frame{isolation:isolate;animation:frame-arrive 1s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes frame-arrive{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+    .hero-grid{animation:grid-drift 28s linear infinite}
+    @keyframes grid-drift{to{background-position:34px 34px}}
+    .hero-orbit{animation:orbit-drift 18s ease-in-out infinite alternate}
+    .hero-orbit:before{animation:orbit-inner 12s ease-in-out infinite alternate}
+    @keyframes orbit-drift{0%{transform:rotate(-15deg) scale(.96)}100%{transform:rotate(-5deg) scale(1.05)}}
+    @keyframes orbit-inner{to{transform:rotate(35deg) scale(1.08)}}
+    .chrome-fluid{transform-origin:50% 50%;will-change:transform,border-radius;background-size:220% 220%;animation:chrome-flow 11s ease-in-out infinite,chrome-shine 8s linear infinite;filter:url(#liquid-distort) drop-shadow(0 12px 18px #000)}
+    .chrome-fluid:before{animation:chrome-blob-a 9s ease-in-out infinite alternate}
+    .chrome-fluid:after{animation:chrome-blob-b 12s ease-in-out infinite alternate}
+    @keyframes chrome-flow{0%,100%{transform:translate3d(-10px,-5px,0) rotate(-14deg) scale(1);border-radius:48% 52% 38% 62% / 50% 40% 60% 50%}25%{transform:translate3d(28px,18px,0) rotate(3deg) scale(1.08);border-radius:61% 39% 57% 43% / 38% 58% 42% 62%}50%{transform:translate3d(8px,35px,0) rotate(15deg) scale(.96);border-radius:38% 62% 42% 58% / 60% 35% 65% 40%}75%{transform:translate3d(-24px,15px,0) rotate(-5deg) scale(1.05);border-radius:55% 45% 35% 65% / 42% 62% 38% 58%}}
+    @keyframes chrome-shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes chrome-blob-a{0%{transform:translate(-12px,-8px) rotate(-12deg) scale(.9)}100%{transform:translate(35px,16px) rotate(28deg) scale(1.18)}}
+    @keyframes chrome-blob-b{0%{transform:translate(10px,15px) rotate(20deg) scale(1)}100%{transform:translate(-22px,-20px) rotate(-35deg) scale(.82)}}
+    .hero-title h1{background-size:100% 240%;animation:metal-glint 5s ease-in-out infinite; background-position:50% 0}
+    @keyframes metal-glint{0%,100%{background-position:50% 0}50%{background-position:50% 100%}}
+    .window{animation:window-float 7s ease-in-out infinite;will-change:transform}
+    .terminal-right{animation-delay:-2.4s}.skills-window{animation-delay:-4.6s}
+    @keyframes window-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+    .monitor{animation:monitor-hover 6s ease-in-out infinite;transform-origin:60% 70%}
+    @keyframes monitor-hover{0%,100%{translate:0 0;rotate:5deg}50%{translate:0 -12px;rotate:11deg}}
+    .cursor-mark{animation:cursor-hover 4s ease-in-out infinite}
+    @keyframes cursor-hover{0%,100%{translate:0 0}50%{translate:-9px -8px}}
+    .checker.top-left{animation:checker-flicker 7s steps(2,end) infinite}
+    @keyframes checker-flicker{0%,90%,100%{opacity:.95}93%{opacity:.45}96%{opacity:.8}}
+    .ticker:hover .ticker-track{animation-play-state:paused}
+    .project{transform-style:preserve-3d}
+    .project-art>*{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    .project:hover .art-window{transform:perspective(700px) rotateY(-7deg) rotateX(4deg) translateY(-5px)}
+    .project:hover .art-calendar{transform:rotate(2deg) scale(1.04)}
+    .project:hover .art-chrome{animation:chrome-orb 4s ease-in-out infinite}
+    .project:hover .art-menu{transform:rotate(-3deg) translateY(-4px)}
+    @keyframes chrome-orb{50%{transform:translate(-50%,-50%) rotate(35deg) scale(1.08);filter:brightness(1.25)}}
+    .tag,.skill-list span{transition:background .25s,color .25s,border-color .25s,transform .25s}
+    .tag:hover,.skill-list span:hover{background:#eee;color:#080808;border-color:#fff;transform:translateY(-3px)}
+    .contact-panel{transition:box-shadow .3s,border-color .3s}
+    .contact-panel:hover{border-color:#eee;box-shadow:9px 9px 0 #555}
+    .contact-links a span:last-child{display:inline-block;transition:transform .25s}
+    .contact-links a:hover span:last-child{transform:translate(4px,-4px)}
+    .spark{will-change:transform,opacity}
+    .progress{transition:width .08s linear}
+    @media(prefers-reduced-motion:reduce){.hero-frame,.hero-grid,.hero-orbit,.hero-orbit:before,.chrome-fluid,.chrome-fluid:before,.chrome-fluid:after,.hero-title h1,.window,.monitor,.cursor-mark,.checker.top-left,.project:hover .art-chrome{animation:none!important}.chrome-fluid{filter:drop-shadow(0 8px 10px #000)}}
     @media(max-width:850px){.terminal-left{left:2%;top:8%;width:190px}.terminal-left .window-body{font-size:9px}.skills-window{left:2%;bottom:7%;width:180px}.terminal-right{right:2%;bottom:8%;width:185px}.monitor{right:3%;top:27%;transform:scale(.8) rotate(8deg)}.hero-title{top:48%}.hero-title h1{font-size:clamp(32px,7.2vw,66px)}.hero-title p{letter-spacing:.2em}.hero-frame{min-height:520px}.project.featured,.project.compact{grid-column:span 6}.about-layout{gap:35px}}
     @media(max-width:600px){.wrap{width:calc(100% - 34px)}.topbar{height:auto;min-height:62px}.topbar-inner{flex-wrap:wrap;padding:14px 0;gap:12px}.status{order:3;width:100%;font-size:8px}nav{gap:16px}nav a{font-size:9px}.hero{padding:18px 0 58px}.hero-frame{min-height:570px}.chrome-fluid{left:25%;width:280px}.hero-title{top:42%;width:96%}.hero-title h1{font-size:clamp(29px,8.6vw,48px);letter-spacing:-.11em}.hero-title p{font-size:10px;letter-spacing:.14em;margin-top:12px}.hero-links{margin-top:27px;width:90%}.hero-links a{padding:11px 4px;font-size:8px}.terminal-left{top:5%;left:3%;width:155px}.terminal-left .window-bar,.skills-window .window-bar,.terminal-right .window-bar{height:20px;font-size:8px}.terminal-left .window-body{padding:7px;font-size:8px}.skills-window{left:3%;bottom:4%;width:155px}.skills-window .window-body{padding:7px;font-size:8px}.terminal-right{right:3%;bottom:4%;width:150px}.terminal-right .window-body{padding:7px;font-size:8px}.monitor{right:1%;top:18%;transform:scale(.58) rotate(8deg);transform-origin:top right}.cursor-mark{right:14%;top:53%;font-size:27px}.checker{width:68px;height:34px;background-size:16px 16px;background-position:0 0,8px 8px}.checker.top-left{width:70px;height:36px}.hero-bottom{align-items:flex-start;flex-direction:column;margin-top:23px}.hero-caption{font-size:12px}.hero-cta{width:100%}.button{flex:1;justify-content:center}.ticker-track{font-size:9px}.section{padding:65px 0}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.section-note{margin:0}.project-grid{gap:14px}.project.featured,.project.compact,.project{grid-column:1/-1}.project-art{height:180px}.project-info{padding:17px}.project-foot{align-items:flex-start;flex-direction:column}.about-layout{grid-template-columns:1fr;gap:24px}.contact-panel{grid-template-columns:1fr;gap:18px;padding:24px}.contact-links{width:100%}footer{flex-direction:column;font-size:8px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.ticker-track{animation:none}}
   </style>
 </head>
 <body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><filter id="liquid-distort" x="-25%" y="-35%" width="150%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values=".012 .025;.022 .012;.01 .03;.012 .025" dur="12s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="19" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="12;25;16;12" dur="9s" repeatCount="indefinite"/></feDisplacementMap></filter></svg>
   <div class="progress" aria-hidden="true"></div>
   <header class="topbar">
     <div class="wrap topbar-inner">
