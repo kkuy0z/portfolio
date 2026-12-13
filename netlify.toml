@@ -1,7 +1,0 @@
-[build]
-  publish = "."
-
-[[headers]]
-  for = "/supabase-config.js"
-  [headers.values]
-    Cache-Control = "no-cache"
