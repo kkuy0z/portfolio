@@ -8,66 +8,64 @@ const sections = [
 ];
 
 export default function ArcNavigation() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState('top');
 
   useEffect(() => {
-    const nodes = sections
-      .map((section, index) => ({ ...section, index, node: document.getElementById(section.id) }))
-      .filter(section => section.node);
-
-    if (!nodes.length) return undefined;
+    const targets = sections.map(section => document.getElementById(section.id)).filter(Boolean);
+    if (!('IntersectionObserver' in window)) return undefined;
 
     const observer = new IntersectionObserver(entries => {
       const visible = entries
         .filter(entry => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) {
-        const match = nodes.find(section => section.node === visible.target);
-        if (match) setActive(match.index);
-      }
-    }, { rootMargin: '-32% 0px -42% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+      if (visible) setActive(visible.target.id);
+    }, { rootMargin: '-28% 0px -48% 0px', threshold: [0, 0.12, 0.3, 0.55] });
 
-    nodes.forEach(section => observer.observe(section.node));
+    targets.forEach(target => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 
-  const navigate = id => {
+  const navigate = (event, id) => {
+    event.preventDefault();
     const target = document.getElementById(id);
     if (!target) return;
-    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    setActive(sections.findIndex(section => section.id === id));
+    setActive(id);
+    target.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    });
+    window.history.replaceState(null, '', `#${id}`);
   };
 
   return (
     <nav className="arc-navigation" aria-label="Navegação por seções">
-      <span className="arc-navigation__eyebrow">NAV / 00—03</span>
-      <div className="arc-navigation__list">
+      <span className="arc-navigation__heading">INDEX / 04</span>
+      <span className="arc-navigation__rail" aria-hidden="true" />
+      <ul className="arc-navigation__list">
         {sections.map((section, index) => {
-          const offset = index - active;
-          const distance = Math.abs(offset);
+          const offset = index - (sections.length - 1) / 2;
+          const isActive = active === section.id;
           return (
-            <button
-              className={`arc-navigation__item ${index === active ? 'is-active' : ''}`}
-              key={section.id}
-              type="button"
-              style={{
-                '--arc-y': `${offset * 52}px`,
-                '--arc-x': `${distance * distance * 9}px`,
-                '--arc-rotation': `${offset * -5}deg`,
-                '--arc-scale': 1 - distance * 0.09,
-                '--arc-opacity': Math.max(0.38, 1 - distance * 0.2)
-              }}
-              aria-current={index === active ? 'location' : undefined}
-              onClick={() => navigate(section.id)}
-            >
-              <span className="arc-navigation__number">{section.number}</span>
-              <span className="arc-navigation__label">{section.label}</span>
-              <span className="arc-navigation__indicator" aria-hidden="true" />
-            </button>
+            <li className="arc-navigation__item" key={section.id}>
+              <a
+                className={`arc-navigation__link${isActive ? ' is-active' : ''}`}
+                href={`#${section.id}`}
+                onClick={event => navigate(event, section.id)}
+                aria-current={isActive ? 'location' : undefined}
+                style={{
+                  '--arc-offset': offset,
+                  '--arc-scale': isActive ? 1 : 1 - Math.abs(offset) * 0.055
+                }}
+              >
+                <span className="arc-navigation__number">{section.number}</span>
+                <span className="arc-navigation__label">{section.label}</span>
+                <span className="arc-navigation__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
           );
         })}
-      </div>
-      <span className="arc-navigation__footer">SELECT / SCROLL</span>
+      </ul>
+      <span className="arc-navigation__foot">SCROLL TO EXPLORE</span>
     </nav>
   );
 }
