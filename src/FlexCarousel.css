@@ -129,14 +129,3 @@
     opacity: 1;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .flex-carousel__caption,
-  .flex-carousel__title {
-    animation: none;
-  }
-
-  .flex-carousel__reel {
-    transition: none;
-  }
-}
