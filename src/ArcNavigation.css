@@ -54,9 +54,10 @@
   border: 1px solid rgba(240,240,240,.7);
   border-radius: 280px 0 0 280px;
   background:
-    radial-gradient(ellipse at 28% 25%, rgba(255,255,255,.19), transparent 32%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.085), transparent 58%),
-    linear-gradient(145deg, rgba(39,39,39,.97), rgba(4,4,4,.98) 58%, rgba(24,24,24,.97));
+    repeating-conic-gradient(from -8deg at 78% 50%, rgba(255,255,255,.025) 0deg 1deg, transparent 1deg 8deg),
+    radial-gradient(circle at 78% 50%, rgba(255,255,255,.15) 0, rgba(255,255,255,.035) 34%, transparent 35%),
+    radial-gradient(ellipse at 28% 25%, rgba(255,255,255,.2), transparent 32%),
+    linear-gradient(145deg, rgba(48,48,48,.98), rgba(4,4,4,.99) 58%, rgba(26,26,26,.98));
   box-shadow:
     0 30px 110px rgba(0,0,0,.62),
     0 0 0 7px rgba(255,255,255,.035),
@@ -140,6 +141,7 @@
   cursor: grab;
   touch-action: none;
   will-change: transform;
+  background: radial-gradient(circle at 76% 50%, transparent 0 37%, rgba(255,255,255,.035) 37.2%, transparent 37.8% 48%, rgba(255,255,255,.045) 48.2%, transparent 48.8%);
 }
 .arc-navigation:active .arc-navigation__rotor { cursor: grabbing; }
 .arc-navigation__rotor::before {
@@ -223,19 +225,21 @@
   position: absolute;
   isolation: isolate;
   display: flex;
-  width: 176px;
-  min-height: 66px;
+  width: 194px;
+  min-height: 74px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 0 14px;
+  gap: 8px;
+  padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 999px;
   color: #bdbdbd;
   font-family: "Arial Black", "Franklin Gothic Heavy", Impact, sans-serif;
-  font-size: clamp(13px, 1.15vw, 16px);
-  font-weight: 900;
-  letter-spacing: .035em;
+  font-size: clamp(17px, 1.55vw, 22px);
+  font-weight: 950;
+  letter-spacing: -.055em;
+  line-height: .92;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   transform: translate(-50%, -50%) scale(var(--arc-scale));
@@ -277,8 +281,8 @@
 .arc-navigation__link.is-active {
   color: #fff;
   border-color: rgba(255,255,255,.56);
-  background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.035));
-  box-shadow: 0 0 30px rgba(255,255,255,.2), inset 0 0 18px rgba(255,255,255,.12);
+  background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.045));
+  box-shadow: 0 0 34px rgba(255,255,255,.24), inset 0 0 22px rgba(255,255,255,.16);
 }
 .arc-navigation__link.is-active { transform: translate(-50%, -50%) scale(1.1); }
 .arc-navigation__link:hover .arc-navigation__arrow,
@@ -324,8 +328,8 @@
     min-height: 38px;
     padding: 0 4px;
     transform: none;
-    font-size: 8px;
-    letter-spacing: .015em;
+    font-size: 10px;
+    letter-spacing: -.025em;
   }
   .arc-navigation__link::before { display: none; }
   .arc-navigation__arrow { display: none; }
