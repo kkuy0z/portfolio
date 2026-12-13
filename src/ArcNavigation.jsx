@@ -38,7 +38,9 @@ export default function ArcNavigation() {
   };
 
   return (
-    <nav className="arc-navigation" aria-label="Navegação por seções">
+    <div className="arc-navigation-shell">
+      <span className="arc-navigation-edge" aria-hidden="true" />
+      <nav className="arc-navigation" aria-label="Navegação por seções">
       <span className="arc-navigation__heading">INDEX / 04</span>
       <span className="arc-navigation__rail" aria-hidden="true" />
       <ul className="arc-navigation__list">
@@ -66,6 +68,7 @@ export default function ArcNavigation() {
         })}
       </ul>
       <span className="arc-navigation__foot">SCROLL TO EXPLORE</span>
-    </nav>
+      </nav>
+    </div>
   );
 }
