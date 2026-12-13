@@ -218,14 +218,14 @@
   height: 0;
 }
 .arc-navigation__item:nth-child(1) { top: 16%; left: 43%; }
-.arc-navigation__item:nth-child(2) { top: 39%; left: 23%; }
-.arc-navigation__item:nth-child(3) { top: 61%; left: 23%; }
+.arc-navigation__item:nth-child(2) { top: 39%; left: 34%; }
+.arc-navigation__item:nth-child(3) { top: 61%; left: 34%; }
 .arc-navigation__item:nth-child(4) { top: 84%; left: 43%; }
 .arc-navigation__link {
   position: absolute;
   isolation: isolate;
   display: flex;
-  width: 194px;
+  width: 172px;
   min-height: 74px;
   align-items: center;
   justify-content: center;
