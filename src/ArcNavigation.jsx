@@ -106,12 +106,6 @@ export default function ArcNavigation() {
     };
 
     if (rotorRef.current) rotorRef.current.style.transition = 'none';
-    try {
-      nav.setPointerCapture(event.pointerId);
-    } catch {
-      // Pointer capture is not required for click navigation.
-    }
-
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (AudioContextClass && !audioRef.current) {
       try {
@@ -128,7 +122,14 @@ export default function ArcNavigation() {
 
     const angle = Math.atan2(event.clientY - drag.centerY, event.clientX - drag.centerX);
     const delta = normalizeAngle(angle - drag.lastAngle);
-    if (Math.abs(delta) > 0.002) {
+    if (Math.abs(delta) > 0.035) {
+      if (!drag.moved) {
+        try {
+          navRef.current?.setPointerCapture(event.pointerId);
+        } catch {
+          // Pointer capture is optional; the disc still rotates while the pointer remains over it.
+        }
+      }
       drag.moved = true;
       drag.lastDelta = delta * (180 / Math.PI);
       setRotation(rotationRef.current + drag.lastDelta, Math.sign(delta) || 1);
