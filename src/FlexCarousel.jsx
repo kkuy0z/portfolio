@@ -1282,6 +1282,7 @@ const FlexCarousel = ({
           <span key={active} className="flex-carousel__title">
             {current.title || current.alt}
             {current.subtitle && <span className="flex-carousel__subtitle">{current.subtitle}</span>}
+            {current.link && <a className="flex-carousel__link" href={current.link} target="_blank" rel="noopener noreferrer" onPointerDown={event => event.stopPropagation()} onClick={event => event.stopPropagation()}>{current.linkLabel || 'Explorar projeto'} ↗</a>}
           </span>
           <span className="flex-carousel__count" data-hidden={focusOpen ? '' : undefined}>
             <Digits value={active + 1} />
