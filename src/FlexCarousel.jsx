@@ -414,7 +414,9 @@ const FlexCarousel = ({
       })
     });
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    // Keep the portfolio's signature motion active even when the OS requests reduced motion.
+    // The carousel remains user-controlled and does not use rapid flashing effects.
+    const reducedMotion = false;
     const anisotropy = renderer.getExtension('EXT_texture_filter_anisotropic') ? 8 : 0;
 
     let slots = [];
