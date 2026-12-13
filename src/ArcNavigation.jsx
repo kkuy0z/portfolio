@@ -201,7 +201,6 @@ export default function ArcNavigation() {
         onPointerCancel={finishPointer}
       >
         <div className="arc-navigation__rotor" ref={rotorRef}>
-          <span className="arc-navigation__heading">INDEX / 04</span>
           <div className="arc-navigation__hub">
             <span className="arc-navigation__hub-core" />
             <button
@@ -231,7 +230,6 @@ export default function ArcNavigation() {
                       '--arc-scale': isActive ? 1 : 1 - Math.abs(offset) * 0.055
                     }}
                   >
-                    <span className="arc-navigation__number">{section.number}</span>
                     <span className="arc-navigation__label">{section.label}</span>
                     <span className="arc-navigation__arrow" aria-hidden="true">↗</span>
                   </a>
@@ -239,7 +237,6 @@ export default function ArcNavigation() {
               );
             })}
           </ul>
-          <span className="arc-navigation__foot">DRAG TO ROTATE · 360°</span>
         </div>
       </nav>
     </div>
