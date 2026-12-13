@@ -533,6 +533,64 @@
       .chrome-orb,.chrome-orb::before,.chrome-ring,h1 span.relative { animation:none !important; }
     }
 
+  
+    /* FINAL POLISH — chromatic typography and live 3D stage */
+    .hero-title > span.relative {
+      color:transparent !important;
+      background:linear-gradient(108deg,#fff 0%,#aeb8c5 12%,#fff 22%,#ff4fd8 34%,#a78bfa 45%,#48dfff 58%,#fff 70%,#929eae 82%,#fff 100%) !important;
+      background-size:240% 100% !important;
+      -webkit-background-clip:text !important;
+      background-clip:text !important;
+      -webkit-text-fill-color:transparent !important;
+      animation:borges-chroma 7s ease-in-out infinite alternate !important;
+      filter:drop-shadow(0 0 16px rgba(113,91,255,.22));
+      isolation:isolate;
+    }
+    @keyframes borges-chroma {
+      0% { background-position:0% 50%; filter:drop-shadow(0 0 8px rgba(255,79,216,.16)); }
+      50% { background-position:100% 50%; filter:drop-shadow(0 0 18px rgba(69,217,255,.3)); }
+      100% { background-position:200% 50%; filter:drop-shadow(0 0 12px rgba(167,139,250,.24)); }
+    }
+    .chrome-stage {
+      position:absolute; z-index:0; top:-78px; right:-8px;
+      width:clamp(270px,39vw,520px); height:clamp(280px,38vw,470px);
+      pointer-events:none; opacity:.98; overflow:visible;
+      filter:drop-shadow(0 24px 50px rgba(0,0,0,.45));
+    }
+    .chrome-stage canvas { display:block; width:100%; height:100%; }
+    .chrome-stage-label {
+      position:absolute; right:12%; bottom:8%;
+      color:rgba(255,255,255,.44); font:8px "Space Mono",monospace;
+      letter-spacing:.2em; white-space:nowrap;
+    }
+    .chrome-orb { display:none !important; }
+    .chrome-ring { opacity:.42; }
+    .hero-title { position:relative; z-index:2; }
+    .hero-kicker,.hero-copy { position:relative; z-index:2; }
+    .hero-title > span.relative svg path { stroke:url(#unused) !important; }
+    .hero-title > span.relative svg { opacity:.85; }
+    .project-window { transform-style:preserve-3d; }
+    .project-window .window-body { transform:translateZ(8px); }
+    .project-preview { background-size:200% 200%; animation:preview-shift 12s ease-in-out infinite alternate; }
+    @keyframes preview-shift { from { background-position:0% 0%; } to { background-position:100% 100%; } }
+    .ticker-track { animation-duration:25s; }
+    .ticker:hover .ticker-track { animation-play-state:paused; }
+    .chrome-chip { animation:chip-glint 5s ease-in-out infinite; }
+    @keyframes chip-glint { 0%,100% { filter:brightness(1); } 50% { filter:brightness(1.16) drop-shadow(0 0 8px rgba(69,217,255,.18)); } }
+    @media(max-width:760px) {
+      .chrome-stage { width:220px; height:240px; top:-38px; right:-48px; opacity:.58; }
+      .chrome-stage-label { display:none; }
+      .chrome-ring { opacity:.25; }
+      .hero-title > span.relative { background-size:180% 100% !important; }
+    }
+    @media(max-width:420px) {
+      .chrome-stage { width:170px; height:190px; top:-28px; right:-52px; opacity:.42; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-title > span.relative,.chrome-chip,.project-preview { animation:none !important; }
+      .chrome-stage { opacity:.75; }
+    }
+
   </style>
 </head>
 
@@ -587,6 +645,7 @@
       </div>
 
       <div class="relative">
+        <div class="chrome-stage" id="chrome-stage" aria-hidden="true"><canvas id="chrome-canvas"></canvas><span class="chrome-stage-label">REALTIME / THREE.JS</span></div>
         <div class="chrome-ring" aria-hidden="true"></div>
         <div class="chrome-orb" aria-hidden="true"></div>
         <svg class="pointer-events-none absolute -right-2 -top-20 hidden h-56 w-56 md:block" viewBox="0 0 220 220" fill="none" aria-hidden="true">
@@ -1058,5 +1117,152 @@
     });
 
   </script>
+
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js";
+    import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/environments/RoomEnvironment.js";
+
+    const host = document.getElementById("chrome-stage");
+    const canvas = document.getElementById("chrome-canvas");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (host && canvas && !reduceMotion) {
+      try {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+        camera.position.set(0, 0, 6.4);
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: "high-performance"
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const environment = new RoomEnvironment();
+        scene.environment = pmrem.fromScene(environment, 0.04).texture;
+        environment.dispose();
+        pmrem.dispose();
+
+        const sculpture = new THREE.Group();
+        scene.add(sculpture);
+
+        const chrome = new THREE.MeshPhysicalMaterial({
+          color: 0xe8edf5,
+          metalness: 1,
+          roughness: 0.105,
+          clearcoat: 1,
+          clearcoatRoughness: 0.08,
+          envMapIntensity: 2.15
+        });
+        const darkChrome = new THREE.MeshPhysicalMaterial({
+          color: 0x737d91,
+          metalness: 1,
+          roughness: 0.18,
+          clearcoat: 1,
+          envMapIntensity: 1.8
+        });
+
+        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.12, 5), chrome);
+        sculpture.add(core);
+
+        const ringMaterial = new THREE.MeshPhysicalMaterial({
+          color: 0xd8e0ec,
+          metalness: 1,
+          roughness: 0.16,
+          clearcoat: 1,
+          envMapIntensity: 2
+        });
+        const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.035, 16, 180), ringMaterial);
+        ringA.rotation.set(1.08, 0.25, -0.35);
+        sculpture.add(ringA);
+
+        const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.018, 12, 180), darkChrome);
+        ringB.rotation.set(0.42, 1.12, 0.28);
+        sculpture.add(ringB);
+
+        const satellite = new THREE.Mesh(new THREE.SphereGeometry(0.16, 48, 48), chrome);
+        satellite.position.set(1.72, 0.68, 0.22);
+        sculpture.add(satellite);
+
+        const glow = new THREE.PointLight(0x8b5cff, 26, 9);
+        glow.position.set(-2.2, 1.8, 2.5);
+        scene.add(glow);
+        const cyan = new THREE.PointLight(0x45d9ff, 18, 8);
+        cyan.position.set(2.4, -1.2, 1.8);
+        scene.add(cyan);
+        const pink = new THREE.PointLight(0xff4fd8, 11, 7);
+        pink.position.set(0, 2.5, -1.5);
+        scene.add(pink);
+
+        const pointer = { x: 0, y: 0 };
+        const onPointer = (event) => {
+          const rect = host.getBoundingClientRect();
+          pointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+          pointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+        };
+        window.addEventListener("pointermove", onPointer, { passive: true });
+
+        const resize = () => {
+          const width = Math.max(1, host.clientWidth);
+          const height = Math.max(1, host.clientHeight);
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+        };
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(host);
+        resize();
+
+        const clock = new THREE.Clock();
+        let frame = 0;
+        const animate = () => {
+          frame = requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          sculpture.rotation.y = t * 0.19 + pointer.x * 0.16;
+          sculpture.rotation.x = Math.sin(t * 0.42) * 0.11 - pointer.y * 0.1;
+          core.rotation.y = -t * 0.12;
+          ringA.rotation.z += 0.0017;
+          ringB.rotation.x += 0.0011;
+          satellite.position.set(Math.cos(t * 0.65) * 1.75, Math.sin(t * 0.65) * 0.72, Math.sin(t * 0.65) * 0.45);
+          glow.intensity = 23 + Math.sin(t * 1.4) * 5;
+          cyan.intensity = 16 + Math.cos(t * 1.1) * 4;
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            cancelAnimationFrame(frame);
+          } else {
+            clock.start();
+            animate();
+          }
+        });
+        window.addEventListener("pagehide", () => {
+          cancelAnimationFrame(frame);
+          resizeObserver.disconnect();
+          window.removeEventListener("pointermove", onPointer);
+          renderer.dispose();
+          chrome.dispose();
+          darkChrome.dispose();
+          ringMaterial.dispose();
+          core.geometry.dispose();
+          ringA.geometry.dispose();
+          ringB.geometry.dispose();
+          satellite.geometry.dispose();
+        }, { once: true });
+      } catch (error) {
+        console.warn("3D chrome scene unavailable; CSS fallback remains active.", error);
+        host.classList.add("three-fallback");
+      }
+    }
+  </script>
+
 </body>
 </html>
