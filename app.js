@@ -19,7 +19,7 @@ const initialData = {
     intro: "Sou desenvolvedora Web e estudante de Desenvolvimento de Sistemas, com foco em interfaces modernas, experiência do usuário (UI/UX) e desenvolvimento de aplicações web. Tenho conhecimentos em HTML, CSS, JavaScript, Node.js, Express e MySQL, aplicados em projetos pessoais e acadêmicos que envolvem integração com APIs e bancos de dados. Também utilizo Git e GitHub para versionamento e organização dos projetos.",
     experience: "Ensino Médio Integrado ao Técnico em Desenvolvimento de Sistemas · Escola Estadual Newton Amaral · 2024–2026.",
     skills: "HTML5, CSS3, JavaScript, Node.js, Express, MySQL, APIs REST, JSON, Git e GitHub, UI/UX, Design responsivo, Chart.js, Python básico",
-    certifications: "Git e GitHub — Certificado de experiência\\nÉtica na Era da IA\\nLinguagem de Programação Python – Básico\\nCrie um Site Simples usando HTML, CSS e JavaScript\\nIntrodução ao Scratch\\nInteligência Artificial para Estudantes\\nFundamentos de TI: Hardware e Software\\nComunicação e Mobilização com IA",
+    certifications: "Git e GitHub — Certificado de experiência\nÉtica na Era da IA\nLinguagem de Programação Python – Básico\nCrie um Site Simples usando HTML, CSS e JavaScript\nIntrodução ao Scratch\nInteligência Artificial para Estudantes\nFundamentos de TI: Hardware e Software\nComunicação e Mobilização com IA",
     photo: "assets/eloise-arruda-borges.jpg"
   },
   projects: [
