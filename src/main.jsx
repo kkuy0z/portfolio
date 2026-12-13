@@ -4,8 +4,7 @@ import FlexCarousel from './FlexCarousel.jsx';
 import './FlexCarousel.css';
 import './flex-theme.css';
 
-// The typography and chrome artwork live inside each WebGL texture,
-// so every letter bends with the same liquid lens as its panel.
+// Minimal chrome artwork: no visible typography inside or above the carousel panels.
 const artwork = (eyebrow, word, subheading, variant = 0) => {
   const layouts = [
     { x: 790, y: 365, rotate: -24, path: 'M710 170 C900 80 1080 180 1010 330 C960 440 760 470 700 350 C650 270 650 210 710 170Z' },
@@ -36,16 +35,7 @@ const artwork = (eyebrow, word, subheading, variant = 0) => {
   <ellipse cx="${p.x}" cy="350" rx="245" ry="105" fill="none" stroke="#eee" stroke-width="13" transform="rotate(${p.rotate} ${p.x} 350)"/>
   <ellipse cx="${p.x}" cy="350" rx="175" ry="260" fill="none" stroke="#aaa" stroke-opacity=".7" stroke-width="2" transform="rotate(${-p.rotate} ${p.x} 350)"/>
   <path d="M0 590H1200" stroke="#777" stroke-opacity=".7"/>
-  <text x="64" y="92" fill="#ddd" font-family="monospace" font-size="23" letter-spacing="5">ELOISE A. BORGES  /  SELECTED DIGITAL WORK</text>
-  <text x="64" y="170" fill="#888" font-family="monospace" font-size="17" letter-spacing="6">${safe(eyebrow)}</text>
-  <text x="48" y="490" fill="#f5f5f5" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="900" letter-spacing="-10">${safe(word)}</text>
-  <text x="70" y="550" fill="#aaa" font-family="monospace" font-size="22" letter-spacing="5">${safe(subheading)}</text>
   <path d="M65 300H1135" stroke="#888" stroke-opacity=".8" stroke-width="2"/>
-  <text x="68" y="365" fill="#fff" stroke="#fff" stroke-width=".7" font-family="monospace" font-size="48" font-weight="800" letter-spacing="2">BUILD. CODE. INNOVATE.</text>
-  <text x="70" y="420" fill="#f0f0f0" font-family="monospace" font-size="31" font-weight="700" letter-spacing="1">✦ FRONT-END DEVELOPMENT</text>
-  <text x="70" y="465" fill="#f0f0f0" font-family="monospace" font-size="31" font-weight="700" letter-spacing="1">✦ BACK-END &amp; APIs</text>
-  <text x="70" y="510" fill="#f0f0f0" font-family="monospace" font-size="31" font-weight="700" letter-spacing="1">✦ DATABASE DESIGN</text>
-  <text x="1125" y="735" text-anchor="end" fill="#aaa" font-family="monospace" font-size="16">0${variant + 1} / 05</text>
   </svg>`;
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 };
