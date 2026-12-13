@@ -81,6 +81,7 @@ export default function ArcNavigation() {
     rotationRef.current = nextRotation;
     if (rotorRef.current) {
       rotorRef.current.style.transform = `rotate(${nextRotation}deg)`;
+      rotorRef.current.style.setProperty('--counter-rotation', `${-nextRotation}deg`);
     }
     if (nextTurns > previousTurns) playSpinEffect(direction);
   };
