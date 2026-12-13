@@ -163,6 +163,29 @@
     .window-minimized .window-body { display:none; }
     .window-minimized { width: min(100%, 310px); }
 
+    /* Hierarquia tipográfica mais equilibrada */
+    main > section:first-child h1 {
+      font-size: clamp(3.25rem, 8.5vw, 8rem) !important;
+      line-height: .88 !important;
+      max-width: 980px;
+    }
+    main section h2.display {
+      font-size: clamp(2.35rem, 5vw, 4.65rem) !important;
+      line-height: .98 !important;
+    }
+    .project-window h3.display {
+      font-size: clamp(1.65rem, 2.5vw, 2.25rem) !important;
+      line-height: 1 !important;
+    }
+    #about .display.text-3xl {
+      font-size: clamp(1.8rem, 3.4vw, 3.25rem) !important;
+      line-height: 1.08 !important;
+    }
+    #contact h2 {
+      font-size: clamp(2.6rem, 6vw, 5.2rem) !important;
+      line-height: .98 !important;
+    }
+
     /* Ajustes responsivos para celular e tablet */
     @media (max-width: 900px) {
       .section-space { padding-top: clamp(68px, 10vw, 112px); }
@@ -188,7 +211,11 @@
       .skill-row { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; }
       .skill-row p { overflow-wrap: anywhere; }
       .text-button { min-height: 42px; padding: 10px 11px; font-size: 9px; }
-      #contact h2 { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+      main > section:first-child h1 { font-size: clamp(3rem, 14vw, 5.4rem) !important; }
+      main section h2.display { font-size: clamp(2.35rem, 10vw, 3.5rem) !important; }
+      .project-window h3.display { font-size: 1.75rem !important; }
+      #about .display.text-3xl { font-size: clamp(1.8rem, 8vw, 2.5rem) !important; }
+      #contact h2 { font-size: clamp(2.6rem, 11vw, 4rem) !important; }
       footer > div { align-items: flex-start; }
     }
     @media (prefers-reduced-motion: reduce) {
