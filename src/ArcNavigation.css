@@ -154,8 +154,14 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.arc-navigation__hub span { font: 17px "DM Mono", monospace; letter-spacing: .2em; }
-.arc-navigation__hub small { color: #888; font: 7px "DM Mono", monospace; letter-spacing: .25em; }
+.arc-navigation__hub::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  box-shadow: inset 0 0 18px rgba(255,255,255,.08), 0 0 18px rgba(255,255,255,.06);
+}
 .arc-navigation__list {
   position: absolute;
   inset: 0;
@@ -174,6 +180,7 @@
 .arc-navigation__item:nth-child(4) { top: 80%; left: 43%; }
 .arc-navigation__link {
   position: absolute;
+  isolation: isolate;
   display: flex;
   width: 132px;
   min-height: 54px;
@@ -197,6 +204,25 @@
     border-color .3s,
     box-shadow .3s;
 }
+.arc-navigation__link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px -18px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.42) 0%, rgba(210,225,255,.2) 28%, rgba(255,255,255,.07) 48%, transparent 72%);
+  filter: blur(13px);
+  opacity: 0;
+  transform: scale(.72);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.arc-navigation__link:hover::before,
+.arc-navigation__link:focus-visible::before,
+.arc-navigation__link.is-active::before {
+  opacity: 1;
+  transform: scale(1.18);
+}
 .arc-navigation__number { color: #686868; font-size: 8px; }
 .arc-navigation__label { white-space: nowrap; }
 .arc-navigation__arrow {
@@ -210,7 +236,7 @@
   color: #fff;
   border-color: rgba(255,255,255,.56);
   background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.035));
-  box-shadow: 0 0 26px rgba(255,255,255,.16), inset 0 0 16px rgba(255,255,255,.08);
+  box-shadow: 0 0 30px rgba(255,255,255,.2), inset 0 0 18px rgba(255,255,255,.12);
 }
 .arc-navigation__link.is-active { transform: translate(-50%, -50%) scale(1.1); }
 .arc-navigation__link.is-active .arc-navigation__number { color: #fff; }
@@ -260,6 +286,7 @@
     letter-spacing: .035em;
   }
   .arc-navigation__number { font-size: 6px; }
+  .arc-navigation__link::before { display: none; }
   .arc-navigation__arrow { display: none; }
   body { padding-bottom: 72px; }
 }
