@@ -10,11 +10,9 @@
 .flex-carousel-project-links a{pointer-events:auto;padding:7px 9px;border:0;border-bottom:1px solid #777;background:transparent;color:#ddd;font:9px var(--mono);letter-spacing:.08em;transition:color .2s,border-color .2s}
 .flex-carousel-project-links a:hover{color:#fff;border-color:#fff}
 @media(max-width:700px){.flex-carousel-shell{min-height:540px;margin-top:0}.flex-carousel-frame{height:540px}.flex-carousel__caption{bottom:53px!important}.flex-carousel-project-links{bottom:13px;left:18px;right:18px;gap:8px}.flex-carousel-project-links a{font-size:7px;padding:5px 2px}}
-@media(prefers-reduced-motion:reduce){.flex-carousel-project-links a{transition:none}}
 .flex-carousel__caption{pointer-events:none;max-width:min(680px,calc(100% - 36px));left:50%;right:auto;transform:translateX(-50%);width:max-content;bottom:22px!important;gap:9px}
 .flex-carousel__title{gap:7px;max-width:100%;text-align:center}
 .flex-carousel__subtitle{max-width:620px;font-family:var(--mono);font-size:clamp(9px,1vw,11px);line-height:1.65;letter-spacing:.035em;text-transform:none;opacity:.72}
 .flex-carousel__link{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;margin-top:3px;padding:8px 13px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
 .flex-carousel__link:hover{background:#fff;color:#080808;border-color:#fff}
 @media(max-width:700px){.flex-carousel__caption{bottom:14px!important;max-width:calc(100% - 28px)}.flex-carousel__subtitle{font-size:9px;line-height:1.5}.flex-carousel__link{font-size:9px;padding:7px 10px}}
-@media(prefers-reduced-motion:reduce){.flex-carousel__link{transition:none}}
