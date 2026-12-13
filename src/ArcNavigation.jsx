@@ -121,6 +121,7 @@ export default function ArcNavigation() {
         audioRef.current = null;
       }
     }
+    if (audioRef.current?.state === 'suspended') audioRef.current.resume();
   };
 
   const handlePointerMove = event => {
