@@ -96,6 +96,17 @@
   height: 110px;
   opacity: 0;
 }
+.arc-navigation-shell.is-dismissed .arc-navigation {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate(115px, -50%) rotate(24deg) scale(.82) !important;
+}
+.arc-navigation-shell.is-dismissed .arc-navigation-backdrop {
+  opacity: 0 !important;
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+}
 .arc-navigation:before {
   content: "";
   position: absolute;
@@ -337,7 +348,7 @@
   body { padding-bottom: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .arc-navigation, .arc-navigation-backdrop, .arc-navigation__link, .arc-navigation__arrow {
+  .arc-navigation, .arc-navigation__rotor, .arc-navigation-backdrop, .arc-navigation__link, .arc-navigation__arrow {
     transition-duration: .01ms;
   }
 }
