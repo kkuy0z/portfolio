@@ -383,7 +383,7 @@ const FlexCarousel = ({
       width: 2,
       height: 2,
       depth: false,
-      minFilter: gl.LINEAR_MIPMAP_LINEAR,
+      minFilter: gl.LINEAR,
       magFilter: gl.LINEAR
     });
 
@@ -462,8 +462,8 @@ const FlexCarousel = ({
 
     const loadSlot = (item, index) => {
       const texture = new Texture(gl, {
-        generateMipmaps: true,
-        minFilter: gl.LINEAR_MIPMAP_LINEAR,
+        generateMipmaps: false,
+        minFilter: gl.LINEAR,
         magFilter: gl.LINEAR,
         anisotropy
       });
@@ -484,10 +484,31 @@ const FlexCarousel = ({
       image.decoding = 'async';
       image.onload = () => {
         if (!alive || !slots.includes(slot)) return;
-        texture.image = image;
+        const imageWidth = image.naturalWidth;
+        const imageHeight = image.naturalHeight;
+        if (!imageWidth || !imageHeight) {
+          slot.failed = true;
+          dirty = true;
+          start();
+          return;
+        }
+        // Rasterize SVG/data-URI artwork before uploading it to WebGL.
+        // This avoids browser-specific SVG texImage2D failures.
+        const raster = document.createElement('canvas');
+        raster.width = imageWidth;
+        raster.height = imageHeight;
+        const rasterContext = raster.getContext('2d');
+        if (!rasterContext) {
+          slot.failed = true;
+          dirty = true;
+          start();
+          return;
+        }
+        rasterContext.drawImage(image, 0, 0, imageWidth, imageHeight);
+        texture.image = raster;
         texture.update();
-        slot.image = [image.naturalWidth || 1, image.naturalHeight || 1];
-        slot.aspect = slot.image[0] / slot.image[1];
+        slot.image = [imageWidth, imageHeight];
+        slot.aspect = imageWidth / imageHeight;
         try {
           const probe = document.createElement('canvas');
           probe.width = 8;
@@ -953,7 +974,6 @@ const FlexCarousel = ({
         }
         renderer.bindFramebuffer();
         target.texture.bind();
-        gl.generateMipmap(gl.TEXTURE_2D);
 
         lensUniforms.uResolution.value = [width, height];
         lensUniforms.uDpr.value = dpr;
