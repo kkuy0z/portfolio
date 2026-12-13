@@ -217,10 +217,10 @@
   width: 0;
   height: 0;
 }
-.arc-navigation__item:nth-child(1) { top: 18%; left: 68%; }
-.arc-navigation__item:nth-child(2) { top: 39%; left: 32%; }
-.arc-navigation__item:nth-child(3) { top: 61%; left: 32%; }
-.arc-navigation__item:nth-child(4) { top: 82%; left: 68%; }
+.arc-navigation__item:nth-child(1) { top: 19%; left: 48%; }
+.arc-navigation__item:nth-child(2) { top: 42%; left: 27%; }
+.arc-navigation__item:nth-child(3) { top: 67%; left: 34%; }
+.arc-navigation__item:nth-child(4) { top: 86%; left: 59%; }
 .arc-navigation__link {
   position: absolute;
   isolation: isolate;
@@ -244,7 +244,7 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transform: translate(-50%, -50%) scale(var(--arc-scale));
+  transform: translate(-50%, -50%) rotate(var(--label-angle, 0deg)) rotate(var(--counter-rotation, 0deg)) scale(var(--arc-scale));
   transform-origin: center;
   transition:
     transform .55s cubic-bezier(.2,.8,.2,1),
@@ -272,6 +272,10 @@
   opacity: 1;
   transform: scale(1.18);
 }
+.arc-navigation__item:nth-child(1) .arc-navigation__link { --label-angle: -28deg; width: 190px; }
+.arc-navigation__item:nth-child(2) .arc-navigation__link { --label-angle: 0deg; width: 205px; }
+.arc-navigation__item:nth-child(3) .arc-navigation__link { --label-angle: -90deg; width: 174px; }
+.arc-navigation__item:nth-child(4) .arc-navigation__link { --label-angle: 27deg; width: 190px; }
 .arc-navigation__label { white-space: nowrap; }
 .arc-navigation__arrow {
   opacity: 0;
