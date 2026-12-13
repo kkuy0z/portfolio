@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Eloise A. Borges — Desenvolvedora Full Stack. Projetos de desenvolvimento web, aplicações e sistemas digitais.">
   <meta property="og:title" content="Eloise A. Borges — Desenvolvedora Full Stack">
   <meta property="og:description" content="Desenvolvimento web, aplicações e sistemas digitais.">
@@ -26,7 +26,69 @@
     @media(max-width:800px){.wrap{width:min(var(--width),calc(100% - 40px))}.hero{min-height:570px;padding:100px 0 76px}.hero-bottom{align-items:start;flex-direction:column;margin-top:42px}.hero-index{display:none}.project.large,.project.tall,.project.small,.project.wide{grid-column:span 6}.project.large .visual{height:230px}.about-grid{grid-template-columns:1fr;gap:28px}.contact{align-items:start;flex-direction:column}.contact-links{width:100%}.section{padding:78px 0}}
     @media(max-width:560px){.wrap{width:calc(100% - 36px)}.topbar{height:auto;min-height:68px}.topbar-inner{padding:18px 0;flex-wrap:wrap;gap:15px}.availability{order:3;width:100%;font-size:9px}nav{gap:18px}nav a{font-size:9px}.hero{min-height:0;padding:88px 0 76px}.hero-kicker{margin-bottom:26px}h1{font-size:clamp(54px,15vw,86px)}.hero-bottom{margin-top:35px;gap:28px}.hero-copy{font-size:13px}.section{padding:70px 0}.section-head{align-items:start;flex-direction:column;gap:12px}.section-note{max-width:420px}.project-grid{gap:11px}.project.large,.project.tall,.project.small,.project.wide{grid-column:1/-1}.project .visual,.project.large .visual{height:205px}.project-content{padding:18px}.project h3{margin-top:16px}.project-footer{align-items:start;flex-direction:column}.contact h2{font-size:clamp(42px,12vw,64px)}footer{flex-direction:column;margin-top:55px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+
+    /* Visual system: editorial, monochrome and deliberately restrained */
+    :root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f7f7f7;--line:#dedede;--text:#111;--muted:#6b6b6b;--accent:#111;--accent-soft:#f1f1f1;--mono:"DM Mono",monospace;--sans:Arial,Helvetica,sans-serif;--width:1120px}
+    html,body{background:#fff;color:#111}
+    body:before{display:none}
+    ::selection{background:#111;color:#fff}
+    .topbar{border-color:#e5e5e5}
+    .brand-mark,.accent{color:#111}
+    .availability{color:#666}
+    .status-dot{background:#111;box-shadow:none}
+    nav a{color:#666}
+    nav a:hover{color:#111}
+    .eyebrow{color:#666}
+    .hero{min-height:620px}
+    .hero-kicker:before{background:#111}
+    h1{font-size:clamp(58px,9vw,116px);letter-spacing:-.085em}
+    h1 .line:nth-child(2) span{color:#fff;-webkit-text-stroke:1px #111}
+    h1 .line span{animation:none;opacity:1;transform:none}
+    .hero-copy{color:#555}
+    .hero-copy strong{color:#111}
+    .button{border-radius:0;border-color:#111;color:#111}
+    .button.primary{background:#111;color:#fff;border-color:#111}
+    .button:hover{background:#f3f3f3;color:#111;border-color:#111;transform:translateY(-2px)}
+    .button.primary:hover{background:#333;color:#fff}
+    .hero-index{color:#777}
+    .section-title{font-weight:600}
+    .section-note{color:#666}
+    .project{border-radius:0;border:1px solid #dedede;background:#fff;box-shadow:none}
+    .project:hover{transform:translateY(-3px);border-color:#999;box-shadow:0 8px 22px rgba(0,0,0,.045)}
+    .project-number,.project-type{color:#666}
+    .project p{color:#555}
+    .tag{border:1px solid #dedede;border-radius:0;color:#444}
+    .project-link{color:#111;text-decoration:underline;text-underline-offset:4px}
+    .visual,.visual-goschool,.visual-reservas,.visual-world,.visual-minyu,.visual-vet{background:#f4f4f4}
+    .visual{border-bottom:1px solid #dedede}
+    .visual:before{background:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);background-size:32px 32px}
+    .visual:after{display:none}
+    .dashboard{background:#fff;border-color:#d5d5d5;box-shadow:none}
+    .dash-head{border-color:#e2e2e2}
+    .dash-brand{color:#111}
+    .dash-dot{background:#111}
+    .dash-card,.dash-chart{background:#f5f5f5;border-color:#ddd}
+    .dash-chart:after{background:linear-gradient(150deg,transparent 45%,#555 46% 48%,transparent 49%)}
+    .calendar i{background:#fff;border-color:#d5d5d5}
+    .calendar i:nth-child(8n+3),.calendar i:nth-child(11n+4){background:#222;border-color:#222}
+    .world-orb{border-color:#777;box-shadow:inset -20px -10px 40px rgba(0,0,0,.08),0 0 0 transparent}
+    .world-orb:before,.world-orb:after{border-color:#999}
+    .menu-card{background:#fff;border-color:#ddd}
+    .menu-card strong{color:#111}
+    .menu-lines i{background:#ddd}
+    .vet-symbol{color:#777}
+    .visual-label{color:#555}
+    .about-statement{font-weight:600}
+    .about-copy{color:#555}
+    .skill-pills span{border-radius:0;border-color:#ddd;color:#333;background:#fff}
+    .contact{border-radius:0;border-color:#ddd;background:#f7f7f7}
+    .contact p{color:#555}
+    .contact-links a:hover{color:#111}
+    footer{border-color:#e5e5e5;color:#666}
+    .progress{background:#111;height:1px}
+    .reveal{transform:translateY(12px)}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+\n  </style>
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
