@@ -64,9 +64,10 @@
     .button{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #aaa;font:10px var(--mono);transition:all .2s}
     .button.primary{background:#eee;color:#080808;border-color:#eee}.button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #777}
     .ticker{position:relative;z-index:1;overflow:hidden;border-block:1px solid #555;padding:12px 0;background:#0c0c0c}
-    .ticker-track{display:flex;gap:32px;width:max-content;animation:marquee 28s linear infinite;font:10px var(--mono);letter-spacing:.16em;color:#bbb}
-    .ticker-track span{white-space:nowrap}.ticker-track b{color:#fff;font-weight:400}
-    @keyframes marquee{to{transform:translateX(-50%)}}
+    .ticker-track{display:flex;width:max-content;will-change:transform;animation:marquee 24s linear infinite;font:10px var(--mono);letter-spacing:.16em;color:#bbb}
+    .ticker-group{display:flex;flex:none;align-items:center;gap:32px;padding-right:32px}
+    .ticker-group span{white-space:nowrap}.ticker-group b{color:#fff;font-weight:400}
+    @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
     .section{position:relative;z-index:1;padding:88px 0}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;padding-bottom:19px;margin-bottom:26px;border-bottom:1px solid #666}
     .section-index{font-size:10px;color:#aaa;letter-spacing:.12em;margin:0 0 12px}
@@ -163,7 +164,7 @@
       </div>
     </section>
 
-    <div class="ticker" aria-label="Áreas de atuação"><div class="ticker-track"><span>BUILD. CODE. INNOVATE.</span><b>✦</b><span>FRONT-END DEVELOPMENT</span><b>✦</b><span>BACK-END &amp; APIs</span><b>✦</b><span>DATABASE DESIGN</span><b>✦</b><span>BUILD. CODE. INNOVATE.</span><b>✦</b><span>FRONT-END DEVELOPMENT</span><b>✦</b><span>BACK-END &amp; APIs</span><b>✦</b><span>DATABASE DESIGN</span><b>✦</b></div></div>
+    <div class="ticker" aria-label="Áreas de atuação"><div class="ticker-track"><div class="ticker-group"><span>BUILD. CODE. INNOVATE.</span><b>✦</b><span>FRONT-END DEVELOPMENT</span><b>✦</b><span>BACK-END &amp; APIs</span><b>✦</b><span>DATABASE DESIGN</span><b>✦</b></div><div class="ticker-group" aria-hidden="true"><span>BUILD. CODE. INNOVATE.</span><b>✦</b><span>FRONT-END DEVELOPMENT</span><b>✦</b><span>BACK-END &amp; APIs</span><b>✦</b><span>DATABASE DESIGN</span><b>✦</b></div></div></div>
 
     <section class="section wrap" id="projects">
       <div class="section-head reveal"><div><p class="section-index">01　/　SELECTED WORK</p><h2 class="section-title">Projetos<span>_</span></h2></div><p class="section-note">Aplicações desenvolvidas em projetos acadêmicos e pessoais. Código, interface e estrutura.</p></div>
