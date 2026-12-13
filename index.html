@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Eloise A. Borges — Desenvolvedora Full Stack. Projetos de desenvolvimento web, aplicações e sistemas digitais.">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Eloise A. Borges — Desenvolvimento web, aplicações e sistemas.">
   <meta property="og:title" content="Eloise A. Borges — Desenvolvedora Full Stack">
-  <meta property="og:description" content="Desenvolvimento web, aplicações e sistemas digitais.">
+  <meta property="og:description" content="Projetos, tecnologias e experiência prática em desenvolvimento web.">
   <meta property="og:type" content="website">
   <title>Eloise A. Borges — Desenvolvedora Full Stack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{color-scheme:dark;--bg:#0a0a0b;--panel:#111113;--panel2:#151518;--line:#29292e;--text:#f2f1f5;--muted:#92919b;--accent:#a78bfa;--accent-soft:rgba(167,139,250,.13);--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;--width:1160px}
     *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 8%,rgba(110,78,170,.12),transparent 34%),radial-gradient(ellipse at 5% 65%,rgba(88,76,130,.07),transparent 35%)}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}::selection{background:var(--accent);color:#09090b}.wrap{width:min(var(--width),calc(100% - 64px));margin-inline:auto}.mono,.eyebrow,.meta,.tag,.nav-index{font-family:var(--mono)}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.accent{color:var(--accent)}
@@ -88,6 +88,75 @@
     .progress{background:#111;height:1px}
     .reveal{transform:translateY(12px)}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+\n
+    /* README identity: monochrome Y2K, chrome, pixel and desktop-era interface */
+    :root{color-scheme:dark;--bg:#080808;--panel:#101010;--panel2:#151515;--line:#414141;--text:#f5f5f5;--muted:#aaa;--accent:#e8e8e8;--accent-soft:#222;--mono:"DM Mono","Space Mono",monospace;--sans:"Manrope",Arial,sans-serif;--width:1160px}
+    html,body{background:#080808;color:#f5f5f5}
+    body:before{display:block;z-index:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:34px 34px;opacity:.36}
+    body>*{position:relative}
+    ::selection{background:#fff;color:#000}
+    a:focus-visible{outline-color:#fff}
+    .topbar{height:58px;background:#080808;border-bottom:1px solid #666}
+    .brand{font-family:"Space Mono",monospace;letter-spacing:-.08em}
+    .brand-mark,.accent{color:#fff}
+    nav a,.availability,.eyebrow,.section-note,.hero-copy,.project p,.about-copy,.contact p{color:#bdbdbd}
+    .status-dot{background:#fff;box-shadow:0 0 8px #fff}
+    .hero{min-height:0;padding:46px 0 90px}
+    .hero-banner{width:100%;overflow:hidden;border:1px solid #777;background:#000;line-height:0;box-shadow:8px 8px 0 #252525}
+    .hero-banner img{display:block;width:100%;height:auto;object-fit:cover}
+    .hero-meta{display:flex;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid #666;color:#c9c9c9;font-size:10px;letter-spacing:.12em}
+    .hero-bottom{margin-top:28px;align-items:center}
+    .hero-copy{max-width:650px;font-size:14px;line-height:1.9}
+    .hero-copy strong{color:#fff;font-weight:600}
+    .button{border:1px solid #aaa;border-radius:0;color:#fff;background:#080808;font-family:"DM Mono",monospace}
+    .button.primary{background:#f2f2f2;color:#080808;border-color:#f2f2f2}
+    .button:hover,.button.primary:hover{background:#cfcfcf;color:#000;border-color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 #777}
+    .section{padding:82px 0}
+    .section-head{border-bottom:1px solid #666;padding-bottom:20px}
+    .section-label,.hero-meta,.project-number,.project-type,.visual-label,footer{font-family:"DM Mono","Space Mono",monospace}
+    .section-title{font-family:"Space Mono",monospace;font-size:clamp(27px,4vw,44px);letter-spacing:-.09em;text-transform:uppercase}
+    .project-grid{gap:16px}
+    .project{border:1px solid #555;border-radius:0;background:#0b0b0b;box-shadow:4px 4px 0 #242424}
+    .project:hover{transform:translate(-3px,-3px);border-color:#eee;box-shadow:7px 7px 0 #777}
+    .project-content{padding:21px}
+    .project h3{font-family:"Space Mono",monospace;font-size:clamp(18px,2.3vw,26px);letter-spacing:-.08em}
+    .project-number,.project-type{color:#aaa}
+    .project p{font-size:12px}
+    .tag{border:1px solid #666;border-radius:0;color:#eee;background:#141414}
+    .project-link{color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .visual,.visual-goschool,.visual-reservas,.visual-world,.visual-minyu,.visual-vet{background:#080808}
+    .visual{border-bottom:1px solid #555}
+    .visual:before{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
+    .visual:after{display:none}
+    .visual-goschool{background:radial-gradient(ellipse at 50% 50%,#333,transparent 65%),#090909}
+    .dashboard{border:1px solid #aaa;border-radius:0;background:#111;box-shadow:7px 7px 0 #333;transform:none}
+    .dash-head{border-color:#777}.dash-brand{color:#fff}.dash-dot{background:linear-gradient(90deg,#fff,#777,#fff);border-radius:0}
+    .dash-card,.dash-chart{border:1px solid #666;border-radius:0;background:linear-gradient(135deg,#333,#090909)}
+    .dash-chart:after{background:linear-gradient(150deg,transparent 45%,#ddd 46% 48%,transparent 49%)}
+    .visual-reservas{background:#101010}
+    .calendar{transform:none}.calendar i{border:1px solid #555;border-radius:0;background:#161616}
+    .calendar i:nth-child(8n+3),.calendar i:nth-child(11n+4){background:linear-gradient(135deg,#fff,#777);border-color:#fff}
+    .visual-world{background:radial-gradient(ellipse at center,#292929,transparent 60%),#080808}
+    .world-orb{border:2px solid #ddd;box-shadow:inset -20px -10px 35px #000,0 0 20px #777}
+    .world-orb:before,.world-orb:after{border-color:#bbb}
+    .visual-minyu{background:#101010}
+    .menu-card{border:1px solid #aaa;border-radius:0;background:#090909;box-shadow:5px 5px 0 #333}
+    .menu-card strong{color:#fff;font-family:"Space Mono",monospace}
+    .menu-lines i{background:#777;border-radius:0}
+    .visual-vet{background:repeating-linear-gradient(135deg,#111 0 12px,#191919 12px 13px)}
+    .vet-symbol{color:#eee;text-shadow:3px 3px 0 #555}
+    .visual-label{color:#ddd}
+    .about-grid{gap:64px}
+    .about-statement{font-family:"Space Mono",monospace;font-weight:400;text-transform:uppercase}
+    .skill-pills span{border:1px solid #666;border-radius:0;color:#eee;background:#111;font-family:"DM Mono",monospace}
+    .contact{border:1px solid #777;border-radius:0;background:#0b0b0b;box-shadow:6px 6px 0 #292929}
+    .contact h2{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:-.1em}
+    .contact-links a{border-color:#666}
+    .contact-links a:hover{color:#fff}
+    footer{border-color:#666;color:#aaa;letter-spacing:.1em}
+    .progress{background:linear-gradient(90deg,#fff,#777,#fff);height:2px}
+    .reveal{transform:translateY(14px)}
+    @media(max-width:700px){.hero{padding-top:25px}.hero-meta{flex-direction:column;font-size:9px}.hero-bottom{align-items:flex-start;flex-direction:column}.section{padding:65px 0}.about-grid{gap:24px}}
 \n  </style>
 </head>
 <body>
@@ -100,55 +169,54 @@
     </div>
   </header>
   <main id="top">
-    <section class="hero wrap">
-      <p class="eyebrow hero-kicker">DESENVOLVIMENTO DE SISTEMAS <span class="accent">/</span> PORTFÓLIO 2026</p>
-      <h1 aria-label="Eloise A. Borges"><span class="line"><span>ELOISE A.</span></span><span class="line"><span>BORGES.</span></span></h1>
+    <section class="hero wrap" id="top">
+      <div class="hero-banner reveal"><img src="https://raw.githubusercontent.com/kkuy0z/kkuy0z/main/banner-new.jpg" alt="Banner de Eloise A. Borges em estética monocromática Y2K, com tipografia cromada, janelas de computador e elementos pixelados."></div>
+      <div class="hero-meta mono"><span>01　/　APRESENTAÇÃO</span><span>BETIM — MINAS GERAIS — BRASIL</span></div>
       <div class="hero-bottom">
-        <p class="hero-copy"><strong>Desenvolvedora Full Stack.</strong> Construo aplicações web conectando interfaces, lógica de negócio e dados — com atenção à experiência e à qualidade da implementação.</p>
-        <div class="hero-actions"><a class="button primary" href="#projects">VER PROJETOS <span aria-hidden="true">↘</span></a><a class="button secondary" href="mailto:yukskwtf@gmail.com">ENTRAR EM CONTATO ↗</a></div>
+        <p class="hero-copy"><strong>Desenvolvimento de Sistemas · Desenvolvimento Web · Tecnologia.</strong><br>Desenvolvo aplicações web com JavaScript, Node.js e MySQL. Meus projetos incluem sistemas escolares, gestão de reservas e experiências digitais responsivas — do front-end à integração com dados.</p>
+        <div class="hero-actions"><a class="button primary" href="#projects">PROJETOS <span aria-hidden="true">↘</span></a><a class="button secondary" href="#contact">CONTATO ↗</a></div>
       </div>
-      <span class="hero-index">BETIM · MINAS GERAIS · BRASIL</span>
     </section>
     <section class="section wrap" id="projects">
-      <div class="section-head reveal"><div><p class="eyebrow section-label">01 / TRABALHOS SELECIONADOS</p><h2 class="section-title">Projetos em destaque<span class="accent">.</span></h2></div><p class="section-note">Aplicações e sistemas desenvolvidos para resolver necessidades reais, da interface à estrutura.</p></div>
+      <div class="section-head reveal"><div><p class="eyebrow section-label">02　/　PROJETOS</p><h2 class="section-title">Projetos selecionados<span class="accent">.</span></h2></div><p class="section-note">Repositórios, aplicações e trabalhos práticos.</p></div>
       <div class="project-grid">
         <article class="project large reveal">
-          <div class="visual visual-goschool"><div class="dashboard"><div class="dash-head"><span class="dash-brand">GoSchool<span class="accent">.</span></span><span class="dash-dot"></span></div><div class="dash-grid"><i class="dash-card"></i><i class="dash-card"></i><i class="dash-card"></i></div><div class="dash-chart"></div></div><span class="visual-label">EDTECH / SCHOOL MANAGEMENT</span></div>
-          <div class="project-content"><div class="project-top"><span class="project-number">01 — FEATURED PROJECT</span><span class="project-type">Plataforma educacional</span></div><h3>GoSchool</h3><p>Uma plataforma escolar integrada para organizar rotinas acadêmicas e administrativas, conectando diferentes perfis de acesso em uma única experiência.</p><div class="project-footer"><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div><a class="project-link" href="https://github.com/kkuy0z/goschool" target="_blank" rel="noopener noreferrer">REPOSITÓRIO <span>↗</span></a></div></div>
+          <div class="visual visual-goschool"><div class="dashboard"><div class="dash-head"><span class="dash-brand">GoSchool<span class="accent">.</span></span><span class="dash-dot"></span></div><div class="dash-grid"><i class="dash-card"></i><i class="dash-card"></i><i class="dash-card"></i></div><div class="dash-chart"></div></div><span class="visual-label">SISTEMA ESCOLAR / FULL STACK</span></div>
+          <div class="project-content"><div class="project-top"><span class="project-number">01 — GO SCHOOL</span><span class="project-type">Plataforma educacional</span></div><h3>GoSchool</h3><p>Plataforma escolar modular para rotinas acadêmicas e administrativas, com serviços em Node.js e Express, banco MySQL e acesso por perfil.</p><div class="project-footer"><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div><a class="project-link" href="https://github.com/kkuy0z/goschool" target="_blank" rel="noopener noreferrer">REPOSITÓRIO <span>↗</span></a></div></div>
         </article>
         <article class="project tall reveal">
-          <div class="visual visual-reservas"><div class="calendar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="visual-label">RESOURCE SCHEDULING / UI</span></div>
-          <div class="project-content"><div class="project-top"><span class="project-number">02</span><span class="project-type">Gestão de espaços</span></div><h3>Sistema de Reservas</h3><p>Organização de ambientes e equipamentos com consulta de disponibilidade e fluxo simplificado de solicitações.</p><div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">HTML / CSS</span></div><span class="project-type">Projeto privado</span></div></div>
+          <div class="visual visual-reservas"><div class="calendar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="visual-label">RESERVAS / GESTÃO DE RECURSOS</span></div>
+          <div class="project-content"><div class="project-top"><span class="project-number">02</span><span class="project-type">Gestão de espaços</span></div><h3>Sistema de Reservas</h3><p>Sistema para consultar disponibilidade e reservar espaços e equipamentos escolares por horário.</p><div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">HTML / CSS</span></div><span class="project-type">Projeto privado</span></div></div>
         </article>
         <article class="project small reveal">
           <div class="visual visual-minyu"><div class="menu-card"><strong>MINYU<span class="accent">.</span></strong><div class="menu-lines"><i></i><i></i><i></i></div></div><span class="visual-label">RESTAURANT / PWA</span></div>
-          <div class="project-content"><div class="project-top"><span class="project-number">03</span><span class="project-type">Experiência digital</span></div><h3>Minyu Restaurante</h3><p>Experiência web responsiva para restaurante, estruturada como aplicação progressiva.</p><div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">JSON</span></div><a class="project-link" href="https://github.com/kkuy0z/Minyu-Restaurante" target="_blank" rel="noopener noreferrer">CÓDIGO <span>↗</span></a></div></div>
+          <div class="project-content"><div class="project-top"><span class="project-number">03</span><span class="project-type">Experiência digital</span></div><h3>Minyu Restaurante</h3><p>Cardápio digital responsivo desenvolvido como Progressive Web App.</p><div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">JSON</span></div><a class="project-link" href="https://github.com/kkuy0z/Minyu-Restaurante" target="_blank" rel="noopener noreferrer">CÓDIGO <span>↗</span></a></div></div>
         </article>
         <article class="project small reveal">
           <div class="visual visual-world"><div class="world-orb"></div><span class="visual-label">FIFA WORLD CUP / 2026</span></div>
-          <div class="project-content"><div class="project-top"><span class="project-number">04</span><span class="project-type">Conteúdo dinâmico</span></div><h3>World Cup 2026</h3><p>Site temático com informações do torneio e integração com API para conteúdo atualizado.</p><div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">JSON</span></div><span class="project-type">Projeto acadêmico</span></div></div>
+          <div class="project-content"><div class="project-top"><span class="project-number">04</span><span class="project-type">Conteúdo dinâmico</span></div><h3>World Cup 2026</h3><p>Site sobre a Copa do Mundo de 2026, com informações do torneio consumidas por API.</p><div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">JSON</span></div><span class="project-type">Projeto acadêmico</span></div></div>
         </article>
         <article class="project wide reveal">
           <div class="visual visual-vet"><div class="vet-symbol">＋</div><span class="visual-label">VETERINARY / MANAGEMENT SYSTEM</span></div>
-          <div class="project-content"><div class="project-top"><span class="project-number">05</span><span class="project-type">Sistema de gestão</span></div><h3>Gestão Veterinária</h3><p>Projeto prático de gestão veterinária para organizar informações e apoiar rotinas de atendimento em uma interface web.</p><div class="project-footer"><div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span></div><span class="project-type">Projeto de prática</span></div></div>
+          <div class="project-content"><div class="project-top"><span class="project-number">05</span><span class="project-type">Sistema de gestão</span></div><h3>Gestão Veterinária</h3><p>Aplicação de prática para organizar cadastros e informações de uma rotina de atendimento veterinário.</p><div class="project-footer"><div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span></div><span class="project-type">Projeto de prática</span></div></div>
         </article>
       </div>
     </section>
     <section class="section wrap" id="about">
-      <div class="section-head reveal"><div><p class="eyebrow section-label">02 / SOBRE</p><h2 class="section-title">Código com intenção<span class="accent">.</span></h2></div></div>
+      <div class="section-head reveal"><div><p class="eyebrow section-label">03　/　PERFIL</p><h2 class="section-title">Sobre mim<span class="accent">.</span></h2></div></div>
       <div class="about-grid">
-        <p class="about-statement reveal">Da primeira interação à estrutura que mantém tudo funcionando.</p>
-        <div class="reveal"><p class="about-copy">Sou formada no Ensino Médio Integrado ao Técnico em Desenvolvimento de Sistemas pela Escola Estadual Newton Amaral. Trabalho com desenvolvimento web, integração de APIs e bancos de dados relacionais, buscando entender o problema antes de definir a solução.</p><p class="about-copy">Tenho interesse em construir produtos digitais consistentes, com interfaces claras, código organizado e funcionalidades que façam sentido para quem utiliza.</p><div class="skill-pills" aria-label="Habilidades"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>MySQL</span><span>REST APIs</span><span>React</span><span>Git & GitHub</span><span>PWA</span></div></div>
+        <p class="about-statement reveal">Desenvolvimento web, integração de serviços e persistência de dados.</p>
+        <div class="reveal"><p class="about-copy">Concluí o Ensino Médio Integrado ao Técnico em Desenvolvimento de Sistemas na Escola Estadual Newton Amaral (2024–2026). Tenho experiência prática em projetos que envolvem interfaces web, APIs REST, lógica de negócio e bancos de dados relacionais.</p><p class="about-copy">Nos projetos, utilizo HTML, CSS e JavaScript no front-end e Node.js, Express e MySQL na construção de aplicações e serviços. Também estudo integração entre sistemas, mensageria e aplicações progressivas (PWA).</p><div class="skill-pills" aria-label="Habilidades"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>MySQL</span><span>REST APIs</span><span>React</span><span>Git & GitHub</span><span>PWA</span></div></div>
       </div>
     </section>
     <section class="section wrap" id="contact">
       <div class="contact reveal">
-        <div><p class="eyebrow">03 / CONTATO</p><h2>Vamos construir<br>algo relevante<span class="accent">.</span></h2><p>Aberta a oportunidades de início de carreira, projetos e colaborações em desenvolvimento web.</p></div>
-        <div class="contact-links"><a href="mailto:yukskwtf@gmail.com"><span>E-MAIL</span><span>↗</span></a><a href="https://github.com/kkuy0z" target="_blank" rel="noopener noreferrer"><span>GITHUB</span><span>↗</span></a><a href="https://www.linkedin.com/in/eloise-arruda-borges" target="_blank" rel="noopener noreferrer"><span>LINKEDIN</span><span>↗</span></a></div>
+        <div><p class="eyebrow">04　/　CANAL DE CONTATO</p><h2>Entre em<br>contato<span class="accent">.</span></h2><p>Contato profissional, projetos e oportunidades em desenvolvimento web.</p></div>
+        <div class="contact-links"><a href="mailto:eloisearrudaborges@gmail.com"><span>E-MAIL</span><span>↗</span></a><a href="https://github.com/kkuy0z" target="_blank" rel="noopener noreferrer"><span>GITHUB</span><span>↗</span></a><a href="https://www.linkedin.com/in/eloise-arruda-borges" target="_blank" rel="noopener noreferrer"><span>LINKEDIN</span><span>↗</span></a></div>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© <span id="year"></span> ELOISE A. BORGES</span><span>DESENVOLVIDO COM INTENÇÃO · BRASIL</span></footer>
+  <footer class="wrap"><span>© <span id="year"></span> ELOISE A. BORGES</span><span>BUILD. CODE. INNOVATE. · BRASIL</span></footer>
   <script>
     (() => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
