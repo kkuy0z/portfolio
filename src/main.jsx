@@ -40,7 +40,8 @@ const artwork = (eyebrow, word, subheading, variant = 0) => {
   <text x="64" y="170" fill="#888" font-family="monospace" font-size="17" letter-spacing="6">${safe(eyebrow)}</text>
   <text x="48" y="490" fill="#f5f5f5" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="900" letter-spacing="-10">${safe(word)}</text>
   <text x="70" y="550" fill="#aaa" font-family="monospace" font-size="22" letter-spacing="5">${safe(subheading)}</text>
-  <text x="70" y="665" fill="#777" font-family="monospace" font-size="16" letter-spacing="4">BUILD. CODE. INNOVATE.</text>
+  <text x="70" y="650" fill="#aaa" font-family="monospace" font-size="15" letter-spacing="2">BUILD. CODE. INNOVATE.  ✦  FRONT-END DEVELOPMENT  ✦  BACK-END &amp; APIs</text>
+  <text x="70" y="680" fill="#777" font-family="monospace" font-size="15" letter-spacing="3">DATABASE DESIGN  /  DIGITAL EXPERIENCES  /  SELECTED WORK</text>
   <text x="1125" y="665" text-anchor="end" fill="#aaa" font-family="monospace" font-size="16">0${variant + 1} / 05</text>
   <path d="M65 615H1135" stroke="#555" stroke-width="1"/>
   </svg>`;
@@ -58,9 +59,8 @@ const projects = [
 const root = document.getElementById('flex-carousel-root');
 if (root) createRoot(root).render(
   <div className="flex-carousel-frame">
-    <FlexCarousel items={projects} preset="liquid" intro="rise" fit="landscape" cardHeight={0.62} gap={18} radius={3} squeeze={0.2} liquid={0.35} dispersion={0.55} focusOnClick autoplay interval={5.2} captions captureWheel
+    <FlexCarousel items={projects} preset="liquid" intro="rise" fit="landscape" cardHeight={0.62} gap={18} radius={3} squeeze={0.2} liquid={0.35} dispersion={0.55} focusOnClick autoplay interval={5.2} captions={false} captureWheel
       onSelect={(index) => { const urls=['https://github.com/kkuy0z/goschool',null,'https://github.com/kkuy0z/Minyu-Restaurante',null,null]; if(urls[index]) window.open(urls[index],'_blank','noopener,noreferrer'); }} />
-    <div className="flex-carousel-project-links"><a href="https://github.com/kkuy0z/goschool" target="_blank" rel="noreferrer">GOSCHOOL ↗</a><a href="https://github.com/kkuy0z/Minyu-Restaurante" target="_blank" rel="noreferrer">MINYU ↗</a><a href="https://github.com/kkuy0z" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
   </div>
 );
 
