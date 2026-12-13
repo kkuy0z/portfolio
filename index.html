@@ -179,6 +179,7 @@
     @media(max-width:600px){.carousel-stage{height:510px}.project{width:86%;height:470px}.project-art{height:195px}.project-info{height:275px;padding:15px}.project h3{font-size:19px}.project p{font-size:11px}.project-meta{font-size:8px}.carousel-controls{gap:12px}.carousel-arrow{width:36px;height:36px}.carousel-hint{font-size:8px}.wrap{width:calc(100% - 34px)}.topbar{height:auto;min-height:62px}.topbar-inner{flex-wrap:wrap;padding:14px 0;gap:12px}.status{order:3;width:100%;font-size:8px}nav{gap:16px}nav a{font-size:9px}.hero{padding:18px 0 58px}.hero-frame{min-height:570px}.chrome-fluid{left:25%;width:280px}.hero-title{top:42%;width:96%}.hero-title h1{font-size:clamp(29px,8.6vw,48px);letter-spacing:-.11em}.hero-title p{font-size:10px;letter-spacing:.14em;margin-top:12px}.hero-links{margin-top:27px;width:90%}.hero-links a{padding:11px 4px;font-size:8px}.terminal-left{top:5%;left:3%;width:155px}.terminal-left .window-bar,.skills-window .window-bar,.terminal-right .window-bar{height:20px;font-size:8px}.terminal-left .window-body{padding:7px;font-size:8px}.skills-window{left:3%;bottom:4%;width:155px}.skills-window .window-body{padding:7px;font-size:8px}.terminal-right{right:3%;bottom:4%;width:150px}.terminal-right .window-body{padding:7px;font-size:8px}.monitor{right:1%;top:18%;transform:scale(.58) rotate(8deg);transform-origin:top right}.cursor-mark{right:14%;top:53%;font-size:27px}.checker{width:68px;height:34px;background-size:16px 16px;background-position:0 0,8px 8px}.checker.top-left{width:70px;height:36px}.hero-bottom{align-items:flex-start;flex-direction:column;margin-top:23px}.hero-caption{font-size:12px}.hero-cta{width:100%}.button{flex:1;justify-content:center}.ticker-track{font-size:9px}.section{padding:65px 0}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.section-note{margin:0}.project-grid{gap:14px}.project.featured,.project.compact,.project{grid-column:1/-1}.project-art{height:180px}.project-info{padding:17px}.project-foot{align-items:flex-start;flex-direction:column}.about-layout{grid-template-columns:1fr;gap:24px}.contact-panel{grid-template-columns:1fr;gap:18px;padding:24px}.contact-links{width:100%}footer{flex-direction:column;font-size:8px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.ticker-track{animation:none}}
   </style>
+  <link rel="stylesheet" href="/src/flex-theme.css">
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><filter id="liquid-distort" x="-25%" y="-35%" width="150%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values=".012 .025;.022 .012;.01 .03;.012 .025" dur="12s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="19" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="12;25;16;12" dur="9s" repeatCount="indefinite"/></feDisplacementMap></filter></svg>
@@ -228,40 +229,8 @@
 
     <section class="section wrap" id="projects">
       <div class="section-head reveal"><div><p class="section-index">01　/　SELECTED WORK</p><h2 class="section-title">Projetos<span>_</span></h2></div><p class="section-note">Aplicações desenvolvidas em projetos acadêmicos e pessoais. Código, interface e estrutura.</p></div>
-      <div class="project-carousel" aria-label="Carrossel circular de projetos">
-        <div class="carousel-stage" id="projectStage" tabindex="0" aria-label="Use as setas do teclado ou arraste para navegar pelos projetos">
-          <div class="project-ring" id="projectRing">
-        <article class="project featured reveal">
-          <div class="project-art"><div class="art-window"><div class="window-bar"><span>GoSchool — Dashboard</span><span>_ □ ×</span></div><div class="art-content"><i></i><i></i><i></i><i></i></div></div><span class="art-caption">01 / SCHOOL MANAGEMENT PLATFORM</span></div>
-          <div class="project-info"><div class="project-meta"><span>01 — FULL STACK</span><span>PLATAFORMA EDUCACIONAL</span></div><h3>GoSchool</h3><p>Plataforma escolar modular para organizar rotinas acadêmicas e administrativas, com serviços em Node.js e Express, banco MySQL e controle de acesso por perfil.</p><div class="project-foot"><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div><a class="project-link" href="https://github.com/kkuy0z/goschool" target="_blank" rel="noopener noreferrer">VER REPOSITÓRIO ↗</a></div></div>
-        </article>
-        <article class="project compact reveal">
-          <div class="project-art"><div class="art-calendar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-caption">02 / RESOURCE SCHEDULING</span></div>
-          <div class="project-info"><div class="project-meta"><span>02 — WEB APP</span><span>GESTÃO DE ESPAÇOS</span></div><h3>Sistema de Reservas</h3><p>Consulta de disponibilidade e reserva de espaços e equipamentos escolares por horário.</p><div class="project-foot"><div class="tags"><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">HTML / CSS</span></div><span class="project-link">PROJETO PRIVADO</span></div></div>
-        </article>
-        <article class="project compact reveal">
-          <div class="project-art"><div class="art-menu">MINYU.</div><span class="art-caption">03 / PROGRESSIVE WEB APP</span></div>
-          <div class="project-info"><div class="project-meta"><span>03 — PWA</span><span>EXPERIÊNCIA DIGITAL</span></div><h3>Minyu Restaurante</h3><p>Cardápio digital responsivo desenvolvido como aplicação web progressiva.</p><div class="project-foot"><div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">JSON</span></div><a class="project-link" href="https://github.com/kkuy0z/Minyu-Restaurante" target="_blank" rel="noopener noreferrer">VER CÓDIGO ↗</a></div></div>
-        </article>
-        <article class="project featured reveal">
-          <div class="project-art"><div class="art-chrome"></div><span class="art-caption">04 / API INTEGRATION · FIFA 2026</span></div>
-          <div class="project-info"><div class="project-meta"><span>04 — API</span><span>CONTEÚDO DINÂMICO</span></div><h3>World Cup 2026</h3><p>Site temático sobre a Copa do Mundo de 2026, com conteúdo dinâmico integrado a API.</p><div class="project-foot"><div class="tags"><span class="tag">JavaScript</span><span class="tag">REST API</span><span class="tag">JSON</span></div><span class="project-link">PROJETO ACADÊMICO</span></div></div>
-        </article>
-        <article class="project compact reveal">
-          <div class="project-art"><div class="art-cross">＋</div><span class="art-caption">05 / MANAGEMENT SYSTEM</span></div>
-          <div class="project-info"><div class="project-meta"><span>05 — WEB SYSTEM</span><span>GESTÃO</span></div><h3>Gestão Veterinária</h3><p>Projeto prático para organizar cadastros e informações de uma rotina de atendimento veterinário.</p><div class="project-foot"><div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span></div><span class="project-link">PROJETO DE PRÁTICA</span></div></div>
-        </article>
-          </div>
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow" id="projectPrev" type="button" aria-label="Projeto anterior">←</button>
-          <div class="carousel-dots" id="projectDots" aria-label="Selecionar projeto"></div>
-          <span class="carousel-counter" id="projectCounter" aria-live="polite">01 / 05</span>
-          <button class="carousel-arrow" id="projectNext" type="button" aria-label="Próximo projeto">→</button>
-        </div>
-        <p class="carousel-hint">ARRASTE · USE AS SETAS · NAVEGUE PELO ANEL</p>
-      </div>
-    </section>
+      <div id="flex-carousel-root" class="flex-carousel-shell" aria-label="Carrossel de projetos"></div>
+   </section>
 
     <section class="section wrap" id="about">
       <div class="section-head reveal"><div><p class="section-index">02　/　PROFILE</p><h2 class="section-title">Sobre mim<span>_</span></h2></div><p class="section-note">Formação técnica e ferramentas que utilizo nos projetos.</p></div>
@@ -280,100 +249,6 @@
   </main>
 
   <footer class="wrap"><span>© <span id="year"></span> ELOISE A. BORGES</span><span>BUILD. CODE. INNOVATE. ♡</span></footer>
-  <script>
-    (() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const items = document.querySelectorAll(".reveal");
-      if (!reduced && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries, current) => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("visible");
-            current.unobserve(entry.target);
-          });
-        }, {threshold:.12,rootMargin:"0px 0px -30px 0px"});
-        items.forEach((item,index) => {
-          item.style.transitionDelay = (index % 3) * 65 + "ms";
-          observer.observe(item);
-        });
-      } else items.forEach(item => item.classList.add("visible"));
-
-      const stage = document.getElementById("projectStage");
-      const ring = document.getElementById("projectRing");
-      const cards = [...ring.querySelectorAll(".project")];
-      const dots = document.getElementById("projectDots");
-      const counter = document.getElementById("projectCounter");
-      const total = cards.length;
-      let active = 0;
-      let startX = 0;
-      let dragging = false;
-      let autoplay;
-      const angle = 360 / total;
-      const renderCarousel = () => {
-        const radius = window.innerWidth < 600 ? 245 : window.innerWidth < 900 ? 315 : 390;
-        ring.style.transform = `translateZ(-${radius}px) rotateY(${-active * angle}deg)`;
-        cards.forEach((card,index) => {
-          const offset = (index - active + total) % total;
-          card.style.transform = `translate(-50%,-50%) rotateY(${index * angle}deg) translateZ(${radius}px)`;
-          card.classList.toggle("is-active",index === active);
-          card.setAttribute("aria-hidden",index === active ? "false" : "true");
-          card.querySelectorAll("a").forEach(link => link.tabIndex = index === active ? 0 : -1);
-          card.style.opacity = offset === 0 ? "1" : ".76";
-        });
-        counter.textContent = `${String(active + 1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
-        [...dots.children].forEach((dot,index) => dot.setAttribute("aria-current",String(index === active)));
-      };
-      const go = direction => { active = (active + direction + total) % total; renderCarousel(); };
-      cards.forEach((_,index) => {
-        const dot = document.createElement("button");
-        dot.className = "carousel-dot";
-        dot.type = "button";
-        dot.setAttribute("aria-label",`Ir para projeto ${index + 1}`);
-        dot.addEventListener("click",() => { active = index; renderCarousel(); });
-        dots.append(dot);
-      });
-      document.getElementById("projectPrev").addEventListener("click",() => go(-1));
-      document.getElementById("projectNext").addEventListener("click",() => go(1));
-      stage.addEventListener("keydown",event => {
-        if(event.key === "ArrowLeft"){event.preventDefault();go(-1);}
-        if(event.key === "ArrowRight"){event.preventDefault();go(1);}
-      });
-      stage.addEventListener("pointerdown",event => {startX = event.clientX;dragging = true;stage.classList.add("dragging");stage.setPointerCapture(event.pointerId);});
-      stage.addEventListener("pointerup",event => {
-        if(!dragging)return;
-        const delta = event.clientX - startX;
-        if(Math.abs(delta) > 35)go(delta < 0 ? 1 : -1);
-        dragging = false;stage.classList.remove("dragging");
-      });
-      stage.addEventListener("pointercancel",() => {dragging = false;stage.classList.remove("dragging");});
-      const stopAutoplay = () => clearInterval(autoplay);
-      const startAutoplay = () => {
-        if(reduced)return;
-        stopAutoplay();
-        autoplay = setInterval(() => { if(!document.hidden && !stage.matches(":hover") && !stage.contains(document.activeElement))go(1); },5200);
-      };
-      stage.addEventListener("mouseenter",stopAutoplay);
-      stage.addEventListener("mouseleave",startAutoplay);
-      stage.addEventListener("focusin",stopAutoplay);
-      stage.addEventListener("focusout",startAutoplay);
-      document.addEventListener("visibilitychange",() => document.hidden ? stopAutoplay() : startAutoplay());
-      window.addEventListener("resize",renderCarousel);
-      renderCarousel();
-      startAutoplay();
-
-      const progress = document.querySelector(".progress");
-      let ticking = false;
-      const updateProgress = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
-        ticking = false;
-      };
-      window.addEventListener("scroll", () => {
-        if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; }
-      }, {passive:true});
-      updateProgress();
-      document.getElementById("year").textContent = new Date().getFullYear();
-    })();
-  </script>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
