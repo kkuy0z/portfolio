@@ -18,11 +18,13 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 18px;
+  width: 180px;
   height: 100%;
   cursor: pointer;
   pointer-events: auto;
+  outline: none;
 }
+.arc-navigation-edge:focus-visible::before { opacity: 0; }
 .arc-navigation-edge::before {
   content: "";
   position: absolute;
