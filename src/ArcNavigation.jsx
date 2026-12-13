@@ -43,7 +43,7 @@ export default function ArcNavigation() {
       <span className="arc-navigation-edge" tabIndex={0} aria-label="Abrir navegação" />
       <nav className="arc-navigation" aria-label="Navegação por seções">
       <span className="arc-navigation__heading">INDEX / 04</span>
-      <div className="arc-navigation__hub" aria-hidden="true"><span>ARC</span><small>SELECT</small></div>
+      <div className="arc-navigation__hub" aria-hidden="true" />
       <span className="arc-navigation__rail" aria-hidden="true" />
       <ul className="arc-navigation__list">
         {sections.map((section, index) => {
