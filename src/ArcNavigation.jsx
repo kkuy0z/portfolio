@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const sections = [
-  { id: 'top', number: '00', label: 'HOME' },
-  { id: 'projects', number: '01', label: 'PROJECTS' },
-  { id: 'about', number: '02', label: 'PROFILE' },
-  { id: 'contact', number: '03', label: 'CONTACT' }
+  { id: 'top', label: 'HOME' },
+  { id: 'projects', label: 'PROJECTS' },
+  { id: 'about', label: 'PROFILE' },
+  { id: 'contact', label: 'CONTACT' }
 ];
 
 const normalizeAngle = angle => {
