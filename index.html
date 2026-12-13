@@ -130,9 +130,16 @@
     .rule { height: 1.5px; background: var(--ink); }
     .project-preview {
       min-height: 190px;
+      aspect-ratio: 16 / 9;
       border: 1px solid var(--ink);
       background: repeating-linear-gradient(135deg, var(--paper) 0 9px, #e8e8e5 9px 10px);
       position: relative; overflow: hidden;
+    }
+    .project-preview-live { background: #e8e8e5; }
+    .project-screenshot {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center; display: block;
+      background: #e8e8e5;
     }
     .preview-frame {
       position: absolute; inset: 18px;
@@ -155,6 +162,35 @@
     .hud-link:hover::after { width:100%; }
     .window-minimized .window-body { display:none; }
     .window-minimized { width: min(100%, 310px); }
+
+    /* Ajustes responsivos para celular e tablet */
+    @media (max-width: 900px) {
+      .section-space { padding-top: clamp(68px, 10vw, 112px); }
+      header nav { flex-wrap: wrap; row-gap: 12px; }
+      .project-window { min-width: 0; }
+      .project-window .window-body { min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      header > div { gap: 14px; }
+      header nav { width: 100%; justify-content: space-between; gap: 10px; font-size: 9px; }
+      main { padding-left: 16px !important; padding-right: 16px !important; }
+      .section-space { padding-top: 72px; }
+      main > section:first-child {
+        min-height: auto !important;
+        padding-top: 76px !important;
+        padding-bottom: 96px !important;
+      }
+      .eyebrow { overflow-wrap: anywhere; }
+      .project-window { box-shadow: 3px 3px 0 var(--ink); }
+      .project-window .window-bar { font-size: 8px; }
+      .project-window .window-body { padding: 16px; }
+      .project-preview { min-height: 0; aspect-ratio: 16 / 10; }
+      .skill-row { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; }
+      .skill-row p { overflow-wrap: anywhere; }
+      .text-button { min-height: 42px; padding: 10px 11px; font-size: 9px; }
+      #contact h2 { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+      footer > div { align-items: flex-start; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -284,14 +320,15 @@
             <div class="window-controls"><button class="window-control" data-minimize="project-goschool" aria-label="Minimizar projeto">_</button><span class="window-control">×</span></div>
           </div>
           <div id="project-goschool" class="window-body">
-            <div class="project-preview">
-              <div class="preview-frame">
+            <div class="project-preview project-preview-live">
+              <img class="project-screenshot" src="https://image.thum.io/get/width/1200/crop/700/noanimate/https://goschool-7jgf.onrender.com/" alt="Captura de tela da plataforma GoSchool" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+              <div class="preview-frame" hidden>
                 <div class="preview-top"></div>
                 <div class="flex items-center justify-between px-3 pt-3"><span class="display text-lg">GoSchool</span><span class="eyebrow text-[7px]">EDTECH / 2026</span></div>
                 <div class="preview-lines"><span class="w-3/4"></span><span></span><span></span></div>
                 <div class="mx-3 mt-auto mb-3 grid grid-cols-3 gap-2"><i class="h-7 border border-ink"></i><i class="h-7 border border-ink"></i><i class="h-7 border border-ink"></i></div>
               </div>
-              <span class="eyebrow absolute bottom-3 right-3 text-[8px]">01 / PLATFORM</span>
+              <span class="eyebrow absolute bottom-3 right-3 z-10 bg-paper px-2 py-1 text-[8px]">CAPTURA DO PROJETO · 01</span>
             </div>
             <div class="mt-6 flex items-start justify-between gap-4">
               <div><p class="eyebrow mb-2">PLATAFORMA EDUCACIONAL</p><h3 class="display text-3xl uppercase italic">GoSchool</h3></div>
