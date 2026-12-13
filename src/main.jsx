@@ -1,8 +1,10 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import FlexCarousel from './FlexCarousel.jsx';
+import ArcNavigation from './ArcNavigation.jsx';
 import './FlexCarousel.css';
 import './flex-theme.css';
+import './ArcNavigation.css';
 
 // Minimal chrome artwork: no visible typography inside or above the carousel panels.
 const artwork = (eyebrow, word, subheading, variant = 0) => {
@@ -51,9 +53,12 @@ const root = document.getElementById('flex-carousel-root');
 if (root) createRoot(root).render(
   <div className="flex-carousel-frame">
     <FlexCarousel items={projects} preset="liquid" intro="rise" fit="landscape" cardHeight={0.62} gap={18} radius={3} squeeze={0.2} liquid={0.35} dispersion={0.55} focusOnClick autoplay interval={5.2} captions={false} captureWheel
-      onSelect={(index, item) => { if(item?.link) window.open(item.link,'_blank','noopener,noreferrer'); }} captions />
+      onSelect={(index, item) => { if(item?.link) window.open(item.link,'_blank','noopener,noreferrer'); }} />
   </div>
 );
+
+const navigationRoot = document.getElementById('arc-navigation-root');
+if (navigationRoot) createRoot(navigationRoot).render(<ArcNavigation />);
 
 const reveal=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){
