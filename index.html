@@ -608,6 +608,73 @@
       transform:rotateX(68deg) rotate(-24deg); animation:ring-drift 15s ease-in-out infinite;
     }
 
+
+    /* HORIZONX-INSPIRED MOTION LAYER — custom implementation */
+    :root {
+      --holo-a: #a78bfa;
+      --holo-b: #67e8f9;
+      --holo-c: #f0abfc;
+      --motion-ease: cubic-bezier(.16,1,.3,1);
+    }
+    .chrome-stage { transform:translateZ(0); }
+    .chrome-stage::before {
+      content:""; position:absolute; inset:8%; border-radius:50%; pointer-events:none;
+      background:conic-gradient(from 20deg,transparent,var(--holo-a),transparent,var(--holo-b),transparent,var(--holo-c),transparent);
+      filter:blur(34px); opacity:.22; animation:holo-breathe 8s ease-in-out infinite alternate;
+    }
+    @keyframes holo-breathe { from { transform:scale(.82) rotate(0); opacity:.13; } to { transform:scale(1.12) rotate(35deg); opacity:.32; } }
+    .project-window {
+      --card-rx:0deg; --card-ry:0deg; --shine-x:50%; --shine-y:50%;
+      transform:perspective(1100px) rotateX(var(--card-rx)) rotateY(var(--card-ry));
+      transform-style:preserve-3d;
+      transition:box-shadow .35s ease,border-color .35s ease;
+    }
+    .project-window::after {
+      content:""; position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0;
+      background:radial-gradient(260px circle at var(--shine-x) var(--shine-y),rgba(255,255,255,.24),transparent 65%);
+      transition:opacity .25s ease;
+    }
+    .project-window:hover::after { opacity:1; }
+    .project-window:hover { border-color:rgba(255,255,255,.65); }
+    .project-window .window-body { transform:translateZ(12px); }
+    .project-preview { transform:translateZ(5px); }
+    .skill-row { position:relative; overflow:hidden; }
+    .skill-row::after {
+      content:""; position:absolute; inset:0 auto 0 -70%; width:45%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+      transform:skewX(-18deg); transition:left .65s var(--motion-ease); pointer-events:none;
+    }
+    .skill-row:hover::after { left:130%; }
+    .motion-cursor {
+      position:fixed; z-index:110; top:0; left:0; width:18px; height:18px; border:1px solid rgba(255,255,255,.8);
+      border-radius:50%; pointer-events:none; opacity:0; mix-blend-mode:difference;
+      transform:translate(-50%,-50%); transition:width .2s ease,height .2s ease,opacity .2s ease;
+    }
+    .motion-cursor.is-visible { opacity:.9; }
+    .motion-cursor.is-hover { width:42px; height:42px; background:rgba(255,255,255,.08); }
+    .motion-cursor-core { position:fixed; z-index:111; top:0; left:0; width:3px; height:3px; border-radius:50%; background:#fff; pointer-events:none; opacity:0; mix-blend-mode:difference; transform:translate(-50%,-50%); }
+    .motion-cursor-core.is-visible { opacity:1; }
+    .ticker-track { will-change:transform; }
+    .hero-title .chroma-word {
+      background:linear-gradient(110deg,#fff 0%,#9ca3af 17%,#fff 29%,#a78bfa 43%,#67e8f9 57%,#fff 72%,#d8b4fe 86%,#fff 100%);
+      background-size:240% 100%; -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; animation:chroma-flow 8s ease-in-out infinite alternate;
+    }
+    @keyframes chroma-flow { to { background-position:100% 50%; } }
+    @media (hover:hover) and (pointer:fine) {
+      body.has-motion-cursor, body.has-motion-cursor a, body.has-motion-cursor button { cursor:none; }
+    }
+    @media (max-width:760px) {
+      .motion-cursor,.motion-cursor-core { display:none; }
+      .project-window { transform:none !important; }
+      .chrome-stage::before { filter:blur(22px); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .chrome-stage::before,.hero-title .chroma-word { animation:none !important; }
+      .motion-cursor,.motion-cursor-core { display:none !important; }
+      .project-window,.skill-row::after { transition:none !important; }
+    }
+
   </style>
 </head>
 
@@ -1011,17 +1078,45 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script>
     // Atualiza o ano automaticamente.
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Entrada progressiva dos blocos durante a rolagem.
+    // Scroll motion: GSAP/ScrollTrigger first, IntersectionObserver fallback.
     const revealTargets = document.querySelectorAll("main > section, .project-window, #stack .skill-row, #about .window, #contact .text-button");
-    revealTargets.forEach((element, index) => {
-      element.classList.add("reveal");
-      element.style.transitionDelay = (index % 5) * 65 + "ms";
-    });
-    if ("IntersectionObserver" in window) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+      revealTargets.forEach((element, index) => {
+        gsap.fromTo(element,
+          { autoAlpha: 0, y: 34, rotateX: element.classList.contains("project-window") ? 3 : 0 },
+          { autoAlpha: 1, y: 0, rotateX: 0, duration: .82, delay: (index % 4) * .055,
+            ease: "power3.out", clearProps: "transform",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true } }
+        );
+      });
+      gsap.utils.toArray("#stack .skill-row").forEach((row, index) => {
+        gsap.fromTo(row, { x: -22, autoAlpha: 0 }, {
+          x: 0, autoAlpha: 1, duration: .65, delay: index * .045, ease: "power2.out",
+          scrollTrigger: { trigger: row, start: "top 91%", once: true }
+        });
+      });
+      gsap.to(".ticker-track", {
+        xPercent: -12, ease: "none",
+        scrollTrigger: { trigger: ".ticker", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+      gsap.fromTo(".chrome-stage", { y: 24, rotate: -5 }, {
+        y: -18, rotate: 4, ease: "none",
+        scrollTrigger: { trigger: "main > section:first-child", start: "top top", end: "bottom top", scrub: 1.2 }
+      });
+      window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+    } else if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      revealTargets.forEach((element, index) => {
+        element.classList.add("reveal");
+        element.style.transitionDelay = (index % 5) * 65 + "ms";
+      });
       const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
@@ -1114,8 +1209,10 @@
             const rect = card.getBoundingClientRect();
             const x = (event.clientX - rect.left) / rect.width - .5;
             const y = (event.clientY - rect.top) / rect.height - .5;
-            card.style.setProperty("--tilt-x", (x * 2.2).toFixed(2) + "deg");
-            card.style.setProperty("--tilt-y", (-y * 2.2).toFixed(2) + "deg");
+            card.style.setProperty("--tilt-x", (x * 5.5).toFixed(2) + "deg");
+            card.style.setProperty("--tilt-y", (-y * 5.5).toFixed(2) + "deg");
+            card.style.setProperty("--shine-x", ((x + .5) * 100).toFixed(1) + "%");
+            card.style.setProperty("--shine-y", ((y + .5) * 100).toFixed(1) + "%");
           });
           card.addEventListener("pointerleave", () => {
             card.style.setProperty("--tilt-x","0deg");
@@ -1123,6 +1220,39 @@
           });
         });
       }
+    }
+
+
+    // Holographic precision cursor: desktop only, native cursor retained on touch.
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !prefersReducedMotion) {
+      document.body.classList.add("has-motion-cursor");
+      const cursor = document.createElement("span");
+      const core = document.createElement("span");
+      cursor.className = "motion-cursor";
+      core.className = "motion-cursor-core";
+      cursor.setAttribute("aria-hidden", "true");
+      core.setAttribute("aria-hidden", "true");
+      document.body.append(cursor, core);
+      let cx = 0, cy = 0, tx = 0, ty = 0, cursorFrame = 0;
+      const moveCursor = (event) => { tx = event.clientX; ty = event.clientY; cursor.classList.add("is-visible"); core.classList.add("is-visible"); };
+      const renderCursor = () => {
+        cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+        cursor.style.transform = `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
+        core.style.transform = `translate3d(${tx}px,${ty}px,0) translate(-50%,-50%)`;
+        cursorFrame = requestAnimationFrame(renderCursor);
+      };
+      document.addEventListener("pointermove", moveCursor, { passive:true });
+      renderCursor();
+      document.querySelectorAll("a,button,.project-window").forEach((el) => {
+        el.addEventListener("pointerenter", () => cursor.classList.add("is-hover"));
+        el.addEventListener("pointerleave", () => cursor.classList.remove("is-hover"));
+      });
+      document.addEventListener("pointerleave", () => { cursor.classList.remove("is-visible"); core.classList.remove("is-visible"); });
+      window.addEventListener("pagehide", () => {
+        cancelAnimationFrame(cursorFrame);
+        document.removeEventListener("pointermove", moveCursor);
+        cursor.remove(); core.remove(); document.body.classList.remove("has-motion-cursor");
+      }, { once:true });
     }
 
     // Buttons respond to pointer input without changing their navigation behavior.
@@ -1207,6 +1337,37 @@
         satellite.position.set(1.72, 0.68, 0.22);
         sculpture.add(satellite);
 
+        // Chromatic particle field inspired by holographic WebGL installations.
+        const particleCount = window.innerWidth < 700 ? 420 : 900;
+        const particlePositions = new Float32Array(particleCount * 3);
+        const particleColors = new Float32Array(particleCount * 3);
+        const particleSeeds = new Float32Array(particleCount);
+        const palette = [new THREE.Color(0xa78bfa), new THREE.Color(0x67e8f9), new THREE.Color(0xf0abfc), new THREE.Color(0xeef2ff)];
+        for (let i = 0; i < particleCount; i++) {
+          const radius = 1.9 + Math.random() * 1.35;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          particlePositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+          particlePositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+          particlePositions[i * 3 + 2] = radius * Math.cos(phi) * .72;
+          const color = palette[i % palette.length];
+          particleColors[i * 3] = color.r;
+          particleColors[i * 3 + 1] = color.g;
+          particleColors[i * 3 + 2] = color.b;
+          particleSeeds[i] = Math.random() * Math.PI * 2;
+        }
+        const particleGeometry = new THREE.BufferGeometry();
+        particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+        particleGeometry.setAttribute("color", new THREE.BufferAttribute(particleColors, 3));
+        const particleMaterial = new THREE.PointsMaterial({
+          size: window.innerWidth < 700 ? .018 : .024,
+          vertexColors: true, transparent: true, opacity: .78,
+          depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+        });
+        const particleField = new THREE.Points(particleGeometry, particleMaterial);
+        sculpture.add(particleField);
+
+
         const glow = new THREE.PointLight(0x8b5cff, 26, 9);
         glow.position.set(-2.2, 1.8, 2.5);
         scene.add(glow);
@@ -1244,6 +1405,14 @@
           sculpture.rotation.y = t * 0.19 + pointer.x * 0.16;
           sculpture.rotation.x = Math.sin(t * 0.42) * 0.11 - pointer.y * 0.1;
           core.rotation.y = -t * 0.12;
+          particleField.rotation.y = -t * .035 + pointer.x * .08;
+          particleField.rotation.x = Math.sin(t * .18) * .035 - pointer.y * .04;
+          const positions = particleGeometry.attributes.position.array;
+          for (let i = 0; i < particleCount; i++) {
+            const base = i * 3;
+            positions[base + 1] += Math.sin(t * .55 + particleSeeds[i]) * .0009;
+          }
+          particleGeometry.attributes.position.needsUpdate = true;
           ringA.rotation.z += 0.0017;
           ringB.rotation.x += 0.0011;
           satellite.position.set(Math.cos(t * 0.65) * 1.75, Math.sin(t * 0.65) * 0.72, Math.sin(t * 0.65) * 0.45);
@@ -1273,6 +1442,8 @@
           ringA.geometry.dispose();
           ringB.geometry.dispose();
           satellite.geometry.dispose();
+          particleGeometry.dispose();
+          particleMaterial.dispose();
         }, { once: true });
       } catch (error) {
         console.warn("3D chrome scene unavailable; CSS fallback remains active.", error);
