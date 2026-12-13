@@ -232,12 +232,8 @@
     .project-window:hover .project-preview::after { transform:translateX(130%); }
     .window-bar { position:relative; }
     .window-bar::after { content:""; position:absolute; right:0; top:0; width:32%; height:1px; background:linear-gradient(90deg,transparent,#fff,transparent); opacity:.7; }
-    .text-button { position:relative; overflow:hidden; }
-    .text-button::before { content:""; position:absolute; inset:0; background:var(--ink); transform:translateY(102%); transition:transform .22s ease; z-index:0; }
-    .text-button:hover::before { transform:translateY(0); }
-    .text-button > *,.text-button { isolation:isolate; }
-    .text-button:hover { color:var(--paper); }
-    .text-button > svg,.text-button { position:relative; }
+    .text-button { position:relative; overflow:hidden; transition:color .22s ease,background .22s ease,transform .22s ease; }
+    .text-button:hover { color:var(--paper); background:var(--ink); transform:translateY(-2px); }
     .scroll-progress { position:fixed; z-index:60; top:0; left:0; height:3px; width:0; background:var(--ink); transform-origin:left; }
     .orbit { will-change:transform; }
     .window-control { cursor:pointer; }
