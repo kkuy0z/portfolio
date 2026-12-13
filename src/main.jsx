@@ -35,6 +35,15 @@ const artwork = (eyebrow, word, subheading, variant = 0) => {
   <ellipse cx="${p.x}" cy="350" rx="245" ry="105" fill="none" stroke="#eee" stroke-width="13" transform="rotate(${p.rotate} ${p.x} 350)"/>
   <ellipse cx="${p.x}" cy="350" rx="175" ry="260" fill="none" stroke="#aaa" stroke-opacity=".7" stroke-width="2" transform="rotate(${-p.rotate} ${p.x} 350)"/>
   <path d="M0 590H1200" stroke="#777" stroke-opacity=".7"/>
+  <text x="64" y="92" fill="#ddd" font-family="monospace" font-size="21" letter-spacing="4">ELOISE A. BORGES  /  SELECTED DIGITAL WORK</text>
+  <text x="64" y="170" fill="#999" font-family="monospace" font-size="17" letter-spacing="5">${safe(eyebrow)}</text>
+  <path d="M65 220H570" stroke="#888" stroke-opacity=".8" stroke-width="2"/>
+  <text x="58" y="365" fill="#f5f5f5" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="900" letter-spacing="-7">${safe(word)}</text>
+  <text x="70" y="415" fill="#aaa" font-family="monospace" font-size="18" letter-spacing="3">${safe(subheading)}</text>
+  <text x="65" y="635" fill="#fff" font-family="monospace" font-size="29" font-weight="800" letter-spacing="1">BUILD. CODE. INNOVATE.</text>
+  <text x="68" y="675" fill="#ddd" font-family="monospace" font-size="19" font-weight="700" letter-spacing="1">✦ FRONT-END DEVELOPMENT</text>
+  <text x="68" y="705" fill="#ddd" font-family="monospace" font-size="19" font-weight="700" letter-spacing="1">✦ BACK-END &amp; APIs　 ✦ DATABASE DESIGN</text>
+  <text x="1125" y="735" text-anchor="end" fill="#aaa" font-family="monospace" font-size="16">0${variant + 1} / 05</text>
   <path d="M65 300H1135" stroke="#888" stroke-opacity=".8" stroke-width="2"/>
   </svg>`;
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
