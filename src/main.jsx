@@ -55,9 +55,8 @@ if (root) createRoot(root).render(
   </div>
 );
 
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveal=document.querySelectorAll('.reveal');
-if(!reduced && 'IntersectionObserver' in window){
+if('IntersectionObserver' in window){
   const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');obs.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
   reveal.forEach((item,i)=>{item.style.transitionDelay=((i%3)*65)+'ms';observer.observe(item);});
 }else reveal.forEach(item=>item.classList.add('visible'));
