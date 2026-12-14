@@ -217,24 +217,30 @@
   width: 0;
   height: 0;
 }
-.arc-navigation__item:nth-child(1) { top: 19%; left: 48%; }
-.arc-navigation__item:nth-child(2) { top: 42%; left: 27%; }
-.arc-navigation__item:nth-child(3) { top: 67%; left: 34%; }
-.arc-navigation__item:nth-child(4) { top: 86%; left: 59%; }
+.arc-navigation__item { inset: 0; width: 100%; height: 100%; }
+.arc-navigation__item:nth-child(1) { --wedge: 76% 50%, 76% 0%, 38% 7%; --label-x: 58%; --label-y: 15%; --label-angle: -28deg; }
+.arc-navigation__item:nth-child(2) { --wedge: 76% 50%, 38% 7%, 8% 25%; --label-x: 34%; --label-y: 27%; --label-angle: -12deg; }
+.arc-navigation__item:nth-child(3) { --wedge: 76% 50%, 8% 25%, 0% 50%; --label-x: 25%; --label-y: 47%; --label-angle: 0deg; }
+.arc-navigation__item:nth-child(4) { --wedge: 76% 50%, 0% 50%, 8% 75%; --label-x: 27%; --label-y: 68%; --label-angle: -90deg; }
+.arc-navigation__item:nth-child(5) { --wedge: 76% 50%, 8% 75%, 38% 93%; --label-x: 43%; --label-y: 83%; --label-angle: 13deg; }
+.arc-navigation__item:nth-child(6) { --wedge: 76% 50%, 38% 93%, 76% 100%; --label-x: 66%; --label-y: 91%; --label-angle: 28deg; }
 .arc-navigation__link {
   position: absolute;
+  inset: 0;
   isolation: isolate;
   display: flex;
-  width: 172px;
-  min-height: 74px;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 8px;
-  padding: 0 12px;
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 999px;
-  background: linear-gradient(110deg, rgba(255,255,255,.075), rgba(255,255,255,.012));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 22px rgba(0,0,0,.18);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(var(--wedge));
+  background: linear-gradient(135deg, rgba(255,255,255,.105), rgba(255,255,255,.012));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);
   color: #d2d2d2;
   font-family: "Arial Black", "Franklin Gothic Heavy", Impact, sans-serif;
   font-size: clamp(17px, 1.55vw, 22px);
@@ -244,21 +250,22 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transform: translate(-50%, -50%) rotate(var(--label-angle, 0deg)) rotate(var(--counter-rotation, 0deg)) scale(var(--arc-scale));
+  transform: none;
   transform-origin: center;
   transition:
-    transform .55s cubic-bezier(.2,.8,.2,1),
+    color .3s,
     color .3s,
     background .3s,
     border-color .3s,
     box-shadow .3s;
 }
+.arc-navigation__label { position: absolute; left: var(--label-x); top: var(--label-y); transform: translate(-50%, -50%) rotate(var(--label-angle, 0deg)) rotate(var(--counter-rotation, 0deg)); transform-origin: center; white-space: nowrap; text-shadow: 0 2px 12px #000, 0 0 10px #fff5; }
 .arc-navigation__link::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -8px -10px;
-  border-radius: 999px;
+  inset: 0;
+  border-radius: 0;
   background: radial-gradient(ellipse at center, rgba(255,255,255,.42) 0%, rgba(210,225,255,.2) 28%, rgba(255,255,255,.07) 48%, transparent 72%);
   filter: blur(13px);
   opacity: 0;
@@ -290,7 +297,7 @@
   background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.045));
   box-shadow: 0 0 34px rgba(255,255,255,.24), inset 0 0 22px rgba(255,255,255,.16);
 }
-.arc-navigation__link.is-active { transform: translate(-50%, -50%) scale(1.1); }
+.arc-navigation__link.is-active { background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.025)); }
 .arc-navigation__link:hover .arc-navigation__arrow,
 .arc-navigation__link:focus-visible .arc-navigation__arrow,
 .arc-navigation__link.is-active .arc-navigation__arrow { opacity: 1; transform: translate(0,0); }
@@ -332,12 +339,15 @@
     gap: 5px;
     width: 100%;
     min-height: 38px;
+    height: 38px;
     padding: 0 4px;
+    clip-path: none;
     transform: none;
     font-size: 10px;
     letter-spacing: -.025em;
   }
   .arc-navigation__link::before { display: none; }
+  .arc-navigation__label { position: static; transform: none; white-space: nowrap; }
   .arc-navigation__arrow { display: none; }
   body { padding-bottom: 72px; }
 }
