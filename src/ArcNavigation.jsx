@@ -81,10 +81,14 @@ export default function ArcNavigation() {
     const previousTurns = Math.floor(Math.abs(rotationRef.current) / 270);
     const nextTurns = Math.floor(Math.abs(nextRotation) / 270);
     rotationRef.current = nextRotation;
+
     if (rotorRef.current) {
       rotorRef.current.style.transform = `rotate(${nextRotation}deg)`;
-      rotorRef.current.style.setProperty('--counter-rotation', `${-nextRotation}deg`);
+      rotorRef.current.querySelectorAll('.arc-navigation__label').forEach(label => {
+        label.style.setProperty('--counter-rotation', `${-nextRotation}deg`);
+      });
     }
+
     if (nextTurns > previousTurns) playSpinEffect(direction);
   };
 
@@ -218,8 +222,7 @@ export default function ArcNavigation() {
             </button>
           </div>
           <ul className="arc-navigation__list">
-            {sections.map((section, index) => {
-              const offset = index - (sections.length - 1) / 2;
+            {sections.map(section => {
               const isActive = active === section.id;
               return (
                 <li className="arc-navigation__item" key={section.id}>
@@ -228,10 +231,6 @@ export default function ArcNavigation() {
                     href={`#${section.id}`}
                     onClick={event => navigate(event, section.id)}
                     aria-current={isActive ? 'location' : undefined}
-                    style={{
-                      '--arc-offset': offset,
-                      '--arc-scale': isActive ? 1 : 1 - Math.abs(offset) * 0.055
-                    }}
                   >
                     <span className="arc-navigation__label">{section.label}</span>
                     <span className="arc-navigation__arrow" aria-hidden="true">↗</span>
