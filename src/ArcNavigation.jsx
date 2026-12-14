@@ -191,21 +191,17 @@ export default function ArcNavigation() {
   };
 
   const navigate = (event, id) => {
+    // Só cancela o evento quando houve arraste real. Em cliques comuns,
+    // deixa o navegador seguir o href nativo do link (#top, #projects etc.).
     if (suppressClickRef.current) {
       event.preventDefault();
       event.stopPropagation();
       return;
     }
-    event.preventDefault();
-    const target = document.getElementById(id);
-    if (!target) return;
+
+    if (!document.getElementById(id)) return;
     setActive(id);
     setDismissed(true);
-    window.history.replaceState(null, '', `#${id}`);
-    target.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'start'
-    });
   };
 
   const toggleSound = event => {
