@@ -31,6 +31,29 @@ export default function TechSpiral() {
     root.style.setProperty('--spiral-spacing', `${spacing}px`);
   }, [motion, depth, spacing]);
 
+  useEffect(() => {
+    const section = document.querySelector('.tech-spiral');
+    if (!section) return;
+    let frame = 0;
+    const updateScrollProgress = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        const scrollableDistance = Math.max(1, section.offsetHeight - window.innerHeight);
+        const travelled = Math.min(scrollableDistance, Math.max(0, -rect.top));
+        section.style.setProperty('--scroll-progress', String(travelled / scrollableDistance));
+      });
+    };
+    updateScrollProgress();
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateScrollProgress);
+      window.removeEventListener('resize', updateScrollProgress);
+    };
+  }, []);
+
   return (
     <section className={`tech-spiral${paused ? ' is-paused' : ''}`} aria-label="Espiral 3D de tecnologias">
       <header className="tech-spiral__header">
