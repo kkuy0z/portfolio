@@ -96,7 +96,7 @@ export default function ArcNavigation() {
     if (!nav) return;
 
     const rect = nav.getBoundingClientRect();
-    const centerX = rect.left + rect.width * 0.76;
+    const centerX = rect.left + rect.width * 0.5;
     const centerY = rect.top + rect.height * 0.5;
     const angle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
 
