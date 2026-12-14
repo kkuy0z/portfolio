@@ -91,7 +91,10 @@ export default function ArcNavigation() {
 
   const handlePointerDown = event => {
     if (event.button !== undefined && event.button !== 0) return;
-    if (event.target.closest('a, button')) return;
+    // Permite iniciar o arraste diretamente sobre os textos/links das fatias.
+    // O clique continua navegando quando não há movimento; após arrastar,
+    // suppressClickRef impede que o link seja acionado.
+    if (event.target.closest('button')) return;
     if (window.matchMedia('(max-width: 700px)').matches) return;
     const nav = navRef.current;
     if (!nav) return;
