@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import FlexCarousel from './FlexCarousel.jsx';
 import ArcNavigation from './ArcNavigation.jsx';
+import TechSpiral from './TechSpiral.jsx';
 import './FlexCarousel.css';
 import './flex-theme.css';
 import './ArcNavigation.css';
@@ -78,6 +79,9 @@ if (root) createRoot(root).render(
 
 const navigationRoot = document.getElementById('arc-navigation-root');
 if (navigationRoot) createRoot(navigationRoot).render(<ArcNavigation />);
+
+const techSpiralRoot = document.getElementById('tech-spiral-root');
+if (techSpiralRoot) createRoot(techSpiralRoot).render(<TechSpiral />);
 
 const reveal=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){
