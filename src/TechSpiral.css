@@ -8,9 +8,9 @@
 .tech-spiral__pause{padding:9px 11px;border:1px solid #777;background:#111;color:#eee;font:9px var(--mono);cursor:pointer;transition:background .2s,color .2s}
 .tech-spiral__pause:hover{background:#eee;color:#080808}
 .tech-spiral__stage{height:min(70vh,650px);min-height:420px;position:sticky;top:14vh;z-index:2;display:grid;place-items:center;overflow:hidden;perspective:1100px;perspective-origin:50% 48%;border-bottom:1px solid #444}
-.tech-spiral__scene{position:relative;width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d;transform:translateY(calc(var(--scroll-progress)*-430px));transition:transform .08s linear}
+.tech-spiral__scene{position:relative;width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d;transform:translateY(var(--scroll-offset, 0px));transition:transform .08s linear}
 .tech-spiral__orbit{position:absolute;width:min(62%,420px);aspect-ratio:1;border:1px solid #ffffff20;border-radius:50%;transform:rotateX(72deg);box-shadow:0 0 45px #ffffff0a}
-.tech-spiral__helix{position:absolute;width:0;height:0;transform-style:preserve-3d;animation:tech-helix-spin var(--spiral-duration) linear infinite;transform:rotateY(calc(var(--scroll-progress)*1080deg))}
+.tech-spiral__helix{position:absolute;width:0;height:0;transform-style:preserve-3d;animation:tech-helix-spin var(--spiral-duration) linear infinite;transform:rotateY(var(--scroll-rotation, 0deg));animation-composition:add}
 .tech-spiral.is-paused .tech-spiral__helix{animation-play-state:paused}
 @keyframes tech-helix-spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 .tech-spiral__item{position:absolute;left:0;top:0;width:142px;min-height:142px;margin:-71px 0 0 -71px;padding:13px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #777;background:linear-gradient(145deg,#292929ed,#090909f2 70%);box-shadow:5px 5px 0 #000, inset 0 0 18px #ffffff0b;backface-visibility:hidden;transform-style:preserve-3d;transform:rotateY(var(--item-angle)) translateZ(var(--spiral-depth)) translateY(var(--item-y));transition:border-color .25s,box-shadow .25s}
