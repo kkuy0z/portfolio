@@ -208,8 +208,8 @@ export default function ArcNavigation() {
         onPointerUp={finishPointer}
         onPointerCancel={finishPointer}
       >
-        <div className="arc-navigation__rotor" ref={rotorRef}>
-          <div className="arc-navigation__hub">
+        <div className="arc-navigation__rotor" ref={rotorRef} aria-hidden="true" />
+        <div className="arc-navigation__hub">
             <span className="arc-navigation__hub-core" />
             <button
               className="arc-navigation__sound"
@@ -240,7 +240,6 @@ export default function ArcNavigation() {
               );
             })}
           </ul>
-        </div>
       </nav>
     </div>
   );
