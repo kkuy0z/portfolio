@@ -72,7 +72,7 @@ const projects = [
 const root = document.getElementById('flex-carousel-root');
 if (root) createRoot(root).render(
   <div className="flex-carousel-frame">
-    <FlexCarousel items={projects} preset="liquid" intro="rise" fit="landscape" cardHeight={0.62} gap={18} radius={3} squeeze={0.2} liquid={0.35} dispersion={0.55} focusOnClick autoplay interval={5.2} captions={false} captureWheel
+    <FlexCarousel items={projects} preset="liquid" intro="rise" fit="landscape" cardHeight={0.62} gap={18} radius={3} squeeze={0.2} liquid={0.35} dispersion={0.55} focusOnClick={false} autoplay interval={5.2} captions captureWheel
       onSelect={(index, item) => { if(item?.link) window.open(item.link,'_blank','noopener,noreferrer'); }} />
   </div>
 );
