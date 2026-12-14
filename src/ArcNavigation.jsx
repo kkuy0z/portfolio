@@ -134,13 +134,18 @@ export default function ArcNavigation() {
 
     const angle = Math.atan2(event.clientY - drag.centerY, event.clientX - drag.centerX);
     const delta = normalizeAngle(angle - drag.lastAngle);
-    if (Math.abs(delta) > 0.035) {
+    if (Math.abs(delta) > 0.008) {
       drag.moved = true;
-      drag.lastDelta = delta * (180 / Math.PI);
+
+      // Amplia a resposta do disco: pequenos movimentos do mouse geram
+      // uma rotação maior, sem alterar a posição dos textos nas fatias.
+      const sensitivity = 1.65;
+      drag.lastDelta = delta * (180 / Math.PI) * sensitivity;
       setRotation(rotationRef.current + drag.lastDelta, Math.sign(delta) || 1);
-      drag.lastAngle = angle;
-      drag.lastTime = performance.now();
     }
+
+    drag.lastAngle = angle;
+    drag.lastTime = performance.now();
   };
 
   const finishPointer = event => {
@@ -151,9 +156,9 @@ export default function ArcNavigation() {
     if (drag.moved) {
       suppressClickRef.current = true;
       window.setTimeout(() => { suppressClickRef.current = false; }, 250);
-      const inertia = Math.max(-105, Math.min(105, drag.lastDelta * 5.5));
-      if (Math.abs(inertia) > 4) {
-        if (rotorRef.current) rotorRef.current.style.transition = 'transform .78s cubic-bezier(.16,1,.3,1)';
+      const inertia = Math.max(-240, Math.min(240, drag.lastDelta * 8));
+      if (Math.abs(inertia) > 5) {
+        if (rotorRef.current) rotorRef.current.style.transition = 'transform 1.05s cubic-bezier(.12,.85,.18,1)';
         setRotation(rotationRef.current + inertia, Math.sign(inertia));
       }
     }
