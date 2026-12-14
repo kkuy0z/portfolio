@@ -70,6 +70,9 @@
     .ticker-group span{white-space:nowrap}.ticker-group b{color:#fff;font-weight:400}
     @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
     .section{position:relative;z-index:1;padding:88px 0}
+    .tech-section{position:relative;z-index:1;width:100%;min-height:300vh;padding:0;margin:0;scroll-margin-top:0}
+    .tech-section #tech-spiral-root{width:100%;min-height:300vh}
+    @media(max-width:600px){.tech-section,.tech-section #tech-spiral-root{min-height:260vh}}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;padding-bottom:19px;margin-bottom:26px;border-bottom:1px solid #666}
     .section-index{font-size:10px;color:#aaa;letter-spacing:.12em;margin:0 0 12px}
     .section-title{margin:0;font:700 clamp(25px,4vw,43px)/1.1 var(--display);letter-spacing:-.09em;text-transform:uppercase}
@@ -268,7 +271,7 @@
       </div>
     </section>
 
-    <section class="section wrap" id="tech-stack" aria-label="Tecnologias">
+    <section class="tech-section" id="tech-stack" aria-label="Infinite Spiral — tecnologias">
       <div id="tech-spiral-root" aria-label="Espiral infinita de tecnologias"></div>
     </section>
 
