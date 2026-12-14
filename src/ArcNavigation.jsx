@@ -4,7 +4,9 @@ const sections = [
   { id: 'top', label: 'HOME' },
   { id: 'projects', label: 'PROJECTS' },
   { id: 'about', label: 'PROFILE' },
-  { id: 'contact', label: 'CONTACT' }
+  { id: 'tech-stack', label: 'STACK' },
+  { id: 'contact', label: 'CONTACT' },
+  { id: 'social', label: 'SOCIAL' }
 ];
 
 const normalizeAngle = angle => {
