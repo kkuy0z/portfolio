@@ -19,12 +19,12 @@
 .arc-navigation__sound:hover,.arc-navigation__sound[aria-pressed=true]{color:#fff;border-color:#fff9;box-shadow:0 0 12px #ffffff29}
 .arc-navigation__list{position:absolute;inset:0;margin:0;padding:0;list-style:none}
 .arc-navigation__item{position:absolute;inset:0;width:100%;height:100%}
-.arc-navigation__item:nth-child(1){--wedge:50% 50%,50% 0%,62.94% 1.7%,75% 6.7%,85.36% 14.64%,93.3% 25%,98.3% 37.06%,100% 50%;--label-x:65.5%;--label-y:23.2%;--label-angle:-35deg}
-.arc-navigation__item:nth-child(2){--wedge:50% 50%,100% 50%,98.3% 62.94%,93.3% 75%,85.36% 85.36%,75% 93.3%,62.94% 98.3%,50% 100%;--label-x:81%;--label-y:50%;--label-angle:0deg}
-.arc-navigation__item:nth-child(3){--wedge:50% 50%,50% 100%,37.06% 98.3%,25% 93.3%,14.64% 85.36%,6.7% 75%,1.7% 62.94%,0% 50%;--label-x:65.5%;--label-y:76.8%;--label-angle:35deg}
-.arc-navigation__item:nth-child(4){--wedge:50% 50%,0% 50%,1.7% 37.06%,6.7% 25%,14.64% 14.64%,25% 6.7%,37.06% 1.7%,50% 0%;--label-x:34.5%;--label-y:76.8%;--label-angle:-35deg}
-.arc-navigation__item:nth-child(5){--wedge:50% 50%,50% 0%,37.06% 1.7%,25% 6.7%,14.64% 14.64%,6.7% 25%,1.7% 37.06%,0% 50%;--label-x:19%;--label-y:50%;--label-angle:0deg}
-.arc-navigation__item:nth-child(6){--wedge:50% 50%,0% 50%,1.7% 62.94%,6.7% 75%,14.64% 85.36%,25% 93.3%,37.06% 98.3%,50% 100%;--label-x:34.5%;--label-y:23.2%;--label-angle:35deg}
+.arc-navigation__item:nth-child(1){--wedge:50% 50%,50% 0%,62.94% 1.7%,75% 6.7%,85.36% 14.64%,93.3% 25%;--label-x:65.5%;--label-y:23.2%;--label-angle:-35deg}
+.arc-navigation__item:nth-child(2){--wedge:50% 50%,93.3% 25%,98.3% 37.06%,100% 50%,98.3% 62.94%,93.3% 75%;--label-x:81%;--label-y:50%;--label-angle:0deg}
+.arc-navigation__item:nth-child(3){--wedge:50% 50%,93.3% 75%,85.36% 85.36%,75% 93.3%,62.94% 98.3%,50% 100%;--label-x:65.5%;--label-y:76.8%;--label-angle:35deg}
+.arc-navigation__item:nth-child(4){--wedge:50% 50%,50% 100%,37.06% 98.3%,25% 93.3%,14.64% 85.36%,6.7% 75%;--label-x:34.5%;--label-y:76.8%;--label-angle:-35deg}
+.arc-navigation__item:nth-child(5){--wedge:50% 50%,6.7% 75%,1.7% 62.94%,0% 50%,1.7% 37.06%,6.7% 25%;--label-x:19%;--label-y:50%;--label-angle:0deg}
+.arc-navigation__item:nth-child(6){--wedge:50% 50%,6.7% 25%,14.64% 14.64%,25% 6.7%,37.06% 1.7%,50% 0%;--label-x:34.5%;--label-y:23.2%;--label-angle:35deg}
 .arc-navigation__link{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;overflow:hidden;clip-path:polygon(var(--wedge));border:0;background:linear-gradient(145deg,#ffffff12,#0002);color:#d2d2d2;font-family:"Arial Black","Franklin Gothic Heavy",Impact,sans-serif;font-size:clamp(13px,1.45vw,19px);font-weight:950;letter-spacing:-.055em;line-height:.92;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:color .3s,background .3s,filter .3s}
 .arc-navigation__link:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff20,transparent 55%);opacity:.5;pointer-events:none}
 .arc-navigation__label{position:absolute;z-index:2;left:var(--label-x);top:var(--label-y);transform:translate(-50%,-50%) rotate(var(--label-angle,0deg)) rotate(var(--counter-rotation,0deg));transform-origin:center;text-shadow:0 2px 12px #000,0 0 10px #fff5;white-space:nowrap}
