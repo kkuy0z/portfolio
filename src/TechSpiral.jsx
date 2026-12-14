@@ -41,7 +41,7 @@ export default function TechSpiral() {
         const rect = section.getBoundingClientRect();
         const scrollableDistance = Math.max(1, section.offsetHeight - window.innerHeight);
         const travelled = Math.min(scrollableDistance, Math.max(0, -rect.top));
-        section.style.setProperty('--scroll-progress', String(travelled / scrollableDistance));
+        const progress = travelled / scrollableDistance;\n        section.style.setProperty('--scroll-progress', String(progress));\n        section.style.setProperty('--scroll-offset', `${-progress * 430}px`);\n        section.style.setProperty('--scroll-rotation', `${progress * 1080}deg`);
       });
     };
     updateScrollProgress();
