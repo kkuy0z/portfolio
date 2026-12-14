@@ -37,6 +37,44 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Capture GoSchool public homepage
+        env:
+          GOSCHOOL_URL: https://goschool-7jgf.onrender.com/
+        run: |
+          mkdir -p public/images
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+
+          const browser = await chromium.launch({ headless: true });
+          try {
+            const page = await browser.newPage({
+              viewport: { width: 1440, height: 1000 },
+              deviceScaleFactor: 1
+            });
+            const response = await page.goto(process.env.GOSCHOOL_URL, {
+              waitUntil: 'domcontentloaded',
+              timeout: 90000
+            });
+            if (!response || response.status() >= 400) {
+              throw new Error(`GoSchool respondeu com HTTP ${response?.status() ?? 'sem resposta'}`);
+            }
+            await page.waitForTimeout(8000);
+            await page.screenshot({
+              path: 'public/images/goschool-live.png',
+              fullPage: true,
+              animations: 'disabled'
+            });
+            console.log(`Captura real do GoSchool: HTTP ${response.status()} — ${page.url()}`);
+          } finally {
+            await browser.close();
+          }
+          NODE
+
       - name: Build Vite application
         run: npm run build
 
