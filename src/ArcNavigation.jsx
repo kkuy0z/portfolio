@@ -204,20 +204,7 @@ export default function ArcNavigation() {
         onPointerUp={finishPointer}
         onPointerCancel={finishPointer}
       >
-        <div className="arc-navigation__rotor" ref={rotorRef} aria-hidden="true" />
-        <div className="arc-navigation__hub">
-            <span className="arc-navigation__hub-core" />
-            <button
-              className="arc-navigation__sound"
-              type="button"
-              onPointerDown={event => event.stopPropagation()}
-              onClick={toggleSound}
-              aria-label={soundEnabled ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'}
-              aria-pressed={soundEnabled}
-            >
-              {soundEnabled ? 'SFX ON' : 'SFX OFF'}
-            </button>
-          </div>
+        <div className="arc-navigation__rotor" ref={rotorRef}>
           <ul className="arc-navigation__list">
             {sections.map(section => {
               const isActive = active === section.id;
@@ -236,6 +223,20 @@ export default function ArcNavigation() {
               );
             })}
           </ul>
+        </div>
+        <div className="arc-navigation__hub">
+            <span className="arc-navigation__hub-core" />
+            <button
+              className="arc-navigation__sound"
+              type="button"
+              onPointerDown={event => event.stopPropagation()}
+              onClick={toggleSound}
+              aria-label={soundEnabled ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'}
+              aria-pressed={soundEnabled}
+            >
+              {soundEnabled ? 'SFX ON' : 'SFX OFF'}
+            </button>
+          </div>
       </nav>
     </div>
   );
