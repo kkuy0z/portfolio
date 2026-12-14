@@ -104,19 +104,25 @@ export default function ArcNavigation() {
     const centerY = rect.top + rect.height * 0.5;
     const angle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
 
+    const captureTarget = event.target.closest('a') || nav;
+
     dragRef.current = {
       pointerId: event.pointerId,
       centerX,
       centerY,
+      startX: event.clientX,
+      startY: event.clientY,
+      startAngle: angle,
       lastAngle: angle,
       lastDelta: 0,
       lastTime: performance.now(),
+      captureTarget,
       moved: false
     };
 
     if (rotorRef.current) rotorRef.current.style.transition = 'none';
     try {
-      nav.setPointerCapture(event.pointerId);
+      captureTarget.setPointerCapture(event.pointerId);
     } catch {
       // Pointer capture is optional.
     }
@@ -136,14 +142,19 @@ export default function ArcNavigation() {
     if (!drag || event.pointerId !== drag.pointerId) return;
 
     const angle = Math.atan2(event.clientY - drag.centerY, event.clientX - drag.centerX);
-    const delta = normalizeAngle(angle - drag.lastAngle);
-    if (Math.abs(delta) > 0.008) {
-      drag.moved = true;
+    const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
 
-      // Amplia a resposta do disco: pequenos movimentos do mouse geram
-      // uma rotação maior, sem alterar a posição dos textos nas fatias.
-      const sensitivity = 1.65;
-      drag.lastDelta = delta * (180 / Math.PI) * sensitivity;
+    // Um clique comum pode ter pequenos tremores do mouse. Só considera
+    // arraste depois de ultrapassar 6 px, preservando o clique nos links.
+    if (!drag.moved && distance < 6) return;
+
+    const delta = normalizeAngle(angle - (drag.moved ? drag.lastAngle : drag.startAngle));
+    drag.moved = true;
+
+    // Amplia a resposta do disco sem exigir movimentos longos do mouse.
+    const sensitivity = 1.65;
+    drag.lastDelta = delta * (180 / Math.PI) * sensitivity;
+    if (Math.abs(delta) > 0.001) {
       setRotation(rotationRef.current + drag.lastDelta, Math.sign(delta) || 1);
     }
 
@@ -167,7 +178,9 @@ export default function ArcNavigation() {
     }
 
     try {
-      if (navRef.current?.hasPointerCapture(event.pointerId)) navRef.current.releasePointerCapture(event.pointerId);
+      if (drag.captureTarget?.hasPointerCapture(event.pointerId)) {
+        drag.captureTarget.releasePointerCapture(event.pointerId);
+      }
     } catch {
       // Ignore browsers that do not support pointer capture.
     }
