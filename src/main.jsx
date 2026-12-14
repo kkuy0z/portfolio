@@ -43,8 +43,8 @@ const artwork = (eyebrow, word, subheading, variant = 0) => {
 
 const projects = [
   {
-    src: artwork('SCHOOL MANAGEMENT SYSTEM', 'GOSCHOOL', 'FULL STACK · NODE.JS · MYSQL', 0),
-    alt: 'Identidade visual do GoSchool',
+    src: '/portfolio/images/goschool-live.png',
+    alt: 'Captura real da página inicial pública do GoSchool',
     title: 'GoSchool',
     subtitle: 'Plataforma escolar full stack com módulos acadêmicos, gestão e comunicação.',
     link: 'https://goschool-7jgf.onrender.com/',
