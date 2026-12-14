@@ -85,7 +85,8 @@ export default function ArcNavigation() {
     if (rotorRef.current) {
       rotorRef.current.style.transform = `rotate(${nextRotation}deg)`;
       rotorRef.current.querySelectorAll('.arc-navigation__label').forEach(label => {
-        label.style.setProperty('--counter-rotation', `${-nextRotation}deg`);
+        const baselineAngle = getComputedStyle(label).getPropertyValue('--label-angle').trim() || '0deg';
+        label.style.transform = `translate(-50%, -50%) rotate(${-nextRotation}deg) rotate(${baselineAngle})`;
       });
     }
 
