@@ -56,20 +56,47 @@ jobs:
               viewport: { width: 1440, height: 1000 },
               deviceScaleFactor: 1
             });
-            const response = await page.goto(process.env.GOSCHOOL_URL, {
-              waitUntil: 'domcontentloaded',
-              timeout: 90000
-            });
-            if (!response || response.status() >= 400) {
-              throw new Error(`GoSchool respondeu com HTTP ${response?.status() ?? 'sem resposta'}`);
+
+            let response = null;
+            let lastError = null;
+
+            for (let attempt = 1; attempt <= 10; attempt += 1) {
+              try {
+                console.log(`Tentativa ${attempt}/10: abrindo ${process.env.GOSCHOOL_URL}`);
+                response = await page.goto(process.env.GOSCHOOL_URL, {
+                  waitUntil: 'domcontentloaded',
+                  timeout: 90000
+                });
+
+                const status = response?.status() ?? 0;
+                if (response && status >= 200 && status < 400) {
+                  console.log(`GoSchool respondeu HTTP ${status}.`);
+                  break;
+                }
+
+                lastError = new Error(`GoSchool respondeu HTTP ${status || 'sem resposta'}`);
+                console.warn(lastError.message);
+              } catch (error) {
+                lastError = error;
+                console.warn(`Falha na tentativa ${attempt}: ${error.message}`);
+              }
+
+              if (attempt < 10) {
+                await new Promise(resolve => setTimeout(resolve, 20000));
+              }
             }
+
+            if (!response || response.status() >= 400) {
+              throw lastError ?? new Error('Não foi possível acessar o GoSchool após 10 tentativas.');
+            }
+
             await page.waitForTimeout(8000);
             await page.screenshot({
               path: 'public/images/goschool-live.png',
               fullPage: true,
               animations: 'disabled'
             });
-            console.log(`Captura real do GoSchool: HTTP ${response.status()} — ${page.url()}`);
+            console.log(`Captura real do GoSchool salva: HTTP ${response.status()} — ${page.url()}`);
           } finally {
             await browser.close();
           }
