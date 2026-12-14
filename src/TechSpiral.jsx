@@ -58,7 +58,7 @@ export default function TechSpiral() {
                   style={{
                     '--item-index': index,
                     '--item-angle': `${index * (360 / items.length)}deg`,
-                    '--item-y': `${(index - (items.length - 1) / 2) * 42}px`
+                    '--item-y': `${(index - (items.length - 1) / 2) * 48}px`
                   }}
                 >
                   <div className="tech-spiral__image">
