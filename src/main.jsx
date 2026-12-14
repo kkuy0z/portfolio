@@ -42,11 +42,30 @@ const artwork = (eyebrow, word, subheading, variant = 0) => {
 };
 
 const projects = [
-  {src:artwork('SCHOOL MANAGEMENT SYSTEM','GOSCHOOL','FULL STACK · NODE.JS · MYSQL',0),alt:'Arte cromada tipográfica do GoSchool',title:'GoSchool',subtitle:'Plataforma escolar full stack com módulos acadêmicos, gestão, reservas e comunicação.',link:'https://goschool-7jgf.onrender.com/',linkLabel:'Acessar aplicação'},
-  {src:artwork('RESOURCE SCHEDULER','RESERVE','WEB APP · JAVASCRIPT · MYSQL',1),alt:'Arte cromada tipográfica do Sistema de Reservas',title:'Sistema de Reservas',subtitle:'Aplicação web para organizar reservas de recursos e consultar disponibilidade em horários.',link:'https://github.com/kkuy0z',linkLabel:'Ver projetos no GitHub'},
-  {src:artwork('PROGRESSIVE WEB APP','MINYU','PWA · JAVASCRIPT · JSON',2),alt:'Arte cromada tipográfica do Minyu Restaurante',title:'Minyu Restaurante',subtitle:'PWA para experiência digital de restaurante, com interface responsiva e dados em JSON.',link:'https://github.com/kkuy0z/Minyu-Restaurante',linkLabel:'Ver repositório'},
-  {src:artwork('WORLD CUP 2026','FIFA','REST API · JAVASCRIPT',3),alt:'Arte cromada tipográfica da Copa do Mundo 2026',title:'Copa do Mundo FIFA 2026',subtitle:'Site temático com informações da competição integradas por API e JavaScript.',link:'https://github.com/kkuy0z',linkLabel:'Ver projetos no GitHub'},
-  {src:artwork('MANAGEMENT SYSTEM','VETCARE','HTML · CSS · MYSQL',4),alt:'Arte cromada tipográfica da Gestão Veterinária',title:'Gestão Veterinária',subtitle:'Projeto de prática para gestão de rotinas e informações de uma clínica veterinária.',link:'https://github.com/kkuy0z',linkLabel:'Ver projetos no GitHub'}
+  {
+    src: artwork('SCHOOL MANAGEMENT SYSTEM', 'GOSCHOOL', 'FULL STACK · NODE.JS · MYSQL', 0),
+    alt: 'Identidade visual do GoSchool',
+    title: 'GoSchool',
+    subtitle: 'Plataforma escolar full stack com módulos acadêmicos, gestão e comunicação.',
+    link: 'https://goschool-7jgf.onrender.com/',
+    linkLabel: 'Acessar aplicação'
+  },
+  {
+    src: '/portfolio/images/minyu-terminal.svg',
+    alt: 'Captura do terminal executando o menu e a listagem do Minyu Restaurante',
+    title: 'Minyu Restaurante',
+    subtitle: 'Programa em Python para cadastrar, listar e alternar o estado de restaurantes.',
+    link: 'https://github.com/kkuy0z/Minyu-Restaurante',
+    linkLabel: 'Ver repositório'
+  },
+  {
+    src: '/portfolio/images/vitamet-home.svg',
+    alt: 'Captura da página inicial do sistema VITAMET',
+    title: 'VITAMET',
+    subtitle: 'Sistema para clínica veterinária com área de tutores, pets, consultas e agendamentos.',
+    link: 'https://github.com/Kr-kenTech/VITAMET',
+    linkLabel: 'Ver repositório'
+  }
 ];
 
 const root = document.getElementById('flex-carousel-root');
