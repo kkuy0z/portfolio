@@ -104,8 +104,6 @@ export default function ArcNavigation() {
     const centerY = rect.top + rect.height * 0.5;
     const angle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
 
-    const captureTarget = event.target.closest('a') || nav;
-
     dragRef.current = {
       pointerId: event.pointerId,
       centerX,
@@ -116,16 +114,12 @@ export default function ArcNavigation() {
       lastAngle: angle,
       lastDelta: 0,
       lastTime: performance.now(),
-      captureTarget,
       moved: false
     };
 
     if (rotorRef.current) rotorRef.current.style.transition = 'none';
-    try {
-      captureTarget.setPointerCapture(event.pointerId);
-    } catch {
-      // Pointer capture is optional.
-    }
+    // Não capturar o ponteiro no pointerdown: isso preserva o click nativo
+    // dos links. A captura será ativada somente quando o usuário arrastar.
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (AudioContextClass && !audioRef.current) {
       try {
@@ -150,6 +144,16 @@ export default function ArcNavigation() {
 
     const delta = normalizeAngle(angle - (drag.moved ? drag.lastAngle : drag.startAngle));
     drag.moved = true;
+
+    // Captura o ponteiro apenas depois de detectar arraste real.
+    if (!drag.captured) {
+      try {
+        navRef.current?.setPointerCapture(event.pointerId);
+        drag.captured = true;
+      } catch {
+        // Pointer capture is optional.
+      }
+    }
 
     // Amplia a resposta do disco sem exigir movimentos longos do mouse.
     const sensitivity = 1.65;
@@ -178,8 +182,8 @@ export default function ArcNavigation() {
     }
 
     try {
-      if (drag.captureTarget?.hasPointerCapture(event.pointerId)) {
-        drag.captureTarget.releasePointerCapture(event.pointerId);
+      if (navRef.current?.hasPointerCapture(event.pointerId)) {
+        navRef.current.releasePointerCapture(event.pointerId);
       }
     } catch {
       // Ignore browsers that do not support pointer capture.
@@ -197,11 +201,11 @@ export default function ArcNavigation() {
     if (!target) return;
     setActive(id);
     setDismissed(true);
+    window.history.replaceState(null, '', `#${id}`);
     target.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'start'
     });
-    window.history.replaceState(null, '', `#${id}`);
   };
 
   const toggleSound = event => {
